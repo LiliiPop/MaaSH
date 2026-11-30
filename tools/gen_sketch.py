@@ -233,6 +233,13 @@ opts['速写赠送'] = {'type': 'select', 'label': '赠送对象', 'default_case
     'description': '<b>送给男主</b>：送给「速写地点」里选的那位男主（选的是地点时，送给赠送窗口默认选中的第一位）。<br><b>题材偏好优先</b>：画里有 NPC 偏好的题材就送那位 NPC；没有就送偏好这些题材的男主；都没有再按「送给男主」送。（偏好表来自灰机 wiki）',
     'cases': [{'name': '送给男主'}, {'name': '题材偏好优先', 'pipeline_override': {n: {'enabled': True} for n in pref_nodes}}]}
 opts['速写练习方向'] = task['option']['速写练习方向']
+opts['速写文具券'] = {'type': 'switch', 'label': '工具用完时用文具券补充', 'default_case': 'No',
+    'description': '今天的速写工具用完时，游戏会问「是否使用文具兑换券补充1份？」。<br><b>关（默认）</b>：不兑换，关掉提示回主页。<br><b>开</b>：用 1 张文具兑换券补充 1 份，接着画一张。每次跑最多兑换 1 份；没有券时照常关掉提示。',
+    'cases': [{'name': 'Yes', 'pipeline_override': {'速写_工具不足兑换弹窗': {
+        'target': [590, 450, 100, 40], 'max_hit': 1, 'post_delay': 1500,
+        'next': ['[JumpBack]公共_获得奖励', '[JumpBack]公共_点击空白继续', '[JumpBack]速写_场景事件', '速写_兑换后点入口', '速写_一键收集', '速写_选地点', '速写_选方向', '速写_开始弹窗', '速写_开始画画吧', '速写_出题'],
+        'focus': {'Node.Action.Succeeded': '[color:Dimgray]速写工具用完了：用 1 张文具券补充 1 份[/color]'}}}},
+              {'name': 'No'}]}
 task['option'] = opts
 task['task'][0]['option'] = list(opts)
 
