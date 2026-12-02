@@ -232,7 +232,10 @@ opts['速写地点'] = {'type': 'select', 'label': '速写地点', 'default_case
 opts['速写赠送'] = {'type': 'select', 'label': '赠送对象', 'default_case': '送给男主',
     'description': '<b>送给男主</b>：送给「速写地点」里选的那位男主（选的是地点时，送给赠送窗口默认选中的第一位）。<br><b>题材偏好优先</b>：画里有 NPC 偏好的题材就送那位 NPC；没有就送偏好这些题材的男主；都没有再按「送给男主」送。（偏好表来自灰机 wiki）',
     'cases': [{'name': '送给男主'}, {'name': '题材偏好优先', 'pipeline_override': {n: {'enabled': True} for n in pref_nodes}}]}
-opts['速写练习方向'] = task['option']['速写练习方向']
+# 其余选项（速写练习方向、速写文具券……）是手写的，原样保留、排在后面
+for k, v in task['option'].items():
+    if k not in opts:
+        opts[k] = v
 task['option'] = opts
 task['task'][0]['option'] = list(opts)
 
