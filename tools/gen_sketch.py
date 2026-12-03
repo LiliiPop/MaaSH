@@ -112,6 +112,7 @@ for p in prompts:
           f'[color:Dimgray]速写：题目「{X}」→「{T}」，连 {"、".join(th)}[/color]', prompt_nodes, [UNKNOWN])
 
 # ---- 认不出题目时按图鉴猜（11-14）：截图后，看 30 张写真里哪一张的 3 个题材图标都在画面上，就按它连 ----
+# And 里实机图标（12 个缩放）排在 wiki 图标（27 个宽度）前面：第一个图标对不上就不再匹配后面的，先试便宜的（12-03 实测猜题快约 20%）
 # 题库里已有题目的写真不猜（题目文字认得就不会走到这里）；全用实机图标的写真排前面（wiki 图标误认风险大一点）
 known_titles = {p['title'] for p in prompts}
 GUESS_ERR = ['速写_未知_清线', '速写_未知_连线_1']
@@ -121,7 +122,7 @@ guess_nodes = collections.OrderedDict()
 for T in guess_titles:
     th = title2themes[T]
     start = {'desc': f'猜题：3 个题材（{"、".join(th)}）的图标都在画面上 → 按图鉴「{T}」连（题目文字不在题库里；连对是 S，猜错最多 B）',
-             'recognition': {'type': 'And', 'param': {'all_of': [{'recognition': tm(x, [100, 90, 1100, 540])} for x in th]}},
+             'recognition': {'type': 'And', 'param': {'all_of': [{'recognition': tm(x, [100, 90, 1100, 540])} for x in sorted(th, key=lambda x: icons[x]['src'] != 'game')]}},
              'action': 'DoNothing', 'next': [], 'timeout': 1000}
     guess_nodes[f'速写_猜_{T}'] = start
     chain(f'猜_{T}', T, start, '（按图标猜的）', None,
