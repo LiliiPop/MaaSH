@@ -62,6 +62,10 @@ body = """
 
 # 尾部
 footer = """
+---
+
+- [已有 Mirror酱 CDK？前往 Mirror酱 高速下载](https://mirrorchyan.com/zh/projects?rid=MaaSH&source=github)
+- 使用说明和问题反馈：MaaSH 里「设置 → 关于 → 显示公告」，或在 GitHub 提 [Issue](https://github.com/LiliiPop/MaaSH/issues)（附上 `debug/on_error/` 里的截图）
 """
 
 [git]

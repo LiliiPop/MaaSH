@@ -28,6 +28,14 @@
   - 「🛒月卡每周购买」：会花 **1200 钻石**买「超值颜料礼盒」。
   - 「🍰清体力」的「自动使用体力道具」：体力不够时用体力道具补充。已做防呆（只剩钻石时一律取消），但无法保证 100% 不误用钻石，开启视为已知风险。
 
+## 更新方式
+
+- **GitHub（默认）**：MaaSH 会从 GitHub 自动下载更新。国内部分地区连不上或很慢。
+- **Mirror 酱**：[🔗 获取 Mirror 酱 CDKey](https://mirrorchyan.com?rid=MaaSH&source=MFAA)，然后在「设置 → 更新设置」里把资源下载源选成「Mirror 酱」，填入 CDKey，就能高速自动更新。
+  - Mirror 酱是一个用户付费的内容分发平台，让连接 GitHub 有困难的用户也能满速更新，一张卡通用多款应用。
+  - MaaSH 本体永久免费开源，所有功能都不用付费。
+- **手动下载**：到 [GitHub Releases](https://github.com/LiliiPop/MaaSH/releases) 下载最新的 zip，解压覆盖。
+
 ## 最近更新
 
 - **默认主题**：启动能正常认出主界面了。
