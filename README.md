@@ -1,5 +1,7 @@
 # MaaSH
 
+<a href="https://mirrorchyan.com/zh/projects?rid=MaaSH&source=github" target="_blank"><img alt="mirrorc" src="https://img.shields.io/badge/Mirror%E9%85%B1-%239af3f6?logo=countingworkspro&logoColor=4f46e5"></a>
+
 「时空中的绘旅人」日常小助手，基于 [MaaFramework](https://github.com/MaaXYZ/MaaFramework)，图形界面使用 [MFAAvalonia](https://github.com/SweetSmellFox/MFAAvalonia)。
 
 > 测试版：任务都已在作者的模拟器上跑过，但游戏常有活动弹窗、版本更新，仍可能遇到识别不到的画面，欢迎用 Issue 反馈（附上 `debug/on_error/` 里的截图）。
@@ -9,6 +11,7 @@
 ## 下载和使用
 
 1. 在 [Releases](https://github.com/LiliiPop/MaaSH/releases) 下载 `MaaSH-win-x86_64-版本号.zip`，解压到任意文件夹（例如 `D:\MaaSH`）。
+   - 连 GitHub 慢的话，可以用 [Mirror 酱](https://mirrorchyan.com/zh/projects?rid=MaaSH&source=github) 高速下载；在 MaaSH「设置 → 更新设置」里选 Mirror 酱并填 CDKey，之后也能高速自动更新。
 2. 第一次运行先双击 `DependencySetup_依赖库安装_win.bat` 安装运行库（只需一次）。
 3. 打开 MuMu 模拟器，再双击 `MaaSH.exe`（旧版本留下的 `MFAAvalonia.exe` 是同一个程序，可以不用管）。
 4. 在「连接」里选择模拟器（见下一节），按游戏安装渠道选择资源「官服」或「B服」。
