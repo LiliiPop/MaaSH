@@ -40,6 +40,12 @@
 
 问题反馈和交流：QQ 群 [MaaSH交流互助群](https://qm.qq.com/q/p4WpuoNaVk)（群号 1025294964）
 
+- 也可以在 GitHub 提 [Issue](https://github.com/LiliiPop/MaaSH/issues)。
+- 反馈问题时请带上：
+  1. 遇到了什么问题，自己试过什么；
+  2. MaaSH 版本、模拟器版本；
+  3. MaaSH 文件夹里 `debug` 下的 `maa.log`，以及 `debug/on_error/` 里的截图。
+
 ## 最近更新
 
 - **默认主题**：启动能正常认出主界面了。
