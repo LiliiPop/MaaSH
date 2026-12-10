@@ -11,12 +11,16 @@ def load(path):
 
 
 class FeatureIntegrationTests(unittest.TestCase):
-    def test_startup_keeps_name_and_sketch_not_shipped(self):
+    def test_startup_keeps_name_and_sketch_opt_in(self):
         interface = load('assets/interface.json')
         startup_task = load('assets/tasks/StartUp.json')['task'][0]
         self.assertEqual(startup_task['name'], '✈️启动绘旅人')  # 任务名不变，已存配置和管家预设按名字对应
         self.assertEqual(startup_task['label'], '✈️启动游戏')
-        self.assertNotIn('tasks/Sketch.json', interface['import'])  # 速写待贡献者完善退出机制后再提交
+        # 速写（12-10 起随仓库发布）：认不出的题目按图鉴猜、猜不出连全部气泡（A），工具用完的弹窗会关掉，不再只能重开游戏。
+        # 但仍是可选功能：默认不勾，也不放进任何预设
+        self.assertIn('tasks/Sketch.json', interface['import'])
+        sketch = load('assets/tasks/Sketch.json')['task'][0]
+        self.assertFalse(sketch.get('default_check', False))
         for preset in interface['preset']:
             names = [t['name'] for t in preset['task']]
             self.assertIn('✈️启动绘旅人', names)

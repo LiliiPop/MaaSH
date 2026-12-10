@@ -406,7 +406,7 @@
         ]
     },
     "礼包_确认免费": {
-        "desc": "弹窗里的「免费」按钮",
+        "desc": "弹窗里的「免费」按钮。12-10：点之前等 0.8 秒让弹窗弹出动画走完，点完等 1.5 秒再看结果（没点上由「礼包_再点免费」补点）",
         "recognition": {
             "type": "OCR",
             "param": {
@@ -433,7 +433,9 @@
         ],
         "on_error": [
             "公共_任务失败"
-        ]
+        ],
+        "pre_delay": 800,
+        "post_delay": 1500
     },
     "礼包_等待": {
         "timeout": 20000,
@@ -441,6 +443,7 @@
             "[JumpBack]公共_获得奖励",
             "[JumpBack]公共_跳过卡面",
             "[JumpBack]公共_点击空白继续",
+            "[JumpBack]礼包_再点免费",
             "Flag_免费礼包完成"
         ],
         "on_error": [
@@ -2158,6 +2161,58 @@
     "活动礼包_结束": {
         "focus": {
             "Node.Action.Succeeded": "[color:Dimgray]活动免费礼包：带红点的页签都看过了[/color]"
+        }
+    },
+    "礼包_再点免费": {
+        "desc": "12-05、12-06 管家实跑：点「免费」时弹窗还在弹出动画里（整屏蒙一层白），这一下没点上，弹窗一直停着，等 20 秒判失败。弹窗标题「每日惊喜盒子」和「免费」按钮都还在，就再点一次（免费不花钱，最多 3 次）",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "每日惊喜盒子",
+                                "roi": [
+                                    480,
+                                    180,
+                                    320,
+                                    70
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "免\\s*费",
+                                "roi": [
+                                    534,
+                                    562,
+                                    212,
+                                    76
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 1000,
+        "max_hit": 3,
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 1500,
+            "rate_limit": 200
+        },
+        "focus": {
+            "Node.Action.Succeeded": "[color:Dimgray]每日惊喜盒子：上一下没点上，再点一次「免费」[/color]"
         }
     }
 }
