@@ -20,8 +20,12 @@
   "file": "公文包"
  },
  "公正": {
-  "src": "wiki",
-  "file": "公正"
+  "src": "game",
+  "file": "公正",
+  "extra": [
+   "公正2"
+  ],
+  "interp": "nearest"
  },
  "力量": {
   "src": "game",

@@ -7,6 +7,7 @@
             背景涂纯绿 → assets/resource/image/sketch/wiki/<题材>_<宽>.png
 
 默认只补缺的文件（已有的不动，11-13 生成的那批保持原样）；加 --force 全部重新生成。
+细线图标（如公正的天平）在 icons.json 里加 "interp": "nearest"，用最近邻缩放并且每次覆盖。
 新截到实机图标：抠好放进 sketch_src/game/，icons.json 里把该题材改成 {"src": "game", "file": "<文件名>"}，再跑本脚本和 gen_sketch.py。
 """
 import json
@@ -47,6 +48,12 @@ for theme, ic in icons.items():
             h, w = src.shape[:2]
             for s in GAME_SCALES:
                 size = (max(1, round(w * s / 100)), max(1, round(h * s / 100)))
+                if ic.get('interp') == 'nearest':
+                    # 细线图标（12-10 公正 天平）：线性插值会把绿底混进 1~2px 的细线，green_mask 去不掉，跨截图分数掉到 0.4；
+                    # 最近邻缩放不混色（两张实机截图互认 0.79~0.85）。生成时总是覆盖，免得留着旧插值的文件
+                    img = cv2.resize(src, size, interpolation=cv2.INTER_NEAREST)
+                    cv2.imencode('.png', img)[1].tofile(f'{OUT}/灵感/{f}_{s}.png'); made += 1
+                    continue
                 img = cv2.resize(src, size, interpolation=cv2.INTER_AREA if s < 100 else cv2.INTER_LINEAR)
                 made += write(f'{OUT}/灵感/{f}_{s}.png', img)
     else:
