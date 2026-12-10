@@ -4,7 +4,7 @@
 
 「时空中的绘旅人」日常小助手，基于 [MaaFramework](https://github.com/MaaXYZ/MaaFramework)，图形界面使用 [MFAAvalonia](https://github.com/SweetSmellFox/MFAAvalonia)。
 
-> 测试版：任务都已在作者的模拟器上跑过，但游戏常有活动弹窗、版本更新，仍可能遇到识别不到的画面，欢迎用 Issue 反馈（附上 `debug/on_error/` 里的截图）。
+> 测试版：任务都已在作者的模拟器上跑过，但游戏常有活动弹窗、版本更新，仍可能遇到识别不到的画面，欢迎用 Issue 反馈（附上 `debug/on_error/` 里的截图），或加入 QQ 群「MaaSH交流互助群」（群号 1025294964，[一键加群](https://qm.qq.com/q/p4WpuoNaVk)）。
 
 只截图 + 模拟点击，不修改游戏、不读写内存、不走任何接口。绝不点击人民币（¥）或钻石标价的购买按钮。
 

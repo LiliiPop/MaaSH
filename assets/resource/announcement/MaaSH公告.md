@@ -36,6 +36,15 @@
   - MaaSH 本体永久免费开源，所有功能都不用付费。
 - **手动下载**：到 [GitHub Releases](https://github.com/LiliiPop/MaaSH/releases) 下载最新的 zip，解压覆盖。
 
+## 反馈与交流
+
+- 加入 QQ 群「MaaSH交流互助群」：群号 **1025294964**，或点 [一键加群](https://qm.qq.com/q/p4WpuoNaVk)。遇到问题、想尝鲜新版都可以来。
+- 也可以在 GitHub 提 [Issue](https://github.com/LiliiPop/MaaSH/issues)。
+- 反馈问题时请带上：
+  1. 遇到了什么问题，自己试过什么；
+  2. MaaSH 版本、模拟器版本；
+  3. MaaSH 文件夹里 `debug` 下的 `maa.log`，以及 `debug/on_error/` 里的截图。
+
 ## 最近更新
 
 - **默认主题**：启动能正常认出主界面了。
