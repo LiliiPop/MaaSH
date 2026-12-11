@@ -1293,6 +1293,7 @@
             "速写_题_沙滩风光",
             "速写_题_侦探",
             "速写_题_法律课堂",
+            "速写_题_读书的猫",
             "速写_未知题目_截图"
         ],
         "on_error": [
@@ -28138,6 +28139,1532 @@
             "Node.Action.Succeeded": "[color:Dimgray]速写：题目「法律课堂」→「法律课堂」，连 书籍、公正、复古[/color]"
         }
     },
+    "速写_题_读书的猫": {
+        "desc": "题目「读书的猫」= 图鉴「爱读书的猫」，连 动物、书籍、复古",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "读书的猫",
+                "roi": [
+                    20,
+                    35,
+                    470,
+                    55
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "next": [
+            "速写_灵_读书的猫_1"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "速写_未知题目_截图"
+        ]
+    },
+    "速写_灵_读书的猫_1": {
+        "desc": "题材「动物」的气泡（图标 动物）",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "sketch/灵感/动物_60.png",
+                    "sketch/灵感/动物_67.png",
+                    "sketch/灵感/动物_75.png",
+                    "sketch/灵感/动物_85.png",
+                    "sketch/灵感/动物_92.png",
+                    "sketch/灵感/动物_100.png",
+                    "sketch/灵感/动物_108.png",
+                    "sketch/灵感/动物_115.png",
+                    "sketch/灵感/动物_125.png",
+                    "sketch/灵感/动物_140.png",
+                    "sketch/灵感/动物_150.png",
+                    "sketch/灵感/动物_160.png"
+                ],
+                "roi": [
+                    100,
+                    90,
+                    1100,
+                    540
+                ],
+                "threshold": 0.65,
+                "green_mask": true,
+                "order_by": "Score"
+            }
+        },
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "速写_灵_读书的猫_2"
+        ],
+        "on_error": [
+            "速写_未知题目_截图"
+        ]
+    },
+    "速写_灵_读书的猫_2": {
+        "desc": "题材「书籍」的气泡（图标 书籍）",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "sketch/灵感/书籍_60.png",
+                    "sketch/灵感/书籍_67.png",
+                    "sketch/灵感/书籍_75.png",
+                    "sketch/灵感/书籍_85.png",
+                    "sketch/灵感/书籍_92.png",
+                    "sketch/灵感/书籍_100.png",
+                    "sketch/灵感/书籍_108.png",
+                    "sketch/灵感/书籍_115.png",
+                    "sketch/灵感/书籍_125.png",
+                    "sketch/灵感/书籍_140.png",
+                    "sketch/灵感/书籍_150.png",
+                    "sketch/灵感/书籍_160.png"
+                ],
+                "roi": [
+                    100,
+                    90,
+                    1100,
+                    540
+                ],
+                "threshold": 0.65,
+                "green_mask": true,
+                "order_by": "Score"
+            }
+        },
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "速写_灵_读书的猫_3"
+        ],
+        "on_error": [
+            "速写_未知题目_截图"
+        ]
+    },
+    "速写_灵_读书的猫_3": {
+        "desc": "题材「复古」的气泡（图标 复古）",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "sketch/灵感/复古_60.png",
+                    "sketch/灵感/复古_67.png",
+                    "sketch/灵感/复古_75.png",
+                    "sketch/灵感/复古_85.png",
+                    "sketch/灵感/复古_92.png",
+                    "sketch/灵感/复古_100.png",
+                    "sketch/灵感/复古_108.png",
+                    "sketch/灵感/复古_115.png",
+                    "sketch/灵感/复古_125.png",
+                    "sketch/灵感/复古_140.png",
+                    "sketch/灵感/复古_150.png",
+                    "sketch/灵感/复古_160.png"
+                ],
+                "roi": [
+                    100,
+                    90,
+                    1100,
+                    540
+                ],
+                "threshold": 0.65,
+                "green_mask": true,
+                "order_by": "Score"
+            }
+        },
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "速写_连_读书的猫_中1",
+            "速写_连_读书的猫_中2",
+            "速写_连_读书的猫_中3",
+            "速写_连_读书的猫"
+        ],
+        "on_error": [
+            "速写_未知题目_截图"
+        ]
+    },
+    "速写_连_读书的猫_中1": {
+        "desc": "「书籍」「复古」在对角位置（直线会穿过正中间的气泡）：改成先连「书籍」→「动物」→「复古」",
+        "recognition": {
+            "type": "Or",
+            "param": {
+                "any_of": [
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/书籍_60.png",
+                                                    "sketch/灵感/书籍_67.png",
+                                                    "sketch/灵感/书籍_75.png",
+                                                    "sketch/灵感/书籍_85.png",
+                                                    "sketch/灵感/书籍_92.png",
+                                                    "sketch/灵感/书籍_100.png",
+                                                    "sketch/灵感/书籍_108.png",
+                                                    "sketch/灵感/书籍_115.png",
+                                                    "sketch/灵感/书籍_125.png",
+                                                    "sketch/灵感/书籍_140.png",
+                                                    "sketch/灵感/书籍_150.png",
+                                                    "sketch/灵感/书籍_160.png"
+                                                ],
+                                                "roi": [
+                                                    419,
+                                                    90,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/复古_60.png",
+                                                    "sketch/灵感/复古_67.png",
+                                                    "sketch/灵感/复古_75.png",
+                                                    "sketch/灵感/复古_85.png",
+                                                    "sketch/灵感/复古_92.png",
+                                                    "sketch/灵感/复古_100.png",
+                                                    "sketch/灵感/复古_108.png",
+                                                    "sketch/灵感/复古_115.png",
+                                                    "sketch/灵感/复古_125.png",
+                                                    "sketch/灵感/复古_140.png",
+                                                    "sketch/灵感/复古_150.png",
+                                                    "sketch/灵感/复古_160.png"
+                                                ],
+                                                "roi": [
+                                                    822,
+                                                    408,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/书籍_60.png",
+                                                    "sketch/灵感/书籍_67.png",
+                                                    "sketch/灵感/书籍_75.png",
+                                                    "sketch/灵感/书籍_85.png",
+                                                    "sketch/灵感/书籍_92.png",
+                                                    "sketch/灵感/书籍_100.png",
+                                                    "sketch/灵感/书籍_108.png",
+                                                    "sketch/灵感/书籍_115.png",
+                                                    "sketch/灵感/书籍_125.png",
+                                                    "sketch/灵感/书籍_140.png",
+                                                    "sketch/灵感/书籍_150.png",
+                                                    "sketch/灵感/书籍_160.png"
+                                                ],
+                                                "roi": [
+                                                    822,
+                                                    408,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/复古_60.png",
+                                                    "sketch/灵感/复古_67.png",
+                                                    "sketch/灵感/复古_75.png",
+                                                    "sketch/灵感/复古_85.png",
+                                                    "sketch/灵感/复古_92.png",
+                                                    "sketch/灵感/复古_100.png",
+                                                    "sketch/灵感/复古_108.png",
+                                                    "sketch/灵感/复古_115.png",
+                                                    "sketch/灵感/复古_125.png",
+                                                    "sketch/灵感/复古_140.png",
+                                                    "sketch/灵感/复古_150.png",
+                                                    "sketch/灵感/复古_160.png"
+                                                ],
+                                                "roi": [
+                                                    419,
+                                                    90,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/书籍_60.png",
+                                                    "sketch/灵感/书籍_67.png",
+                                                    "sketch/灵感/书籍_75.png",
+                                                    "sketch/灵感/书籍_85.png",
+                                                    "sketch/灵感/书籍_92.png",
+                                                    "sketch/灵感/书籍_100.png",
+                                                    "sketch/灵感/书籍_108.png",
+                                                    "sketch/灵感/书籍_115.png",
+                                                    "sketch/灵感/书籍_125.png",
+                                                    "sketch/灵感/书籍_140.png",
+                                                    "sketch/灵感/书籍_150.png",
+                                                    "sketch/灵感/书籍_160.png"
+                                                ],
+                                                "roi": [
+                                                    461,
+                                                    468,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/复古_60.png",
+                                                    "sketch/灵感/复古_67.png",
+                                                    "sketch/灵感/复古_75.png",
+                                                    "sketch/灵感/复古_85.png",
+                                                    "sketch/灵感/复古_92.png",
+                                                    "sketch/灵感/复古_100.png",
+                                                    "sketch/灵感/复古_108.png",
+                                                    "sketch/灵感/复古_115.png",
+                                                    "sketch/灵感/复古_125.png",
+                                                    "sketch/灵感/复古_140.png",
+                                                    "sketch/灵感/复古_150.png",
+                                                    "sketch/灵感/复古_160.png"
+                                                ],
+                                                "roi": [
+                                                    770,
+                                                    105,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/书籍_60.png",
+                                                    "sketch/灵感/书籍_67.png",
+                                                    "sketch/灵感/书籍_75.png",
+                                                    "sketch/灵感/书籍_85.png",
+                                                    "sketch/灵感/书籍_92.png",
+                                                    "sketch/灵感/书籍_100.png",
+                                                    "sketch/灵感/书籍_108.png",
+                                                    "sketch/灵感/书籍_115.png",
+                                                    "sketch/灵感/书籍_125.png",
+                                                    "sketch/灵感/书籍_140.png",
+                                                    "sketch/灵感/书籍_150.png",
+                                                    "sketch/灵感/书籍_160.png"
+                                                ],
+                                                "roi": [
+                                                    770,
+                                                    105,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/复古_60.png",
+                                                    "sketch/灵感/复古_67.png",
+                                                    "sketch/灵感/复古_75.png",
+                                                    "sketch/灵感/复古_85.png",
+                                                    "sketch/灵感/复古_92.png",
+                                                    "sketch/灵感/复古_100.png",
+                                                    "sketch/灵感/复古_108.png",
+                                                    "sketch/灵感/复古_115.png",
+                                                    "sketch/灵感/复古_125.png",
+                                                    "sketch/灵感/复古_140.png",
+                                                    "sketch/灵感/复古_150.png",
+                                                    "sketch/灵感/复古_160.png"
+                                                ],
+                                                "roi": [
+                                                    461,
+                                                    468,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/书籍_60.png",
+                                                    "sketch/灵感/书籍_67.png",
+                                                    "sketch/灵感/书籍_75.png",
+                                                    "sketch/灵感/书籍_85.png",
+                                                    "sketch/灵感/书籍_92.png",
+                                                    "sketch/灵感/书籍_100.png",
+                                                    "sketch/灵感/书籍_108.png",
+                                                    "sketch/灵感/书籍_115.png",
+                                                    "sketch/灵感/书籍_125.png",
+                                                    "sketch/灵感/书籍_140.png",
+                                                    "sketch/灵感/书籍_150.png",
+                                                    "sketch/灵感/书籍_160.png"
+                                                ],
+                                                "roi": [
+                                                    270,
+                                                    265,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/复古_60.png",
+                                                    "sketch/灵感/复古_67.png",
+                                                    "sketch/灵感/复古_75.png",
+                                                    "sketch/灵感/复古_85.png",
+                                                    "sketch/灵感/复古_92.png",
+                                                    "sketch/灵感/复古_100.png",
+                                                    "sketch/灵感/复古_108.png",
+                                                    "sketch/灵感/复古_115.png",
+                                                    "sketch/灵感/复古_125.png",
+                                                    "sketch/灵感/复古_140.png",
+                                                    "sketch/灵感/复古_150.png",
+                                                    "sketch/灵感/复古_160.png"
+                                                ],
+                                                "roi": [
+                                                    937,
+                                                    230,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/书籍_60.png",
+                                                    "sketch/灵感/书籍_67.png",
+                                                    "sketch/灵感/书籍_75.png",
+                                                    "sketch/灵感/书籍_85.png",
+                                                    "sketch/灵感/书籍_92.png",
+                                                    "sketch/灵感/书籍_100.png",
+                                                    "sketch/灵感/书籍_108.png",
+                                                    "sketch/灵感/书籍_115.png",
+                                                    "sketch/灵感/书籍_125.png",
+                                                    "sketch/灵感/书籍_140.png",
+                                                    "sketch/灵感/书籍_150.png",
+                                                    "sketch/灵感/书籍_160.png"
+                                                ],
+                                                "roi": [
+                                                    937,
+                                                    230,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/复古_60.png",
+                                                    "sketch/灵感/复古_67.png",
+                                                    "sketch/灵感/复古_75.png",
+                                                    "sketch/灵感/复古_85.png",
+                                                    "sketch/灵感/复古_92.png",
+                                                    "sketch/灵感/复古_100.png",
+                                                    "sketch/灵感/复古_108.png",
+                                                    "sketch/灵感/复古_115.png",
+                                                    "sketch/灵感/复古_125.png",
+                                                    "sketch/灵感/复古_140.png",
+                                                    "sketch/灵感/复古_150.png",
+                                                    "sketch/灵感/复古_160.png"
+                                                ],
+                                                "roi": [
+                                                    270,
+                                                    265,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": "速写_灵_读书的猫_2",
+                "end": [
+                    "速写_灵_读书的猫_1",
+                    "速写_灵_读书的猫_3"
+                ],
+                "duration": [
+                    600,
+                    600
+                ],
+                "end_hold": 200
+            }
+        },
+        "post_delay": 800,
+        "max_hit": 1,
+        "next": [
+            "速写_确定"
+        ],
+        "on_error": [
+            "速写_未知题目_截图"
+        ]
+    },
+    "速写_连_读书的猫_中2": {
+        "desc": "「动物」「复古」在对角位置（直线会穿过正中间的气泡）：改成先连「动物」→「书籍」→「复古」",
+        "recognition": {
+            "type": "Or",
+            "param": {
+                "any_of": [
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/动物_60.png",
+                                                    "sketch/灵感/动物_67.png",
+                                                    "sketch/灵感/动物_75.png",
+                                                    "sketch/灵感/动物_85.png",
+                                                    "sketch/灵感/动物_92.png",
+                                                    "sketch/灵感/动物_100.png",
+                                                    "sketch/灵感/动物_108.png",
+                                                    "sketch/灵感/动物_115.png",
+                                                    "sketch/灵感/动物_125.png",
+                                                    "sketch/灵感/动物_140.png",
+                                                    "sketch/灵感/动物_150.png",
+                                                    "sketch/灵感/动物_160.png"
+                                                ],
+                                                "roi": [
+                                                    419,
+                                                    90,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/复古_60.png",
+                                                    "sketch/灵感/复古_67.png",
+                                                    "sketch/灵感/复古_75.png",
+                                                    "sketch/灵感/复古_85.png",
+                                                    "sketch/灵感/复古_92.png",
+                                                    "sketch/灵感/复古_100.png",
+                                                    "sketch/灵感/复古_108.png",
+                                                    "sketch/灵感/复古_115.png",
+                                                    "sketch/灵感/复古_125.png",
+                                                    "sketch/灵感/复古_140.png",
+                                                    "sketch/灵感/复古_150.png",
+                                                    "sketch/灵感/复古_160.png"
+                                                ],
+                                                "roi": [
+                                                    822,
+                                                    408,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/动物_60.png",
+                                                    "sketch/灵感/动物_67.png",
+                                                    "sketch/灵感/动物_75.png",
+                                                    "sketch/灵感/动物_85.png",
+                                                    "sketch/灵感/动物_92.png",
+                                                    "sketch/灵感/动物_100.png",
+                                                    "sketch/灵感/动物_108.png",
+                                                    "sketch/灵感/动物_115.png",
+                                                    "sketch/灵感/动物_125.png",
+                                                    "sketch/灵感/动物_140.png",
+                                                    "sketch/灵感/动物_150.png",
+                                                    "sketch/灵感/动物_160.png"
+                                                ],
+                                                "roi": [
+                                                    822,
+                                                    408,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/复古_60.png",
+                                                    "sketch/灵感/复古_67.png",
+                                                    "sketch/灵感/复古_75.png",
+                                                    "sketch/灵感/复古_85.png",
+                                                    "sketch/灵感/复古_92.png",
+                                                    "sketch/灵感/复古_100.png",
+                                                    "sketch/灵感/复古_108.png",
+                                                    "sketch/灵感/复古_115.png",
+                                                    "sketch/灵感/复古_125.png",
+                                                    "sketch/灵感/复古_140.png",
+                                                    "sketch/灵感/复古_150.png",
+                                                    "sketch/灵感/复古_160.png"
+                                                ],
+                                                "roi": [
+                                                    419,
+                                                    90,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/动物_60.png",
+                                                    "sketch/灵感/动物_67.png",
+                                                    "sketch/灵感/动物_75.png",
+                                                    "sketch/灵感/动物_85.png",
+                                                    "sketch/灵感/动物_92.png",
+                                                    "sketch/灵感/动物_100.png",
+                                                    "sketch/灵感/动物_108.png",
+                                                    "sketch/灵感/动物_115.png",
+                                                    "sketch/灵感/动物_125.png",
+                                                    "sketch/灵感/动物_140.png",
+                                                    "sketch/灵感/动物_150.png",
+                                                    "sketch/灵感/动物_160.png"
+                                                ],
+                                                "roi": [
+                                                    461,
+                                                    468,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/复古_60.png",
+                                                    "sketch/灵感/复古_67.png",
+                                                    "sketch/灵感/复古_75.png",
+                                                    "sketch/灵感/复古_85.png",
+                                                    "sketch/灵感/复古_92.png",
+                                                    "sketch/灵感/复古_100.png",
+                                                    "sketch/灵感/复古_108.png",
+                                                    "sketch/灵感/复古_115.png",
+                                                    "sketch/灵感/复古_125.png",
+                                                    "sketch/灵感/复古_140.png",
+                                                    "sketch/灵感/复古_150.png",
+                                                    "sketch/灵感/复古_160.png"
+                                                ],
+                                                "roi": [
+                                                    770,
+                                                    105,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/动物_60.png",
+                                                    "sketch/灵感/动物_67.png",
+                                                    "sketch/灵感/动物_75.png",
+                                                    "sketch/灵感/动物_85.png",
+                                                    "sketch/灵感/动物_92.png",
+                                                    "sketch/灵感/动物_100.png",
+                                                    "sketch/灵感/动物_108.png",
+                                                    "sketch/灵感/动物_115.png",
+                                                    "sketch/灵感/动物_125.png",
+                                                    "sketch/灵感/动物_140.png",
+                                                    "sketch/灵感/动物_150.png",
+                                                    "sketch/灵感/动物_160.png"
+                                                ],
+                                                "roi": [
+                                                    770,
+                                                    105,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/复古_60.png",
+                                                    "sketch/灵感/复古_67.png",
+                                                    "sketch/灵感/复古_75.png",
+                                                    "sketch/灵感/复古_85.png",
+                                                    "sketch/灵感/复古_92.png",
+                                                    "sketch/灵感/复古_100.png",
+                                                    "sketch/灵感/复古_108.png",
+                                                    "sketch/灵感/复古_115.png",
+                                                    "sketch/灵感/复古_125.png",
+                                                    "sketch/灵感/复古_140.png",
+                                                    "sketch/灵感/复古_150.png",
+                                                    "sketch/灵感/复古_160.png"
+                                                ],
+                                                "roi": [
+                                                    461,
+                                                    468,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/动物_60.png",
+                                                    "sketch/灵感/动物_67.png",
+                                                    "sketch/灵感/动物_75.png",
+                                                    "sketch/灵感/动物_85.png",
+                                                    "sketch/灵感/动物_92.png",
+                                                    "sketch/灵感/动物_100.png",
+                                                    "sketch/灵感/动物_108.png",
+                                                    "sketch/灵感/动物_115.png",
+                                                    "sketch/灵感/动物_125.png",
+                                                    "sketch/灵感/动物_140.png",
+                                                    "sketch/灵感/动物_150.png",
+                                                    "sketch/灵感/动物_160.png"
+                                                ],
+                                                "roi": [
+                                                    270,
+                                                    265,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/复古_60.png",
+                                                    "sketch/灵感/复古_67.png",
+                                                    "sketch/灵感/复古_75.png",
+                                                    "sketch/灵感/复古_85.png",
+                                                    "sketch/灵感/复古_92.png",
+                                                    "sketch/灵感/复古_100.png",
+                                                    "sketch/灵感/复古_108.png",
+                                                    "sketch/灵感/复古_115.png",
+                                                    "sketch/灵感/复古_125.png",
+                                                    "sketch/灵感/复古_140.png",
+                                                    "sketch/灵感/复古_150.png",
+                                                    "sketch/灵感/复古_160.png"
+                                                ],
+                                                "roi": [
+                                                    937,
+                                                    230,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/动物_60.png",
+                                                    "sketch/灵感/动物_67.png",
+                                                    "sketch/灵感/动物_75.png",
+                                                    "sketch/灵感/动物_85.png",
+                                                    "sketch/灵感/动物_92.png",
+                                                    "sketch/灵感/动物_100.png",
+                                                    "sketch/灵感/动物_108.png",
+                                                    "sketch/灵感/动物_115.png",
+                                                    "sketch/灵感/动物_125.png",
+                                                    "sketch/灵感/动物_140.png",
+                                                    "sketch/灵感/动物_150.png",
+                                                    "sketch/灵感/动物_160.png"
+                                                ],
+                                                "roi": [
+                                                    937,
+                                                    230,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/复古_60.png",
+                                                    "sketch/灵感/复古_67.png",
+                                                    "sketch/灵感/复古_75.png",
+                                                    "sketch/灵感/复古_85.png",
+                                                    "sketch/灵感/复古_92.png",
+                                                    "sketch/灵感/复古_100.png",
+                                                    "sketch/灵感/复古_108.png",
+                                                    "sketch/灵感/复古_115.png",
+                                                    "sketch/灵感/复古_125.png",
+                                                    "sketch/灵感/复古_140.png",
+                                                    "sketch/灵感/复古_150.png",
+                                                    "sketch/灵感/复古_160.png"
+                                                ],
+                                                "roi": [
+                                                    270,
+                                                    265,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": "速写_灵_读书的猫_1",
+                "end": [
+                    "速写_灵_读书的猫_2",
+                    "速写_灵_读书的猫_3"
+                ],
+                "duration": [
+                    600,
+                    600
+                ],
+                "end_hold": 200
+            }
+        },
+        "post_delay": 800,
+        "max_hit": 1,
+        "next": [
+            "速写_确定"
+        ],
+        "on_error": [
+            "速写_未知题目_截图"
+        ]
+    },
+    "速写_连_读书的猫_中3": {
+        "desc": "「动物」「书籍」在对角位置（直线会穿过正中间的气泡）：改成先连「动物」→「复古」→「书籍」",
+        "recognition": {
+            "type": "Or",
+            "param": {
+                "any_of": [
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/动物_60.png",
+                                                    "sketch/灵感/动物_67.png",
+                                                    "sketch/灵感/动物_75.png",
+                                                    "sketch/灵感/动物_85.png",
+                                                    "sketch/灵感/动物_92.png",
+                                                    "sketch/灵感/动物_100.png",
+                                                    "sketch/灵感/动物_108.png",
+                                                    "sketch/灵感/动物_115.png",
+                                                    "sketch/灵感/动物_125.png",
+                                                    "sketch/灵感/动物_140.png",
+                                                    "sketch/灵感/动物_150.png",
+                                                    "sketch/灵感/动物_160.png"
+                                                ],
+                                                "roi": [
+                                                    419,
+                                                    90,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/书籍_60.png",
+                                                    "sketch/灵感/书籍_67.png",
+                                                    "sketch/灵感/书籍_75.png",
+                                                    "sketch/灵感/书籍_85.png",
+                                                    "sketch/灵感/书籍_92.png",
+                                                    "sketch/灵感/书籍_100.png",
+                                                    "sketch/灵感/书籍_108.png",
+                                                    "sketch/灵感/书籍_115.png",
+                                                    "sketch/灵感/书籍_125.png",
+                                                    "sketch/灵感/书籍_140.png",
+                                                    "sketch/灵感/书籍_150.png",
+                                                    "sketch/灵感/书籍_160.png"
+                                                ],
+                                                "roi": [
+                                                    822,
+                                                    408,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/动物_60.png",
+                                                    "sketch/灵感/动物_67.png",
+                                                    "sketch/灵感/动物_75.png",
+                                                    "sketch/灵感/动物_85.png",
+                                                    "sketch/灵感/动物_92.png",
+                                                    "sketch/灵感/动物_100.png",
+                                                    "sketch/灵感/动物_108.png",
+                                                    "sketch/灵感/动物_115.png",
+                                                    "sketch/灵感/动物_125.png",
+                                                    "sketch/灵感/动物_140.png",
+                                                    "sketch/灵感/动物_150.png",
+                                                    "sketch/灵感/动物_160.png"
+                                                ],
+                                                "roi": [
+                                                    822,
+                                                    408,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/书籍_60.png",
+                                                    "sketch/灵感/书籍_67.png",
+                                                    "sketch/灵感/书籍_75.png",
+                                                    "sketch/灵感/书籍_85.png",
+                                                    "sketch/灵感/书籍_92.png",
+                                                    "sketch/灵感/书籍_100.png",
+                                                    "sketch/灵感/书籍_108.png",
+                                                    "sketch/灵感/书籍_115.png",
+                                                    "sketch/灵感/书籍_125.png",
+                                                    "sketch/灵感/书籍_140.png",
+                                                    "sketch/灵感/书籍_150.png",
+                                                    "sketch/灵感/书籍_160.png"
+                                                ],
+                                                "roi": [
+                                                    419,
+                                                    90,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/动物_60.png",
+                                                    "sketch/灵感/动物_67.png",
+                                                    "sketch/灵感/动物_75.png",
+                                                    "sketch/灵感/动物_85.png",
+                                                    "sketch/灵感/动物_92.png",
+                                                    "sketch/灵感/动物_100.png",
+                                                    "sketch/灵感/动物_108.png",
+                                                    "sketch/灵感/动物_115.png",
+                                                    "sketch/灵感/动物_125.png",
+                                                    "sketch/灵感/动物_140.png",
+                                                    "sketch/灵感/动物_150.png",
+                                                    "sketch/灵感/动物_160.png"
+                                                ],
+                                                "roi": [
+                                                    461,
+                                                    468,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/书籍_60.png",
+                                                    "sketch/灵感/书籍_67.png",
+                                                    "sketch/灵感/书籍_75.png",
+                                                    "sketch/灵感/书籍_85.png",
+                                                    "sketch/灵感/书籍_92.png",
+                                                    "sketch/灵感/书籍_100.png",
+                                                    "sketch/灵感/书籍_108.png",
+                                                    "sketch/灵感/书籍_115.png",
+                                                    "sketch/灵感/书籍_125.png",
+                                                    "sketch/灵感/书籍_140.png",
+                                                    "sketch/灵感/书籍_150.png",
+                                                    "sketch/灵感/书籍_160.png"
+                                                ],
+                                                "roi": [
+                                                    770,
+                                                    105,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/动物_60.png",
+                                                    "sketch/灵感/动物_67.png",
+                                                    "sketch/灵感/动物_75.png",
+                                                    "sketch/灵感/动物_85.png",
+                                                    "sketch/灵感/动物_92.png",
+                                                    "sketch/灵感/动物_100.png",
+                                                    "sketch/灵感/动物_108.png",
+                                                    "sketch/灵感/动物_115.png",
+                                                    "sketch/灵感/动物_125.png",
+                                                    "sketch/灵感/动物_140.png",
+                                                    "sketch/灵感/动物_150.png",
+                                                    "sketch/灵感/动物_160.png"
+                                                ],
+                                                "roi": [
+                                                    770,
+                                                    105,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/书籍_60.png",
+                                                    "sketch/灵感/书籍_67.png",
+                                                    "sketch/灵感/书籍_75.png",
+                                                    "sketch/灵感/书籍_85.png",
+                                                    "sketch/灵感/书籍_92.png",
+                                                    "sketch/灵感/书籍_100.png",
+                                                    "sketch/灵感/书籍_108.png",
+                                                    "sketch/灵感/书籍_115.png",
+                                                    "sketch/灵感/书籍_125.png",
+                                                    "sketch/灵感/书籍_140.png",
+                                                    "sketch/灵感/书籍_150.png",
+                                                    "sketch/灵感/书籍_160.png"
+                                                ],
+                                                "roi": [
+                                                    461,
+                                                    468,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/动物_60.png",
+                                                    "sketch/灵感/动物_67.png",
+                                                    "sketch/灵感/动物_75.png",
+                                                    "sketch/灵感/动物_85.png",
+                                                    "sketch/灵感/动物_92.png",
+                                                    "sketch/灵感/动物_100.png",
+                                                    "sketch/灵感/动物_108.png",
+                                                    "sketch/灵感/动物_115.png",
+                                                    "sketch/灵感/动物_125.png",
+                                                    "sketch/灵感/动物_140.png",
+                                                    "sketch/灵感/动物_150.png",
+                                                    "sketch/灵感/动物_160.png"
+                                                ],
+                                                "roi": [
+                                                    270,
+                                                    265,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/书籍_60.png",
+                                                    "sketch/灵感/书籍_67.png",
+                                                    "sketch/灵感/书籍_75.png",
+                                                    "sketch/灵感/书籍_85.png",
+                                                    "sketch/灵感/书籍_92.png",
+                                                    "sketch/灵感/书籍_100.png",
+                                                    "sketch/灵感/书籍_108.png",
+                                                    "sketch/灵感/书籍_115.png",
+                                                    "sketch/灵感/书籍_125.png",
+                                                    "sketch/灵感/书籍_140.png",
+                                                    "sketch/灵感/书籍_150.png",
+                                                    "sketch/灵感/书籍_160.png"
+                                                ],
+                                                "roi": [
+                                                    937,
+                                                    230,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/动物_60.png",
+                                                    "sketch/灵感/动物_67.png",
+                                                    "sketch/灵感/动物_75.png",
+                                                    "sketch/灵感/动物_85.png",
+                                                    "sketch/灵感/动物_92.png",
+                                                    "sketch/灵感/动物_100.png",
+                                                    "sketch/灵感/动物_108.png",
+                                                    "sketch/灵感/动物_115.png",
+                                                    "sketch/灵感/动物_125.png",
+                                                    "sketch/灵感/动物_140.png",
+                                                    "sketch/灵感/动物_150.png",
+                                                    "sketch/灵感/动物_160.png"
+                                                ],
+                                                "roi": [
+                                                    937,
+                                                    230,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "TemplateMatch",
+                                            "param": {
+                                                "template": [
+                                                    "sketch/灵感/书籍_60.png",
+                                                    "sketch/灵感/书籍_67.png",
+                                                    "sketch/灵感/书籍_75.png",
+                                                    "sketch/灵感/书籍_85.png",
+                                                    "sketch/灵感/书籍_92.png",
+                                                    "sketch/灵感/书籍_100.png",
+                                                    "sketch/灵感/书籍_108.png",
+                                                    "sketch/灵感/书籍_115.png",
+                                                    "sketch/灵感/书籍_125.png",
+                                                    "sketch/灵感/书籍_140.png",
+                                                    "sketch/灵感/书籍_150.png",
+                                                    "sketch/灵感/书籍_160.png"
+                                                ],
+                                                "roi": [
+                                                    270,
+                                                    265,
+                                                    150,
+                                                    150
+                                                ],
+                                                "threshold": 0.65,
+                                                "green_mask": true,
+                                                "order_by": "Score"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": "速写_灵_读书的猫_1",
+                "end": [
+                    "速写_灵_读书的猫_3",
+                    "速写_灵_读书的猫_2"
+                ],
+                "duration": [
+                    600,
+                    600
+                ],
+                "end_hold": 200
+            }
+        },
+        "post_delay": 800,
+        "max_hit": 1,
+        "next": [
+            "速写_确定"
+        ],
+        "on_error": [
+            "速写_未知题目_截图"
+        ]
+    },
+    "速写_连_读书的猫": {
+        "desc": "「爱读书的猫」：从第 1 个气泡拖到第 2、第 3 个，一笔连完",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "读书的猫",
+                "roi": [
+                    20,
+                    35,
+                    470,
+                    55
+                ]
+            }
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": "速写_灵_读书的猫_1",
+                "end": [
+                    "速写_灵_读书的猫_2",
+                    "速写_灵_读书的猫_3"
+                ],
+                "duration": [
+                    600,
+                    600
+                ],
+                "end_hold": 200
+            }
+        },
+        "post_delay": 800,
+        "max_hit": 1,
+        "timeout": 5000,
+        "next": [
+            "速写_确定"
+        ],
+        "on_error": [
+            "速写_未知题目_截图"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Dimgray]速写：题目「读书的猫」→「爱读书的猫」，连 动物、书籍、复古[/color]"
+        }
+    },
     "速写_猜_贝壳王子": {
         "desc": "猜题：3 个题材（海浪、贝壳、王冠）的图标都在画面上 → 按图鉴「贝壳王子」连（题目文字不在题库里；连对是 S，猜错最多 B）",
         "recognition": {
@@ -31342,1609 +32869,6 @@
         ],
         "focus": {
             "Node.Action.Succeeded": "[color:Deepskyblue]速写：题目不在题库里，按图标猜是「海鲜大餐」，连 鱼类、美食、贝壳[/color]"
-        }
-    },
-    "速写_猜_爱读书的猫": {
-        "desc": "猜题：3 个题材（动物、书籍、复古）的图标都在画面上 → 按图鉴「爱读书的猫」连（题目文字不在题库里；连对是 S，猜错最多 B）",
-        "recognition": {
-            "type": "And",
-            "param": {
-                "all_of": [
-                    {
-                        "recognition": {
-                            "type": "TemplateMatch",
-                            "param": {
-                                "template": [
-                                    "sketch/灵感/动物_60.png",
-                                    "sketch/灵感/动物_67.png",
-                                    "sketch/灵感/动物_75.png",
-                                    "sketch/灵感/动物_85.png",
-                                    "sketch/灵感/动物_92.png",
-                                    "sketch/灵感/动物_100.png",
-                                    "sketch/灵感/动物_108.png",
-                                    "sketch/灵感/动物_115.png",
-                                    "sketch/灵感/动物_125.png",
-                                    "sketch/灵感/动物_140.png",
-                                    "sketch/灵感/动物_150.png",
-                                    "sketch/灵感/动物_160.png"
-                                ],
-                                "roi": [
-                                    100,
-                                    90,
-                                    1100,
-                                    540
-                                ],
-                                "threshold": 0.65,
-                                "green_mask": true,
-                                "order_by": "Score"
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "TemplateMatch",
-                            "param": {
-                                "template": [
-                                    "sketch/灵感/书籍_60.png",
-                                    "sketch/灵感/书籍_67.png",
-                                    "sketch/灵感/书籍_75.png",
-                                    "sketch/灵感/书籍_85.png",
-                                    "sketch/灵感/书籍_92.png",
-                                    "sketch/灵感/书籍_100.png",
-                                    "sketch/灵感/书籍_108.png",
-                                    "sketch/灵感/书籍_115.png",
-                                    "sketch/灵感/书籍_125.png",
-                                    "sketch/灵感/书籍_140.png",
-                                    "sketch/灵感/书籍_150.png",
-                                    "sketch/灵感/书籍_160.png"
-                                ],
-                                "roi": [
-                                    100,
-                                    90,
-                                    1100,
-                                    540
-                                ],
-                                "threshold": 0.65,
-                                "green_mask": true,
-                                "order_by": "Score"
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "TemplateMatch",
-                            "param": {
-                                "template": [
-                                    "sketch/灵感/复古_60.png",
-                                    "sketch/灵感/复古_67.png",
-                                    "sketch/灵感/复古_75.png",
-                                    "sketch/灵感/复古_85.png",
-                                    "sketch/灵感/复古_92.png",
-                                    "sketch/灵感/复古_100.png",
-                                    "sketch/灵感/复古_108.png",
-                                    "sketch/灵感/复古_115.png",
-                                    "sketch/灵感/复古_125.png",
-                                    "sketch/灵感/复古_140.png",
-                                    "sketch/灵感/复古_150.png",
-                                    "sketch/灵感/复古_160.png"
-                                ],
-                                "roi": [
-                                    100,
-                                    90,
-                                    1100,
-                                    540
-                                ],
-                                "threshold": 0.65,
-                                "green_mask": true,
-                                "order_by": "Score"
-                            }
-                        }
-                    }
-                ]
-            }
-        },
-        "action": "DoNothing",
-        "next": [
-            "速写_灵_猜_爱读书的猫_1"
-        ],
-        "timeout": 1000
-    },
-    "速写_灵_猜_爱读书的猫_1": {
-        "desc": "题材「动物」的气泡（图标 动物）",
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "sketch/灵感/动物_60.png",
-                    "sketch/灵感/动物_67.png",
-                    "sketch/灵感/动物_75.png",
-                    "sketch/灵感/动物_85.png",
-                    "sketch/灵感/动物_92.png",
-                    "sketch/灵感/动物_100.png",
-                    "sketch/灵感/动物_108.png",
-                    "sketch/灵感/动物_115.png",
-                    "sketch/灵感/动物_125.png",
-                    "sketch/灵感/动物_140.png",
-                    "sketch/灵感/动物_150.png",
-                    "sketch/灵感/动物_160.png"
-                ],
-                "roi": [
-                    100,
-                    90,
-                    1100,
-                    540
-                ],
-                "threshold": 0.65,
-                "green_mask": true,
-                "order_by": "Score"
-            }
-        },
-        "action": "DoNothing",
-        "timeout": 3000,
-        "next": [
-            "速写_灵_猜_爱读书的猫_2"
-        ],
-        "on_error": [
-            "速写_未知_清线",
-            "速写_未知_连线_1"
-        ]
-    },
-    "速写_灵_猜_爱读书的猫_2": {
-        "desc": "题材「书籍」的气泡（图标 书籍）",
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "sketch/灵感/书籍_60.png",
-                    "sketch/灵感/书籍_67.png",
-                    "sketch/灵感/书籍_75.png",
-                    "sketch/灵感/书籍_85.png",
-                    "sketch/灵感/书籍_92.png",
-                    "sketch/灵感/书籍_100.png",
-                    "sketch/灵感/书籍_108.png",
-                    "sketch/灵感/书籍_115.png",
-                    "sketch/灵感/书籍_125.png",
-                    "sketch/灵感/书籍_140.png",
-                    "sketch/灵感/书籍_150.png",
-                    "sketch/灵感/书籍_160.png"
-                ],
-                "roi": [
-                    100,
-                    90,
-                    1100,
-                    540
-                ],
-                "threshold": 0.65,
-                "green_mask": true,
-                "order_by": "Score"
-            }
-        },
-        "action": "DoNothing",
-        "timeout": 3000,
-        "next": [
-            "速写_灵_猜_爱读书的猫_3"
-        ],
-        "on_error": [
-            "速写_未知_清线",
-            "速写_未知_连线_1"
-        ]
-    },
-    "速写_灵_猜_爱读书的猫_3": {
-        "desc": "题材「复古」的气泡（图标 复古）",
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "sketch/灵感/复古_60.png",
-                    "sketch/灵感/复古_67.png",
-                    "sketch/灵感/复古_75.png",
-                    "sketch/灵感/复古_85.png",
-                    "sketch/灵感/复古_92.png",
-                    "sketch/灵感/复古_100.png",
-                    "sketch/灵感/复古_108.png",
-                    "sketch/灵感/复古_115.png",
-                    "sketch/灵感/复古_125.png",
-                    "sketch/灵感/复古_140.png",
-                    "sketch/灵感/复古_150.png",
-                    "sketch/灵感/复古_160.png"
-                ],
-                "roi": [
-                    100,
-                    90,
-                    1100,
-                    540
-                ],
-                "threshold": 0.65,
-                "green_mask": true,
-                "order_by": "Score"
-            }
-        },
-        "action": "DoNothing",
-        "timeout": 3000,
-        "next": [
-            "速写_连_猜_爱读书的猫_中1",
-            "速写_连_猜_爱读书的猫_中2",
-            "速写_连_猜_爱读书的猫_中3",
-            "速写_连_猜_爱读书的猫"
-        ],
-        "on_error": [
-            "速写_未知_清线",
-            "速写_未知_连线_1"
-        ]
-    },
-    "速写_连_猜_爱读书的猫_中1": {
-        "desc": "「书籍」「复古」在对角位置（直线会穿过正中间的气泡）：改成先连「书籍」→「动物」→「复古」",
-        "recognition": {
-            "type": "Or",
-            "param": {
-                "any_of": [
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/书籍_60.png",
-                                                    "sketch/灵感/书籍_67.png",
-                                                    "sketch/灵感/书籍_75.png",
-                                                    "sketch/灵感/书籍_85.png",
-                                                    "sketch/灵感/书籍_92.png",
-                                                    "sketch/灵感/书籍_100.png",
-                                                    "sketch/灵感/书籍_108.png",
-                                                    "sketch/灵感/书籍_115.png",
-                                                    "sketch/灵感/书籍_125.png",
-                                                    "sketch/灵感/书籍_140.png",
-                                                    "sketch/灵感/书籍_150.png",
-                                                    "sketch/灵感/书籍_160.png"
-                                                ],
-                                                "roi": [
-                                                    419,
-                                                    90,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/复古_60.png",
-                                                    "sketch/灵感/复古_67.png",
-                                                    "sketch/灵感/复古_75.png",
-                                                    "sketch/灵感/复古_85.png",
-                                                    "sketch/灵感/复古_92.png",
-                                                    "sketch/灵感/复古_100.png",
-                                                    "sketch/灵感/复古_108.png",
-                                                    "sketch/灵感/复古_115.png",
-                                                    "sketch/灵感/复古_125.png",
-                                                    "sketch/灵感/复古_140.png",
-                                                    "sketch/灵感/复古_150.png",
-                                                    "sketch/灵感/复古_160.png"
-                                                ],
-                                                "roi": [
-                                                    822,
-                                                    408,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/书籍_60.png",
-                                                    "sketch/灵感/书籍_67.png",
-                                                    "sketch/灵感/书籍_75.png",
-                                                    "sketch/灵感/书籍_85.png",
-                                                    "sketch/灵感/书籍_92.png",
-                                                    "sketch/灵感/书籍_100.png",
-                                                    "sketch/灵感/书籍_108.png",
-                                                    "sketch/灵感/书籍_115.png",
-                                                    "sketch/灵感/书籍_125.png",
-                                                    "sketch/灵感/书籍_140.png",
-                                                    "sketch/灵感/书籍_150.png",
-                                                    "sketch/灵感/书籍_160.png"
-                                                ],
-                                                "roi": [
-                                                    822,
-                                                    408,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/复古_60.png",
-                                                    "sketch/灵感/复古_67.png",
-                                                    "sketch/灵感/复古_75.png",
-                                                    "sketch/灵感/复古_85.png",
-                                                    "sketch/灵感/复古_92.png",
-                                                    "sketch/灵感/复古_100.png",
-                                                    "sketch/灵感/复古_108.png",
-                                                    "sketch/灵感/复古_115.png",
-                                                    "sketch/灵感/复古_125.png",
-                                                    "sketch/灵感/复古_140.png",
-                                                    "sketch/灵感/复古_150.png",
-                                                    "sketch/灵感/复古_160.png"
-                                                ],
-                                                "roi": [
-                                                    419,
-                                                    90,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/书籍_60.png",
-                                                    "sketch/灵感/书籍_67.png",
-                                                    "sketch/灵感/书籍_75.png",
-                                                    "sketch/灵感/书籍_85.png",
-                                                    "sketch/灵感/书籍_92.png",
-                                                    "sketch/灵感/书籍_100.png",
-                                                    "sketch/灵感/书籍_108.png",
-                                                    "sketch/灵感/书籍_115.png",
-                                                    "sketch/灵感/书籍_125.png",
-                                                    "sketch/灵感/书籍_140.png",
-                                                    "sketch/灵感/书籍_150.png",
-                                                    "sketch/灵感/书籍_160.png"
-                                                ],
-                                                "roi": [
-                                                    461,
-                                                    468,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/复古_60.png",
-                                                    "sketch/灵感/复古_67.png",
-                                                    "sketch/灵感/复古_75.png",
-                                                    "sketch/灵感/复古_85.png",
-                                                    "sketch/灵感/复古_92.png",
-                                                    "sketch/灵感/复古_100.png",
-                                                    "sketch/灵感/复古_108.png",
-                                                    "sketch/灵感/复古_115.png",
-                                                    "sketch/灵感/复古_125.png",
-                                                    "sketch/灵感/复古_140.png",
-                                                    "sketch/灵感/复古_150.png",
-                                                    "sketch/灵感/复古_160.png"
-                                                ],
-                                                "roi": [
-                                                    770,
-                                                    105,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/书籍_60.png",
-                                                    "sketch/灵感/书籍_67.png",
-                                                    "sketch/灵感/书籍_75.png",
-                                                    "sketch/灵感/书籍_85.png",
-                                                    "sketch/灵感/书籍_92.png",
-                                                    "sketch/灵感/书籍_100.png",
-                                                    "sketch/灵感/书籍_108.png",
-                                                    "sketch/灵感/书籍_115.png",
-                                                    "sketch/灵感/书籍_125.png",
-                                                    "sketch/灵感/书籍_140.png",
-                                                    "sketch/灵感/书籍_150.png",
-                                                    "sketch/灵感/书籍_160.png"
-                                                ],
-                                                "roi": [
-                                                    770,
-                                                    105,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/复古_60.png",
-                                                    "sketch/灵感/复古_67.png",
-                                                    "sketch/灵感/复古_75.png",
-                                                    "sketch/灵感/复古_85.png",
-                                                    "sketch/灵感/复古_92.png",
-                                                    "sketch/灵感/复古_100.png",
-                                                    "sketch/灵感/复古_108.png",
-                                                    "sketch/灵感/复古_115.png",
-                                                    "sketch/灵感/复古_125.png",
-                                                    "sketch/灵感/复古_140.png",
-                                                    "sketch/灵感/复古_150.png",
-                                                    "sketch/灵感/复古_160.png"
-                                                ],
-                                                "roi": [
-                                                    461,
-                                                    468,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/书籍_60.png",
-                                                    "sketch/灵感/书籍_67.png",
-                                                    "sketch/灵感/书籍_75.png",
-                                                    "sketch/灵感/书籍_85.png",
-                                                    "sketch/灵感/书籍_92.png",
-                                                    "sketch/灵感/书籍_100.png",
-                                                    "sketch/灵感/书籍_108.png",
-                                                    "sketch/灵感/书籍_115.png",
-                                                    "sketch/灵感/书籍_125.png",
-                                                    "sketch/灵感/书籍_140.png",
-                                                    "sketch/灵感/书籍_150.png",
-                                                    "sketch/灵感/书籍_160.png"
-                                                ],
-                                                "roi": [
-                                                    270,
-                                                    265,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/复古_60.png",
-                                                    "sketch/灵感/复古_67.png",
-                                                    "sketch/灵感/复古_75.png",
-                                                    "sketch/灵感/复古_85.png",
-                                                    "sketch/灵感/复古_92.png",
-                                                    "sketch/灵感/复古_100.png",
-                                                    "sketch/灵感/复古_108.png",
-                                                    "sketch/灵感/复古_115.png",
-                                                    "sketch/灵感/复古_125.png",
-                                                    "sketch/灵感/复古_140.png",
-                                                    "sketch/灵感/复古_150.png",
-                                                    "sketch/灵感/复古_160.png"
-                                                ],
-                                                "roi": [
-                                                    937,
-                                                    230,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/书籍_60.png",
-                                                    "sketch/灵感/书籍_67.png",
-                                                    "sketch/灵感/书籍_75.png",
-                                                    "sketch/灵感/书籍_85.png",
-                                                    "sketch/灵感/书籍_92.png",
-                                                    "sketch/灵感/书籍_100.png",
-                                                    "sketch/灵感/书籍_108.png",
-                                                    "sketch/灵感/书籍_115.png",
-                                                    "sketch/灵感/书籍_125.png",
-                                                    "sketch/灵感/书籍_140.png",
-                                                    "sketch/灵感/书籍_150.png",
-                                                    "sketch/灵感/书籍_160.png"
-                                                ],
-                                                "roi": [
-                                                    937,
-                                                    230,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/复古_60.png",
-                                                    "sketch/灵感/复古_67.png",
-                                                    "sketch/灵感/复古_75.png",
-                                                    "sketch/灵感/复古_85.png",
-                                                    "sketch/灵感/复古_92.png",
-                                                    "sketch/灵感/复古_100.png",
-                                                    "sketch/灵感/复古_108.png",
-                                                    "sketch/灵感/复古_115.png",
-                                                    "sketch/灵感/复古_125.png",
-                                                    "sketch/灵感/复古_140.png",
-                                                    "sketch/灵感/复古_150.png",
-                                                    "sketch/灵感/复古_160.png"
-                                                ],
-                                                "roi": [
-                                                    270,
-                                                    265,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                ]
-            }
-        },
-        "action": {
-            "type": "Swipe",
-            "param": {
-                "begin": "速写_灵_猜_爱读书的猫_2",
-                "end": [
-                    "速写_灵_猜_爱读书的猫_1",
-                    "速写_灵_猜_爱读书的猫_3"
-                ],
-                "duration": [
-                    600,
-                    600
-                ],
-                "end_hold": 200
-            }
-        },
-        "post_delay": 800,
-        "max_hit": 1,
-        "next": [
-            "速写_确定"
-        ],
-        "on_error": [
-            "速写_未知_清线",
-            "速写_未知_连线_1"
-        ]
-    },
-    "速写_连_猜_爱读书的猫_中2": {
-        "desc": "「动物」「复古」在对角位置（直线会穿过正中间的气泡）：改成先连「动物」→「书籍」→「复古」",
-        "recognition": {
-            "type": "Or",
-            "param": {
-                "any_of": [
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/动物_60.png",
-                                                    "sketch/灵感/动物_67.png",
-                                                    "sketch/灵感/动物_75.png",
-                                                    "sketch/灵感/动物_85.png",
-                                                    "sketch/灵感/动物_92.png",
-                                                    "sketch/灵感/动物_100.png",
-                                                    "sketch/灵感/动物_108.png",
-                                                    "sketch/灵感/动物_115.png",
-                                                    "sketch/灵感/动物_125.png",
-                                                    "sketch/灵感/动物_140.png",
-                                                    "sketch/灵感/动物_150.png",
-                                                    "sketch/灵感/动物_160.png"
-                                                ],
-                                                "roi": [
-                                                    419,
-                                                    90,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/复古_60.png",
-                                                    "sketch/灵感/复古_67.png",
-                                                    "sketch/灵感/复古_75.png",
-                                                    "sketch/灵感/复古_85.png",
-                                                    "sketch/灵感/复古_92.png",
-                                                    "sketch/灵感/复古_100.png",
-                                                    "sketch/灵感/复古_108.png",
-                                                    "sketch/灵感/复古_115.png",
-                                                    "sketch/灵感/复古_125.png",
-                                                    "sketch/灵感/复古_140.png",
-                                                    "sketch/灵感/复古_150.png",
-                                                    "sketch/灵感/复古_160.png"
-                                                ],
-                                                "roi": [
-                                                    822,
-                                                    408,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/动物_60.png",
-                                                    "sketch/灵感/动物_67.png",
-                                                    "sketch/灵感/动物_75.png",
-                                                    "sketch/灵感/动物_85.png",
-                                                    "sketch/灵感/动物_92.png",
-                                                    "sketch/灵感/动物_100.png",
-                                                    "sketch/灵感/动物_108.png",
-                                                    "sketch/灵感/动物_115.png",
-                                                    "sketch/灵感/动物_125.png",
-                                                    "sketch/灵感/动物_140.png",
-                                                    "sketch/灵感/动物_150.png",
-                                                    "sketch/灵感/动物_160.png"
-                                                ],
-                                                "roi": [
-                                                    822,
-                                                    408,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/复古_60.png",
-                                                    "sketch/灵感/复古_67.png",
-                                                    "sketch/灵感/复古_75.png",
-                                                    "sketch/灵感/复古_85.png",
-                                                    "sketch/灵感/复古_92.png",
-                                                    "sketch/灵感/复古_100.png",
-                                                    "sketch/灵感/复古_108.png",
-                                                    "sketch/灵感/复古_115.png",
-                                                    "sketch/灵感/复古_125.png",
-                                                    "sketch/灵感/复古_140.png",
-                                                    "sketch/灵感/复古_150.png",
-                                                    "sketch/灵感/复古_160.png"
-                                                ],
-                                                "roi": [
-                                                    419,
-                                                    90,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/动物_60.png",
-                                                    "sketch/灵感/动物_67.png",
-                                                    "sketch/灵感/动物_75.png",
-                                                    "sketch/灵感/动物_85.png",
-                                                    "sketch/灵感/动物_92.png",
-                                                    "sketch/灵感/动物_100.png",
-                                                    "sketch/灵感/动物_108.png",
-                                                    "sketch/灵感/动物_115.png",
-                                                    "sketch/灵感/动物_125.png",
-                                                    "sketch/灵感/动物_140.png",
-                                                    "sketch/灵感/动物_150.png",
-                                                    "sketch/灵感/动物_160.png"
-                                                ],
-                                                "roi": [
-                                                    461,
-                                                    468,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/复古_60.png",
-                                                    "sketch/灵感/复古_67.png",
-                                                    "sketch/灵感/复古_75.png",
-                                                    "sketch/灵感/复古_85.png",
-                                                    "sketch/灵感/复古_92.png",
-                                                    "sketch/灵感/复古_100.png",
-                                                    "sketch/灵感/复古_108.png",
-                                                    "sketch/灵感/复古_115.png",
-                                                    "sketch/灵感/复古_125.png",
-                                                    "sketch/灵感/复古_140.png",
-                                                    "sketch/灵感/复古_150.png",
-                                                    "sketch/灵感/复古_160.png"
-                                                ],
-                                                "roi": [
-                                                    770,
-                                                    105,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/动物_60.png",
-                                                    "sketch/灵感/动物_67.png",
-                                                    "sketch/灵感/动物_75.png",
-                                                    "sketch/灵感/动物_85.png",
-                                                    "sketch/灵感/动物_92.png",
-                                                    "sketch/灵感/动物_100.png",
-                                                    "sketch/灵感/动物_108.png",
-                                                    "sketch/灵感/动物_115.png",
-                                                    "sketch/灵感/动物_125.png",
-                                                    "sketch/灵感/动物_140.png",
-                                                    "sketch/灵感/动物_150.png",
-                                                    "sketch/灵感/动物_160.png"
-                                                ],
-                                                "roi": [
-                                                    770,
-                                                    105,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/复古_60.png",
-                                                    "sketch/灵感/复古_67.png",
-                                                    "sketch/灵感/复古_75.png",
-                                                    "sketch/灵感/复古_85.png",
-                                                    "sketch/灵感/复古_92.png",
-                                                    "sketch/灵感/复古_100.png",
-                                                    "sketch/灵感/复古_108.png",
-                                                    "sketch/灵感/复古_115.png",
-                                                    "sketch/灵感/复古_125.png",
-                                                    "sketch/灵感/复古_140.png",
-                                                    "sketch/灵感/复古_150.png",
-                                                    "sketch/灵感/复古_160.png"
-                                                ],
-                                                "roi": [
-                                                    461,
-                                                    468,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/动物_60.png",
-                                                    "sketch/灵感/动物_67.png",
-                                                    "sketch/灵感/动物_75.png",
-                                                    "sketch/灵感/动物_85.png",
-                                                    "sketch/灵感/动物_92.png",
-                                                    "sketch/灵感/动物_100.png",
-                                                    "sketch/灵感/动物_108.png",
-                                                    "sketch/灵感/动物_115.png",
-                                                    "sketch/灵感/动物_125.png",
-                                                    "sketch/灵感/动物_140.png",
-                                                    "sketch/灵感/动物_150.png",
-                                                    "sketch/灵感/动物_160.png"
-                                                ],
-                                                "roi": [
-                                                    270,
-                                                    265,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/复古_60.png",
-                                                    "sketch/灵感/复古_67.png",
-                                                    "sketch/灵感/复古_75.png",
-                                                    "sketch/灵感/复古_85.png",
-                                                    "sketch/灵感/复古_92.png",
-                                                    "sketch/灵感/复古_100.png",
-                                                    "sketch/灵感/复古_108.png",
-                                                    "sketch/灵感/复古_115.png",
-                                                    "sketch/灵感/复古_125.png",
-                                                    "sketch/灵感/复古_140.png",
-                                                    "sketch/灵感/复古_150.png",
-                                                    "sketch/灵感/复古_160.png"
-                                                ],
-                                                "roi": [
-                                                    937,
-                                                    230,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/动物_60.png",
-                                                    "sketch/灵感/动物_67.png",
-                                                    "sketch/灵感/动物_75.png",
-                                                    "sketch/灵感/动物_85.png",
-                                                    "sketch/灵感/动物_92.png",
-                                                    "sketch/灵感/动物_100.png",
-                                                    "sketch/灵感/动物_108.png",
-                                                    "sketch/灵感/动物_115.png",
-                                                    "sketch/灵感/动物_125.png",
-                                                    "sketch/灵感/动物_140.png",
-                                                    "sketch/灵感/动物_150.png",
-                                                    "sketch/灵感/动物_160.png"
-                                                ],
-                                                "roi": [
-                                                    937,
-                                                    230,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/复古_60.png",
-                                                    "sketch/灵感/复古_67.png",
-                                                    "sketch/灵感/复古_75.png",
-                                                    "sketch/灵感/复古_85.png",
-                                                    "sketch/灵感/复古_92.png",
-                                                    "sketch/灵感/复古_100.png",
-                                                    "sketch/灵感/复古_108.png",
-                                                    "sketch/灵感/复古_115.png",
-                                                    "sketch/灵感/复古_125.png",
-                                                    "sketch/灵感/复古_140.png",
-                                                    "sketch/灵感/复古_150.png",
-                                                    "sketch/灵感/复古_160.png"
-                                                ],
-                                                "roi": [
-                                                    270,
-                                                    265,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                ]
-            }
-        },
-        "action": {
-            "type": "Swipe",
-            "param": {
-                "begin": "速写_灵_猜_爱读书的猫_1",
-                "end": [
-                    "速写_灵_猜_爱读书的猫_2",
-                    "速写_灵_猜_爱读书的猫_3"
-                ],
-                "duration": [
-                    600,
-                    600
-                ],
-                "end_hold": 200
-            }
-        },
-        "post_delay": 800,
-        "max_hit": 1,
-        "next": [
-            "速写_确定"
-        ],
-        "on_error": [
-            "速写_未知_清线",
-            "速写_未知_连线_1"
-        ]
-    },
-    "速写_连_猜_爱读书的猫_中3": {
-        "desc": "「动物」「书籍」在对角位置（直线会穿过正中间的气泡）：改成先连「动物」→「复古」→「书籍」",
-        "recognition": {
-            "type": "Or",
-            "param": {
-                "any_of": [
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/动物_60.png",
-                                                    "sketch/灵感/动物_67.png",
-                                                    "sketch/灵感/动物_75.png",
-                                                    "sketch/灵感/动物_85.png",
-                                                    "sketch/灵感/动物_92.png",
-                                                    "sketch/灵感/动物_100.png",
-                                                    "sketch/灵感/动物_108.png",
-                                                    "sketch/灵感/动物_115.png",
-                                                    "sketch/灵感/动物_125.png",
-                                                    "sketch/灵感/动物_140.png",
-                                                    "sketch/灵感/动物_150.png",
-                                                    "sketch/灵感/动物_160.png"
-                                                ],
-                                                "roi": [
-                                                    419,
-                                                    90,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/书籍_60.png",
-                                                    "sketch/灵感/书籍_67.png",
-                                                    "sketch/灵感/书籍_75.png",
-                                                    "sketch/灵感/书籍_85.png",
-                                                    "sketch/灵感/书籍_92.png",
-                                                    "sketch/灵感/书籍_100.png",
-                                                    "sketch/灵感/书籍_108.png",
-                                                    "sketch/灵感/书籍_115.png",
-                                                    "sketch/灵感/书籍_125.png",
-                                                    "sketch/灵感/书籍_140.png",
-                                                    "sketch/灵感/书籍_150.png",
-                                                    "sketch/灵感/书籍_160.png"
-                                                ],
-                                                "roi": [
-                                                    822,
-                                                    408,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/动物_60.png",
-                                                    "sketch/灵感/动物_67.png",
-                                                    "sketch/灵感/动物_75.png",
-                                                    "sketch/灵感/动物_85.png",
-                                                    "sketch/灵感/动物_92.png",
-                                                    "sketch/灵感/动物_100.png",
-                                                    "sketch/灵感/动物_108.png",
-                                                    "sketch/灵感/动物_115.png",
-                                                    "sketch/灵感/动物_125.png",
-                                                    "sketch/灵感/动物_140.png",
-                                                    "sketch/灵感/动物_150.png",
-                                                    "sketch/灵感/动物_160.png"
-                                                ],
-                                                "roi": [
-                                                    822,
-                                                    408,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/书籍_60.png",
-                                                    "sketch/灵感/书籍_67.png",
-                                                    "sketch/灵感/书籍_75.png",
-                                                    "sketch/灵感/书籍_85.png",
-                                                    "sketch/灵感/书籍_92.png",
-                                                    "sketch/灵感/书籍_100.png",
-                                                    "sketch/灵感/书籍_108.png",
-                                                    "sketch/灵感/书籍_115.png",
-                                                    "sketch/灵感/书籍_125.png",
-                                                    "sketch/灵感/书籍_140.png",
-                                                    "sketch/灵感/书籍_150.png",
-                                                    "sketch/灵感/书籍_160.png"
-                                                ],
-                                                "roi": [
-                                                    419,
-                                                    90,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/动物_60.png",
-                                                    "sketch/灵感/动物_67.png",
-                                                    "sketch/灵感/动物_75.png",
-                                                    "sketch/灵感/动物_85.png",
-                                                    "sketch/灵感/动物_92.png",
-                                                    "sketch/灵感/动物_100.png",
-                                                    "sketch/灵感/动物_108.png",
-                                                    "sketch/灵感/动物_115.png",
-                                                    "sketch/灵感/动物_125.png",
-                                                    "sketch/灵感/动物_140.png",
-                                                    "sketch/灵感/动物_150.png",
-                                                    "sketch/灵感/动物_160.png"
-                                                ],
-                                                "roi": [
-                                                    461,
-                                                    468,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/书籍_60.png",
-                                                    "sketch/灵感/书籍_67.png",
-                                                    "sketch/灵感/书籍_75.png",
-                                                    "sketch/灵感/书籍_85.png",
-                                                    "sketch/灵感/书籍_92.png",
-                                                    "sketch/灵感/书籍_100.png",
-                                                    "sketch/灵感/书籍_108.png",
-                                                    "sketch/灵感/书籍_115.png",
-                                                    "sketch/灵感/书籍_125.png",
-                                                    "sketch/灵感/书籍_140.png",
-                                                    "sketch/灵感/书籍_150.png",
-                                                    "sketch/灵感/书籍_160.png"
-                                                ],
-                                                "roi": [
-                                                    770,
-                                                    105,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/动物_60.png",
-                                                    "sketch/灵感/动物_67.png",
-                                                    "sketch/灵感/动物_75.png",
-                                                    "sketch/灵感/动物_85.png",
-                                                    "sketch/灵感/动物_92.png",
-                                                    "sketch/灵感/动物_100.png",
-                                                    "sketch/灵感/动物_108.png",
-                                                    "sketch/灵感/动物_115.png",
-                                                    "sketch/灵感/动物_125.png",
-                                                    "sketch/灵感/动物_140.png",
-                                                    "sketch/灵感/动物_150.png",
-                                                    "sketch/灵感/动物_160.png"
-                                                ],
-                                                "roi": [
-                                                    770,
-                                                    105,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/书籍_60.png",
-                                                    "sketch/灵感/书籍_67.png",
-                                                    "sketch/灵感/书籍_75.png",
-                                                    "sketch/灵感/书籍_85.png",
-                                                    "sketch/灵感/书籍_92.png",
-                                                    "sketch/灵感/书籍_100.png",
-                                                    "sketch/灵感/书籍_108.png",
-                                                    "sketch/灵感/书籍_115.png",
-                                                    "sketch/灵感/书籍_125.png",
-                                                    "sketch/灵感/书籍_140.png",
-                                                    "sketch/灵感/书籍_150.png",
-                                                    "sketch/灵感/书籍_160.png"
-                                                ],
-                                                "roi": [
-                                                    461,
-                                                    468,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/动物_60.png",
-                                                    "sketch/灵感/动物_67.png",
-                                                    "sketch/灵感/动物_75.png",
-                                                    "sketch/灵感/动物_85.png",
-                                                    "sketch/灵感/动物_92.png",
-                                                    "sketch/灵感/动物_100.png",
-                                                    "sketch/灵感/动物_108.png",
-                                                    "sketch/灵感/动物_115.png",
-                                                    "sketch/灵感/动物_125.png",
-                                                    "sketch/灵感/动物_140.png",
-                                                    "sketch/灵感/动物_150.png",
-                                                    "sketch/灵感/动物_160.png"
-                                                ],
-                                                "roi": [
-                                                    270,
-                                                    265,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/书籍_60.png",
-                                                    "sketch/灵感/书籍_67.png",
-                                                    "sketch/灵感/书籍_75.png",
-                                                    "sketch/灵感/书籍_85.png",
-                                                    "sketch/灵感/书籍_92.png",
-                                                    "sketch/灵感/书籍_100.png",
-                                                    "sketch/灵感/书籍_108.png",
-                                                    "sketch/灵感/书籍_115.png",
-                                                    "sketch/灵感/书籍_125.png",
-                                                    "sketch/灵感/书籍_140.png",
-                                                    "sketch/灵感/书籍_150.png",
-                                                    "sketch/灵感/书籍_160.png"
-                                                ],
-                                                "roi": [
-                                                    937,
-                                                    230,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "recognition": {
-                            "type": "And",
-                            "param": {
-                                "all_of": [
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/动物_60.png",
-                                                    "sketch/灵感/动物_67.png",
-                                                    "sketch/灵感/动物_75.png",
-                                                    "sketch/灵感/动物_85.png",
-                                                    "sketch/灵感/动物_92.png",
-                                                    "sketch/灵感/动物_100.png",
-                                                    "sketch/灵感/动物_108.png",
-                                                    "sketch/灵感/动物_115.png",
-                                                    "sketch/灵感/动物_125.png",
-                                                    "sketch/灵感/动物_140.png",
-                                                    "sketch/灵感/动物_150.png",
-                                                    "sketch/灵感/动物_160.png"
-                                                ],
-                                                "roi": [
-                                                    937,
-                                                    230,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "recognition": {
-                                            "type": "TemplateMatch",
-                                            "param": {
-                                                "template": [
-                                                    "sketch/灵感/书籍_60.png",
-                                                    "sketch/灵感/书籍_67.png",
-                                                    "sketch/灵感/书籍_75.png",
-                                                    "sketch/灵感/书籍_85.png",
-                                                    "sketch/灵感/书籍_92.png",
-                                                    "sketch/灵感/书籍_100.png",
-                                                    "sketch/灵感/书籍_108.png",
-                                                    "sketch/灵感/书籍_115.png",
-                                                    "sketch/灵感/书籍_125.png",
-                                                    "sketch/灵感/书籍_140.png",
-                                                    "sketch/灵感/书籍_150.png",
-                                                    "sketch/灵感/书籍_160.png"
-                                                ],
-                                                "roi": [
-                                                    270,
-                                                    265,
-                                                    150,
-                                                    150
-                                                ],
-                                                "threshold": 0.65,
-                                                "green_mask": true,
-                                                "order_by": "Score"
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                ]
-            }
-        },
-        "action": {
-            "type": "Swipe",
-            "param": {
-                "begin": "速写_灵_猜_爱读书的猫_1",
-                "end": [
-                    "速写_灵_猜_爱读书的猫_3",
-                    "速写_灵_猜_爱读书的猫_2"
-                ],
-                "duration": [
-                    600,
-                    600
-                ],
-                "end_hold": 200
-            }
-        },
-        "post_delay": 800,
-        "max_hit": 1,
-        "next": [
-            "速写_确定"
-        ],
-        "on_error": [
-            "速写_未知_清线",
-            "速写_未知_连线_1"
-        ]
-    },
-    "速写_连_猜_爱读书的猫": {
-        "desc": "「爱读书的猫」：从第 1 个气泡拖到第 2、第 3 个，一笔连完（按图标猜的）",
-        "action": {
-            "type": "Swipe",
-            "param": {
-                "begin": "速写_灵_猜_爱读书的猫_1",
-                "end": [
-                    "速写_灵_猜_爱读书的猫_2",
-                    "速写_灵_猜_爱读书的猫_3"
-                ],
-                "duration": [
-                    600,
-                    600
-                ],
-                "end_hold": 200
-            }
-        },
-        "post_delay": 800,
-        "max_hit": 1,
-        "timeout": 5000,
-        "next": [
-            "速写_确定"
-        ],
-        "on_error": [
-            "速写_未知_清线",
-            "速写_未知_连线_1"
-        ],
-        "focus": {
-            "Node.Action.Succeeded": "[color:Deepskyblue]速写：题目不在题库里，按图标猜是「爱读书的猫」，连 动物、书籍、复古[/color]"
         }
     },
     "速写_猜_读书的女生": {
@@ -52026,7 +51950,6 @@
         "next": [
             "速写_猜_贝壳王子",
             "速写_猜_海鲜大餐",
-            "速写_猜_爱读书的猫",
             "速写_猜_读书的女生",
             "速写_猜_捕捉星星的猫",
             "速写_猜_儿时记忆",
