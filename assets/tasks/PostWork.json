@@ -1,0 +1,13 @@
+{
+    "task": [
+        {
+            "name": "📤发布作品",
+            "entry": "发布作品",
+            "group": [
+                "daily"
+            ],
+            "default_check": false,
+            "description": "tasks/doc/PostWork.md"
+        }
+    ]
+}

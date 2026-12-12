@@ -1,0 +1,13 @@
+{
+    "task": [
+        {
+            "name": "📷拍照刷成就",
+            "entry": "拍照",
+            "group": [
+                "special"
+            ],
+            "default_check": false,
+            "description": "tasks/doc/Photo.md"
+        }
+    ]
+}

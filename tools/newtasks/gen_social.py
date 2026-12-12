@@ -1,0 +1,199 @@
+"""生成「💧日常喝水打卡」「📤发布作品」的流程（drink.json、post_work.json）。
+
+12-12 用户录屏（recordings/test_20261212-023454、test_20261212-024304）里的画面坐标，1280×720。
+两个任务都从主界面底栏「社交」进手机，入口识别照搬手偶剧场的「剧场_主界面点社交_全景 / _默认」。
+用法：python tools/newtasks/gen_social.py
+"""
+import copy, json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PIPE = os.path.join(ROOT, "assets", "resource", "pipeline")
+theater = json.load(open(os.path.join(PIPE, "theater.json"), encoding="utf-8"))
+
+POPS = ["[JumpBack]公共_晚点再说", "[JumpBack]公共_生日弹窗等待", "[JumpBack]公共_稍后再说", "[JumpBack]公共_不再提醒",
+        "[JumpBack]公共_我知道了", "[JumpBack]公共_出行邀约下次", "[JumpBack]公共_剧情我愿意"]
+PW = {"time": 500, "timeout": 2000, "rate_limit": 200}
+FAIL = ["公共_任务失败"]
+
+
+def ocr(exp, roi):
+    return {"recognition": {"type": "OCR", "param": {"expected": exp, "roi": roi}}}
+
+
+def social_entry(prefix, after):
+    d = {}
+    for kind in ("全景", "默认"):
+        src = theater[f"剧场_主界面点社交_{kind}"]
+        n = {k: copy.deepcopy(v) for k, v in src.items() if k != "next"}
+        n["desc"] = f"主界面进「社交」（照搬手偶剧场的同名节点）：{src.get('desc', '')}"
+        n["next"] = [after]
+        d[f"{prefix}_点社交_{kind}"] = n
+    return d
+
+
+# ---------------- 💧日常喝水打卡 ----------------
+MEN = ["艾因", "路辰", "罗夏", "司岚", "叶瑄"]          # 「让他提醒」弹窗里从左到右的顺序（录屏 a_040）
+AVATAR_X = [362, 507, 648, 797, 940]                     # 头像中心 x，y≈358
+
+drink = {}
+drink["喝水"] = {
+    "desc": "💧日常喝水打卡入口：回主界面 → 社交 → 「日常喝水」页签 → 打卡（每天只打一次）。可选每天换一位男主来提醒（先换人再打卡：打卡后再改设置会弹「今日已有打卡记录，修改后将重新进行计算」）",
+    "next": POPS + ["喝水_点社交_全景", "喝水_点社交_默认", "[JumpBack]公共_返回主界面"],
+    "timeout": 30000, "on_error": FAIL,
+    "focus": {"Node.Action.Starting": "[color:Dimgray]开始：日常喝水打卡[/color]"}}
+drink.update(social_entry("喝水", "喝水_社交页"))
+drink["喝水_社交页"] = {
+    "desc": "社交页：先切到「日常喝水」页签；今天打过卡就结束；开了「换人提醒」先去设置换人；否则点打卡",
+    "next": ["[JumpBack]喝水_切喝水页", "[JumpBack]公共_获得奖励", "[JumpBack]公共_点击空白继续",
+             "Flag_喝水完成", "喝水_去设置", "喝水_打卡"],
+    "timeout": 15000, "on_error": FAIL}
+drink["喝水_切喝水页"] = {
+    "desc": "社交页停在「观影券」页签（右边是三条观影任务）：点上面的「日常喝水」页签",
+    "recognition": {"type": "And", "param": {"all_of": [
+        ocr("日常喝水", [320, 200, 180, 60]),
+        ocr("观看一次他人的视频|点赞一次他人的视频|评论一次他人的视频", [150, 370, 500, 190])]}},
+    "action": {"type": "Click", "param": {"target": [345, 210, 130, 40]}},
+    "post_wait_freezes": PW, "max_hit": 3}
+MAIN = ocr("今日喝水", [160, 262, 140, 42])
+drink["Flag_喝水完成"] = {
+    "desc": "「今日喝水 a/b ml」a=b（打满了），或者右边出现「撤回」（今天已经打过卡）：今天的喝水打卡做完了。每天只打一次，不管设置里打卡次数是几",
+    "recognition": {"type": "And", "param": {"all_of": [MAIN, {"recognition": {"type": "Or", "param": {"any_of": [
+        ocr("^(\\d+)\\s*/\\s*\\1(?!\\d)", [295, 262, 140, 42]),
+        ocr("^撤回$", [478, 262, 80, 42])]}}}]}},
+    "pre_wait_freezes": PW,
+    "next": ["公共_返回主界面"],
+    "focus": {"Node.Action.Succeeded": "[color:Limegreen]日常喝水今天已打卡[/color]"}}
+drink["喝水_打卡"] = {
+    "desc": "喝水页左下「打卡」（杯子图标，下面是「打卡」两个字）：点图标",
+    "recognition": {"type": "And", "param": {"all_of": [MAIN, ocr("^打卡$", [215, 572, 80, 36])], "box_index": 1}},
+    "action": {"type": "Click", "param": {"target_offset": [5, -35, -10, 0]}},
+    "post_wait_freezes": {"time": 1000, "timeout": 5000, "rate_limit": 200},
+    "max_hit": 1, "timeout": 10000,
+    "next": ["[JumpBack]公共_获得奖励", "[JumpBack]公共_点击空白继续", "Flag_喝水完成"],
+    "on_error": FAIL,
+    "focus": {"Node.Action.Succeeded": "[color:Dimgray]日常喝水：打卡[/color]"}}
+
+# 换人提醒
+drink["喝水_去设置"] = {
+    "enabled": False,
+    "desc": "开了「换人提醒」（选项里勾了至少一位男主）才启用：还没打卡时先点右上「设置」换提醒的人",
+    "recognition": {"type": "And", "param": {"all_of": [MAIN, ocr("^设置$", [595, 262, 70, 42])], "box_index": 1}},
+    "action": {"type": "Click"}, "post_wait_freezes": PW, "max_hit": 1, "timeout": 10000,
+    "next": [f"喝水_现在是_{m}" for m in MEN] + ["喝水_不认识提醒人"],
+    "on_error": FAIL}
+BTN = [455, 260, 210, 46]  # 「让X 提醒」按钮
+for i, m in enumerate(MEN):
+    order = MEN[i + 1:] + MEN[:i]           # 从下一位开始轮
+    drink[f"喝水_现在是_{m}"] = {
+        "desc": f"设置页「让{m} 提醒」：换成勾选里排在{m}后面的第一位（顺序 艾因→路辰→罗夏→司岚→叶瑄→艾因…）；只勾了{m}或都没勾就不换",
+        "recognition": {"type": "OCR", "param": {"expected": f"让\\s*{m}", "roi": BTN}},
+        "action": "DoNothing",
+        "next": [f"喝水_换成_{o}" for o in order] + ["喝水_不换"]}
+for i, m in enumerate(MEN):
+    drink[f"喝水_换成_{m}"] = {
+        "enabled": False,
+        "desc": f"选项里勾了{m}才启用：点「让X 提醒」打开「让他提醒」弹窗",
+        "action": {"type": "Click", "param": {"target": [470, 266, 180, 36]}},
+        "post_wait_freezes": PW, "timeout": 8000,
+        "next": [f"喝水_选_{m}"], "on_error": FAIL}
+    drink[f"喝水_选_{m}"] = {
+        "desc": f"「让他提醒」弹窗：点{m}的头像（从左数第 {i + 1} 个）",
+        "recognition": {"type": "OCR", "param": {"expected": "让他提醒|负责日常喝水提醒", "roi": [430, 190, 430, 90]}},
+        "action": {"type": "Click", "param": {"target": [AVATAR_X[i] - 30, 330, 60, 55]}},
+        "post_wait_freezes": PW, "timeout": 8000,
+        "next": [f"喝水_选好_{m}"], "on_error": FAIL}
+    drink[f"喝水_选好_{m}"] = {
+        "desc": "弹窗里点「确定」",
+        "recognition": {"type": "OCR", "param": {"expected": "确\\s*定", "roi": [745, 460, 185, 50]}},
+        "action": {"type": "Click"}, "post_wait_freezes": PW, "timeout": 8000,
+        "next": [f"喝水_保存_{m}"], "on_error": FAIL}
+    drink[f"喝水_保存_{m}"] = {
+        "desc": f"设置页按钮已变成「让{m} 提醒」：点下面的「确定」保存",
+        "recognition": {"type": "OCR", "param": {"expected": f"让\\s*{m}", "roi": BTN}},
+        "action": {"type": "Click", "param": {"target": [436, 576, 205, 46]}},
+        "post_wait_freezes": PW, "timeout": 8000,
+        "next": ["[JumpBack]喝水_重算确定", "喝水_设置返回"], "on_error": FAIL,
+        "focus": {"Node.Action.Succeeded": f"[color:Dimgray]日常喝水：改成让{m}提醒[/color]"}}
+drink["喝水_重算确定"] = {
+    "desc": "「今日已有打卡记录，修改后将重新进行计算，是否确认保存修改？」点「确定」（正常不会出现：先换人再打卡）",
+    "recognition": {"type": "And", "param": {"all_of": [ocr("今日已有打卡记录", [300, 330, 680, 60]),
+                                                       ocr("确\\s*定", [720, 445, 185, 50])], "box_index": 1}},
+    "action": {"type": "Click"}, "post_wait_freezes": PW, "max_hit": 2}
+drink["喝水_不换"] = {
+    "desc": "勾选里只有现在这位（或没有可换的人）：不改，直接返回",
+    "action": {"type": "Click", "param": {"target": [180, 580, 45, 45]}},
+    "post_wait_freezes": PW, "timeout": 8000, "next": ["喝水_社交页"], "on_error": FAIL}
+drink["喝水_设置返回"] = {
+    "desc": "设置页（左边「打卡提醒」那一列）：点左下返回箭头回到喝水页",
+    "recognition": {"type": "OCR", "param": {"expected": "打卡提醒|每日喝水总量", "roi": [160, 262, 260, 110]}},
+    "action": {"type": "Click", "param": {"target": [180, 580, 45, 45]}},
+    "pre_wait_freezes": PW, "post_wait_freezes": PW, "timeout": 8000,
+    "next": ["喝水_社交页"], "on_error": FAIL}
+drink["喝水_不认识提醒人"] = {
+    "desc": "设置页认不出「让X 提醒」上的名字：不换人，返回去打卡",
+    "recognition": {"type": "OCR", "param": {"expected": "打卡提醒|每日喝水总量", "roi": [160, 262, 260, 110]}},
+    "action": {"type": "Click", "param": {"target": [180, 580, 45, 45]}},
+    "pre_wait_freezes": PW, "post_wait_freezes": PW, "timeout": 8000,
+    "next": ["喝水_社交页"], "on_error": FAIL,
+    "focus": {"Node.Action.Succeeded": "[color:Orange]日常喝水：没认出现在是谁提醒，这次不换人[/color]"}}
+
+# ---------------- 📤发布作品 ----------------
+post = {}
+post["发布作品"] = {
+    "desc": "📤发布作品入口：只为消掉手机「社交 → 作品」上的红点。作品页右下「+」带红点 = 有新作品没发：点「+」→ 选第一张 →「发布」。没红点就结束",
+    "next": POPS + ["发布_点社交_全景", "发布_点社交_默认", "[JumpBack]公共_返回主界面"],
+    "timeout": 30000, "on_error": FAIL,
+    "focus": {"Node.Action.Starting": "[color:Dimgray]开始：发布作品（清作品红点）[/color]"}}
+post.update(social_entry("发布", "发布_社交页"))
+post["发布_社交页"] = {
+    "desc": "社交页右边四宫格：点「作品」",
+    "next": ["[JumpBack]公共_获得奖励", "[JumpBack]公共_点击空白继续", "发布_点作品"],
+    "timeout": 15000, "on_error": FAIL}
+post["发布_点作品"] = {
+    "desc": "社交页「作品」格子（字在 y≈583，点图标）",
+    "recognition": {"type": "OCR", "param": {"expected": "^作品$", "roi": [770, 560, 95, 45]}},
+    "action": {"type": "Click", "param": {"target": [775, 470, 80, 80]}},
+    "post_wait_freezes": PW, "max_hit": 3, "timeout": 10000,
+    "next": ["发布_作品页"], "on_error": FAIL}
+LIST = ocr("^全部$", [220, 50, 120, 50])
+post["发布_作品页"] = {
+    "desc": "作品页（顶部「全部 / 发现 / 主题 / 收藏」）：右下「+」有红点就去发，没有就结束",
+    "recognition": LIST["recognition"],
+    "action": "DoNothing", "pre_wait_freezes": PW, "timeout": 10000,
+    "next": ["发布_点加号", "Flag_发布作品完成"], "on_error": FAIL}
+post["发布_点加号"] = {
+    "desc": "右下「+」按钮右上角的红点（录屏 c_032：红点中心 (1203,485)）。每次只发 1 张：录屏里发完一张后红点还在，不反复发",
+    "recognition": {"type": "And", "param": {"all_of": [LIST, {"recognition": {"type": "ColorMatch", "param": {
+        "roi": [1190, 472, 28, 28], "lower": [200, 60, 40], "upper": [255, 130, 110], "count": 80}}}]}},
+    "action": {"type": "Click", "param": {"target": [1155, 495, 50, 45]}},
+    "post_wait_freezes": PW, "max_hit": 1, "timeout": 10000,
+    "next": ["发布_选第一张"], "on_error": FAIL}
+post["发布_选第一张"] = {
+    "desc": "选作品弹窗（「作品 / 剧场」页签 + 底部「发布」）：点第一张",
+    "recognition": {"type": "And", "param": {"all_of": [ocr("^作品", [230, 120, 110, 45]), ocr("发\\s*布", [580, 545, 205, 55])]}},
+    "action": {"type": "Click", "param": {"target": [230, 260, 200, 170]}},
+    "post_wait_freezes": PW, "timeout": 10000,
+    "next": ["发布_点发布"], "on_error": FAIL}
+post["发布_点发布"] = {
+    "desc": "第一张选中（下面出现文字说明）后点「发布」",
+    "recognition": {"type": "OCR", "param": {"expected": "发\\s*布", "roi": [580, 545, 205, 55]}},
+    "action": {"type": "Click"}, "post_wait_freezes": {"time": 800, "timeout": 4000, "rate_limit": 200},
+    "timeout": 10000, "next": ["发布_详情页", "发布_作品页"], "on_error": FAIL,
+    "focus": {"Node.Action.Succeeded": "[color:Dimgray]发布作品：发了一张[/color]"}}
+post["发布_详情页"] = {
+    "desc": "发布后跳到这张作品的详情（左上「12/12」日期 + 点赞 / 评论 / 分享）：点左上返回回到作品页",
+    "recognition": {"type": "And", "param": {"all_of": [
+        {"recognition": {"type": "TemplateMatch", "param": {"template": ["common/返回按钮.png", "common/返回按钮_蝴蝶.png", "common/返回按钮_社交.png"], "roi": [20, 10, 120, 110], "threshold": 0.8}}},
+        {"recognition": {"type": "OCR", "param": {"expected": "^\\d+$", "roi": [745, 370, 330, 50]}}}]}},
+    "action": {"type": "Click", "param": {"target": [65, 60, 45, 45]}},
+    "post_wait_freezes": PW, "max_hit": 5, "timeout": 10000,
+    "next": ["发布_作品页"], "on_error": FAIL}
+post["Flag_发布作品完成"] = {
+    "desc": "作品页：「+」上没有红点（不用发），或者这次已经发过 1 张",
+    "recognition": LIST["recognition"],
+    "next": ["公共_返回主界面"],
+    "focus": {"Node.Action.Succeeded": "[color:Limegreen]发布作品完成[/color]"}}
+
+for name, d in (("drink.json", drink), ("post_work.json", post)):
+    open(os.path.join(PIPE, name), "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=4) + "\n")
+    print("写入", name, len(d), "个节点")

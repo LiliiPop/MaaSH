@@ -1,0 +1,690 @@
+{
+    "发布作品": {
+        "desc": "📤发布作品入口：只为消掉手机「社交 → 作品」上的红点。作品页右下「+」带红点 = 有新作品没发：点「+」→ 选第一张 →「发布」。没红点就结束",
+        "next": [
+            "[JumpBack]公共_晚点再说",
+            "[JumpBack]公共_生日弹窗等待",
+            "[JumpBack]公共_稍后再说",
+            "[JumpBack]公共_不再提醒",
+            "[JumpBack]公共_我知道了",
+            "[JumpBack]公共_出行邀约下次",
+            "[JumpBack]公共_剧情我愿意",
+            "发布_点社交_全景",
+            "发布_点社交_默认",
+            "[JumpBack]公共_返回主界面"
+        ],
+        "timeout": 30000,
+        "on_error": [
+            "公共_任务失败"
+        ],
+        "focus": {
+            "Node.Action.Starting": "[color:Dimgray]开始：发布作品（清作品红点）[/color]"
+        }
+    },
+    "发布_点社交_全景": {
+        "desc": "主界面进「社交」（照搬手偶剧场的同名节点）：全景 / 出行主题：主界面底栏右侧「社交」。10-24 实机：点在「社交」两个字上没反应，要点字左边的显示器图标（1095,665）",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    950,
+                                                                    290,
+                                                                    120,
+                                                                    80
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    930,
+                                                                    275,
+                                                                    160,
+                                                                    110
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    700,
+                                                                    635,
+                                                                    100,
+                                                                    60
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    680,
+                                                                    620,
+                                                                    140,
+                                                                    90
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "^校园$",
+                                                                "roi": [
+                                                                    950,
+                                                                    395,
+                                                                    110,
+                                                                    65
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "出行",
+                                                                "roi": [
+                                                                    1060,
+                                                                    390,
+                                                                    140,
+                                                                    75
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "社交",
+                                "roi": [
+                                    900,
+                                    630,
+                                    380,
+                                    80
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1078,
+                    648,
+                    40,
+                    38
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 3000,
+            "rate_limit": 200
+        },
+        "max_hit": 3,
+        "pre_delay": 500,
+        "next": [
+            "发布_社交页"
+        ]
+    },
+    "发布_点社交_默认": {
+        "desc": "主界面进「社交」（照搬手偶剧场的同名节点）：默认主题：场景里的「社交」字样（位置随房间不同，按字点）",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    180,
+                                                                    410,
+                                                                    95,
+                                                                    60
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    160,
+                                                                    395,
+                                                                    135,
+                                                                    90
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    780,
+                                                                    655,
+                                                                    85,
+                                                                    50
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    760,
+                                                                    640,
+                                                                    125,
+                                                                    80
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "出行|^行$",
+                                                                "roi": [
+                                                                    10,
+                                                                    395,
+                                                                    100,
+                                                                    65
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "出行|^行$",
+                                                                "roi": [
+                                                                    15,
+                                                                    400,
+                                                                    90,
+                                                                    55
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "^.?园$",
+                                                                "roi": [
+                                                                    10,
+                                                                    295,
+                                                                    80,
+                                                                    50
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^社交$",
+                                "roi": [
+                                    150,
+                                    120,
+                                    1000,
+                                    500
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 3000,
+            "rate_limit": 200
+        },
+        "max_hit": 3,
+        "next": [
+            "发布_社交页"
+        ]
+    },
+    "发布_社交页": {
+        "desc": "社交页右边四宫格：点「作品」",
+        "next": [
+            "[JumpBack]公共_获得奖励",
+            "[JumpBack]公共_点击空白继续",
+            "发布_点作品"
+        ],
+        "timeout": 15000,
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "发布_点作品": {
+        "desc": "社交页「作品」格子（字在 y≈583，点图标）",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "^作品$",
+                "roi": [
+                    770,
+                    560,
+                    95,
+                    45
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    775,
+                    470,
+                    80,
+                    80
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "max_hit": 3,
+        "timeout": 10000,
+        "next": [
+            "发布_作品页"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "发布_作品页": {
+        "desc": "作品页（顶部「全部 / 发现 / 主题 / 收藏」）：右下「+」有红点就去发，没有就结束",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "^全部$",
+                "roi": [
+                    220,
+                    50,
+                    120,
+                    50
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "发布_点加号",
+            "Flag_发布作品完成"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "发布_点加号": {
+        "desc": "右下「+」按钮右上角的红点（录屏 c_032：红点中心 (1203,485)）。每次只发 1 张：录屏里发完一张后红点还在，不反复发",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^全部$",
+                                "roi": [
+                                    220,
+                                    50,
+                                    120,
+                                    50
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "ColorMatch",
+                            "param": {
+                                "roi": [
+                                    1190,
+                                    472,
+                                    28,
+                                    28
+                                ],
+                                "lower": [
+                                    200,
+                                    60,
+                                    40
+                                ],
+                                "upper": [
+                                    255,
+                                    130,
+                                    110
+                                ],
+                                "count": 80
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1155,
+                    495,
+                    50,
+                    45
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "max_hit": 1,
+        "timeout": 10000,
+        "next": [
+            "发布_选第一张"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "发布_选第一张": {
+        "desc": "选作品弹窗（「作品 / 剧场」页签 + 底部「发布」）：点第一张",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^作品",
+                                "roi": [
+                                    230,
+                                    120,
+                                    110,
+                                    45
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "发\\s*布",
+                                "roi": [
+                                    580,
+                                    545,
+                                    205,
+                                    55
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    230,
+                    260,
+                    200,
+                    170
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "发布_点发布"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "发布_点发布": {
+        "desc": "第一张选中（下面出现文字说明）后点「发布」",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "发\\s*布",
+                "roi": [
+                    580,
+                    545,
+                    205,
+                    55
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_wait_freezes": {
+            "time": 800,
+            "timeout": 4000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "发布_详情页",
+            "发布_作品页"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Dimgray]发布作品：发了一张[/color]"
+        }
+    },
+    "发布_详情页": {
+        "desc": "发布后跳到这张作品的详情（左上「12/12」日期 + 点赞 / 评论 / 分享）：点左上返回回到作品页",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "TemplateMatch",
+                            "param": {
+                                "template": [
+                                    "common/返回按钮.png",
+                                    "common/返回按钮_蝴蝶.png",
+                                    "common/返回按钮_社交.png"
+                                ],
+                                "roi": [
+                                    20,
+                                    10,
+                                    120,
+                                    110
+                                ],
+                                "threshold": 0.8
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^\\d+$",
+                                "roi": [
+                                    745,
+                                    370,
+                                    330,
+                                    50
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    65,
+                    60,
+                    45,
+                    45
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "max_hit": 5,
+        "timeout": 10000,
+        "next": [
+            "发布_作品页"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "Flag_发布作品完成": {
+        "desc": "作品页：「+」上没有红点（不用发），或者这次已经发过 1 张",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "^全部$",
+                "roi": [
+                    220,
+                    50,
+                    120,
+                    50
+                ]
+            }
+        },
+        "next": [
+            "公共_返回主界面"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Limegreen]发布作品完成[/color]"
+        }
+    }
+}
