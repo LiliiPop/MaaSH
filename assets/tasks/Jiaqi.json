@@ -11,7 +11,7 @@
             "option": [
                 "佳期男主",
                 "佳期计划",
-                "佳期轮数"
+                "佳期时长"
             ]
         }
     ],
@@ -92,11 +92,11 @@
         },
         "佳期计划": {
             "type": "select",
-            "default_case": "第 1 个",
-            "description": "「佳期如至」面板上三个计划按位置选，不分男主（每位男主的计划名字不同，例如罗夏是 工作 / 读写 / 收拾房间）。时长每次都会拨成 0 小时 30 分钟（游戏会记住上次选的时长）。",
+            "default_case": "工作",
+            "description": "「佳期如至」面板上的三个计划，每位男主都一样。",
             "cases": [
                 {
-                    "name": "第 1 个",
+                    "name": "工作",
                     "pipeline_override": {
                         "佳期_选计划": {
                             "action": {
@@ -114,7 +114,7 @@
                     }
                 },
                 {
-                    "name": "第 2 个",
+                    "name": "读写",
                     "pipeline_override": {
                         "佳期_选计划": {
                             "action": {
@@ -132,7 +132,7 @@
                     }
                 },
                 {
-                    "name": "第 3 个",
+                    "name": "收拾房间",
                     "pipeline_override": {
                         "佳期_选计划": {
                             "action": {
@@ -151,23 +151,1062 @@
                 }
             ]
         },
-        "佳期轮数": {
-            "type": "input",
-            "description": "连续跑几轮（每轮 30 分钟起步）。计划完成后，轮数没到就选「继续吧！」，到了就选「下次再说好了」",
-            "inputs": [
+        "佳期时长": {
+            "type": "select",
+            "default_case": "30 分钟",
+            "description": "每次都把面板上的时长拨成这里选的分钟数（游戏会记住上次的时长）。<b>满 30 分钟才有男主专属棋子。</b>",
+            "cases": [
                 {
-                    "name": "轮数",
-                    "default": "1",
-                    "pipeline_type": "int",
-                    "verify": "^[1-9]$",
-                    "pattern_msg": "填 1~9 的整数"
+                    "name": "30 分钟",
+                    "pipeline_override": {
+                        "佳期_时长_分钟加": {
+                            "recognition": {
+                                "type": "And",
+                                "param": {
+                                    "all_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "佳期如至",
+                                                    "roi": [
+                                                        740,
+                                                        20,
+                                                        200,
+                                                        50
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "^(0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29)\\s*(分钟?)?$",
+                                                    "roi": [
+                                                        995,
+                                                        380,
+                                                        150,
+                                                        52
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "box_index": 1
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Dimgray]佳期时长不是 30 分钟：调分钟[/color]"
+                            }
+                        },
+                        "佳期_时长_分钟减": {
+                            "recognition": {
+                                "type": "And",
+                                "param": {
+                                    "all_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "佳期如至",
+                                                    "roi": [
+                                                        740,
+                                                        20,
+                                                        200,
+                                                        50
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "^(31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59)\\s*(分钟?)?$",
+                                                    "roi": [
+                                                        995,
+                                                        380,
+                                                        150,
+                                                        52
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "box_index": 1
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Dimgray]佳期时长不是 30 分钟：调分钟[/color]"
+                            }
+                        },
+                        "佳期_时长调不回": {
+                            "recognition": {
+                                "type": "Or",
+                                "param": {
+                                    "any_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "And",
+                                                "param": {
+                                                    "all_of": [
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "佳期如至",
+                                                                    "roi": [
+                                                                        740,
+                                                                        20,
+                                                                        200,
+                                                                        50
+                                                                    ]
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "^[1-9]$",
+                                                                    "roi": [
+                                                                        860,
+                                                                        383,
+                                                                        60,
+                                                                        45
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    ],
+                                                    "box_index": 1
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "And",
+                                                "param": {
+                                                    "all_of": [
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "佳期如至",
+                                                                    "roi": [
+                                                                        740,
+                                                                        20,
+                                                                        200,
+                                                                        50
+                                                                    ]
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "^(?!30(\\D|$))\\d{1,2}\\s*(分钟?)?$",
+                                                                    "roi": [
+                                                                        995,
+                                                                        380,
+                                                                        150,
+                                                                        52
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    ],
+                                                    "box_index": 1
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Red]佳期时长拨不到 30 分钟，没开始计划（请手动把时长调成 0 小时 30 分钟）[/color]"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "25 分钟",
+                    "pipeline_override": {
+                        "佳期_时长_分钟加": {
+                            "recognition": {
+                                "type": "And",
+                                "param": {
+                                    "all_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "佳期如至",
+                                                    "roi": [
+                                                        740,
+                                                        20,
+                                                        200,
+                                                        50
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "^(0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24)\\s*(分钟?)?$",
+                                                    "roi": [
+                                                        995,
+                                                        380,
+                                                        150,
+                                                        52
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "box_index": 1
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Dimgray]佳期时长不是 25 分钟：调分钟[/color]"
+                            }
+                        },
+                        "佳期_时长_分钟减": {
+                            "recognition": {
+                                "type": "And",
+                                "param": {
+                                    "all_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "佳期如至",
+                                                    "roi": [
+                                                        740,
+                                                        20,
+                                                        200,
+                                                        50
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "^(26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59)\\s*(分钟?)?$",
+                                                    "roi": [
+                                                        995,
+                                                        380,
+                                                        150,
+                                                        52
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "box_index": 1
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Dimgray]佳期时长不是 25 分钟：调分钟[/color]"
+                            }
+                        },
+                        "佳期_时长调不回": {
+                            "recognition": {
+                                "type": "Or",
+                                "param": {
+                                    "any_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "And",
+                                                "param": {
+                                                    "all_of": [
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "佳期如至",
+                                                                    "roi": [
+                                                                        740,
+                                                                        20,
+                                                                        200,
+                                                                        50
+                                                                    ]
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "^[1-9]$",
+                                                                    "roi": [
+                                                                        860,
+                                                                        383,
+                                                                        60,
+                                                                        45
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    ],
+                                                    "box_index": 1
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "And",
+                                                "param": {
+                                                    "all_of": [
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "佳期如至",
+                                                                    "roi": [
+                                                                        740,
+                                                                        20,
+                                                                        200,
+                                                                        50
+                                                                    ]
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "^(?!25(\\D|$))\\d{1,2}\\s*(分钟?)?$",
+                                                                    "roi": [
+                                                                        995,
+                                                                        380,
+                                                                        150,
+                                                                        52
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    ],
+                                                    "box_index": 1
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Red]佳期时长拨不到 25 分钟，没开始计划（请手动把时长调成 0 小时 25 分钟）[/color]"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "20 分钟",
+                    "pipeline_override": {
+                        "佳期_时长_分钟加": {
+                            "recognition": {
+                                "type": "And",
+                                "param": {
+                                    "all_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "佳期如至",
+                                                    "roi": [
+                                                        740,
+                                                        20,
+                                                        200,
+                                                        50
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "^(0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19)\\s*(分钟?)?$",
+                                                    "roi": [
+                                                        995,
+                                                        380,
+                                                        150,
+                                                        52
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "box_index": 1
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Dimgray]佳期时长不是 20 分钟：调分钟[/color]"
+                            }
+                        },
+                        "佳期_时长_分钟减": {
+                            "recognition": {
+                                "type": "And",
+                                "param": {
+                                    "all_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "佳期如至",
+                                                    "roi": [
+                                                        740,
+                                                        20,
+                                                        200,
+                                                        50
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "^(21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59)\\s*(分钟?)?$",
+                                                    "roi": [
+                                                        995,
+                                                        380,
+                                                        150,
+                                                        52
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "box_index": 1
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Dimgray]佳期时长不是 20 分钟：调分钟[/color]"
+                            }
+                        },
+                        "佳期_时长调不回": {
+                            "recognition": {
+                                "type": "Or",
+                                "param": {
+                                    "any_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "And",
+                                                "param": {
+                                                    "all_of": [
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "佳期如至",
+                                                                    "roi": [
+                                                                        740,
+                                                                        20,
+                                                                        200,
+                                                                        50
+                                                                    ]
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "^[1-9]$",
+                                                                    "roi": [
+                                                                        860,
+                                                                        383,
+                                                                        60,
+                                                                        45
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    ],
+                                                    "box_index": 1
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "And",
+                                                "param": {
+                                                    "all_of": [
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "佳期如至",
+                                                                    "roi": [
+                                                                        740,
+                                                                        20,
+                                                                        200,
+                                                                        50
+                                                                    ]
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "^(?!20(\\D|$))\\d{1,2}\\s*(分钟?)?$",
+                                                                    "roi": [
+                                                                        995,
+                                                                        380,
+                                                                        150,
+                                                                        52
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    ],
+                                                    "box_index": 1
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Red]佳期时长拨不到 20 分钟，没开始计划（请手动把时长调成 0 小时 20 分钟）[/color]"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "15 分钟",
+                    "pipeline_override": {
+                        "佳期_时长_分钟加": {
+                            "recognition": {
+                                "type": "And",
+                                "param": {
+                                    "all_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "佳期如至",
+                                                    "roi": [
+                                                        740,
+                                                        20,
+                                                        200,
+                                                        50
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "^(0|1|2|3|4|5|6|7|8|9|10|11|12|13|14)\\s*(分钟?)?$",
+                                                    "roi": [
+                                                        995,
+                                                        380,
+                                                        150,
+                                                        52
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "box_index": 1
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Dimgray]佳期时长不是 15 分钟：调分钟[/color]"
+                            }
+                        },
+                        "佳期_时长_分钟减": {
+                            "recognition": {
+                                "type": "And",
+                                "param": {
+                                    "all_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "佳期如至",
+                                                    "roi": [
+                                                        740,
+                                                        20,
+                                                        200,
+                                                        50
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "^(16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59)\\s*(分钟?)?$",
+                                                    "roi": [
+                                                        995,
+                                                        380,
+                                                        150,
+                                                        52
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "box_index": 1
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Dimgray]佳期时长不是 15 分钟：调分钟[/color]"
+                            }
+                        },
+                        "佳期_时长调不回": {
+                            "recognition": {
+                                "type": "Or",
+                                "param": {
+                                    "any_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "And",
+                                                "param": {
+                                                    "all_of": [
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "佳期如至",
+                                                                    "roi": [
+                                                                        740,
+                                                                        20,
+                                                                        200,
+                                                                        50
+                                                                    ]
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "^[1-9]$",
+                                                                    "roi": [
+                                                                        860,
+                                                                        383,
+                                                                        60,
+                                                                        45
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    ],
+                                                    "box_index": 1
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "And",
+                                                "param": {
+                                                    "all_of": [
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "佳期如至",
+                                                                    "roi": [
+                                                                        740,
+                                                                        20,
+                                                                        200,
+                                                                        50
+                                                                    ]
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "^(?!15(\\D|$))\\d{1,2}\\s*(分钟?)?$",
+                                                                    "roi": [
+                                                                        995,
+                                                                        380,
+                                                                        150,
+                                                                        52
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    ],
+                                                    "box_index": 1
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Red]佳期时长拨不到 15 分钟，没开始计划（请手动把时长调成 0 小时 15 分钟）[/color]"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "10 分钟",
+                    "pipeline_override": {
+                        "佳期_时长_分钟加": {
+                            "recognition": {
+                                "type": "And",
+                                "param": {
+                                    "all_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "佳期如至",
+                                                    "roi": [
+                                                        740,
+                                                        20,
+                                                        200,
+                                                        50
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "^(0|1|2|3|4|5|6|7|8|9)\\s*(分钟?)?$",
+                                                    "roi": [
+                                                        995,
+                                                        380,
+                                                        150,
+                                                        52
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "box_index": 1
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Dimgray]佳期时长不是 10 分钟：调分钟[/color]"
+                            }
+                        },
+                        "佳期_时长_分钟减": {
+                            "recognition": {
+                                "type": "And",
+                                "param": {
+                                    "all_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "佳期如至",
+                                                    "roi": [
+                                                        740,
+                                                        20,
+                                                        200,
+                                                        50
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "^(11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59)\\s*(分钟?)?$",
+                                                    "roi": [
+                                                        995,
+                                                        380,
+                                                        150,
+                                                        52
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "box_index": 1
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Dimgray]佳期时长不是 10 分钟：调分钟[/color]"
+                            }
+                        },
+                        "佳期_时长调不回": {
+                            "recognition": {
+                                "type": "Or",
+                                "param": {
+                                    "any_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "And",
+                                                "param": {
+                                                    "all_of": [
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "佳期如至",
+                                                                    "roi": [
+                                                                        740,
+                                                                        20,
+                                                                        200,
+                                                                        50
+                                                                    ]
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "^[1-9]$",
+                                                                    "roi": [
+                                                                        860,
+                                                                        383,
+                                                                        60,
+                                                                        45
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    ],
+                                                    "box_index": 1
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "And",
+                                                "param": {
+                                                    "all_of": [
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "佳期如至",
+                                                                    "roi": [
+                                                                        740,
+                                                                        20,
+                                                                        200,
+                                                                        50
+                                                                    ]
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "^(?!10(\\D|$))\\d{1,2}\\s*(分钟?)?$",
+                                                                    "roi": [
+                                                                        995,
+                                                                        380,
+                                                                        150,
+                                                                        52
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    ],
+                                                    "box_index": 1
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Red]佳期时长拨不到 10 分钟，没开始计划（请手动把时长调成 0 小时 10 分钟）[/color]"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "5 分钟",
+                    "pipeline_override": {
+                        "佳期_时长_分钟加": {
+                            "recognition": {
+                                "type": "And",
+                                "param": {
+                                    "all_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "佳期如至",
+                                                    "roi": [
+                                                        740,
+                                                        20,
+                                                        200,
+                                                        50
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "^(0|1|2|3|4)\\s*(分钟?)?$",
+                                                    "roi": [
+                                                        995,
+                                                        380,
+                                                        150,
+                                                        52
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "box_index": 1
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Dimgray]佳期时长不是 5 分钟：调分钟[/color]"
+                            }
+                        },
+                        "佳期_时长_分钟减": {
+                            "recognition": {
+                                "type": "And",
+                                "param": {
+                                    "all_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "佳期如至",
+                                                    "roi": [
+                                                        740,
+                                                        20,
+                                                        200,
+                                                        50
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "OCR",
+                                                "param": {
+                                                    "expected": "^(6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59)\\s*(分钟?)?$",
+                                                    "roi": [
+                                                        995,
+                                                        380,
+                                                        150,
+                                                        52
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "box_index": 1
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Dimgray]佳期时长不是 5 分钟：调分钟[/color]"
+                            }
+                        },
+                        "佳期_时长调不回": {
+                            "recognition": {
+                                "type": "Or",
+                                "param": {
+                                    "any_of": [
+                                        {
+                                            "recognition": {
+                                                "type": "And",
+                                                "param": {
+                                                    "all_of": [
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "佳期如至",
+                                                                    "roi": [
+                                                                        740,
+                                                                        20,
+                                                                        200,
+                                                                        50
+                                                                    ]
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "^[1-9]$",
+                                                                    "roi": [
+                                                                        860,
+                                                                        383,
+                                                                        60,
+                                                                        45
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    ],
+                                                    "box_index": 1
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "recognition": {
+                                                "type": "And",
+                                                "param": {
+                                                    "all_of": [
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "佳期如至",
+                                                                    "roi": [
+                                                                        740,
+                                                                        20,
+                                                                        200,
+                                                                        50
+                                                                    ]
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "recognition": {
+                                                                "type": "OCR",
+                                                                "param": {
+                                                                    "expected": "^(?!5(\\D|$))\\d{1,2}\\s*(分钟?)?$",
+                                                                    "roi": [
+                                                                        995,
+                                                                        380,
+                                                                        150,
+                                                                        52
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    ],
+                                                    "box_index": 1
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "focus": {
+                                "Node.Action.Succeeded": "[color:Red]佳期时长拨不到 5 分钟，没开始计划（请手动把时长调成 0 小时 5 分钟）[/color]"
+                            }
+                        }
+                    }
                 }
-            ],
-            "pipeline_override": {
-                "佳期_打开佳期": {
-                    "max_hit": "{轮数}"
-                }
-            }
+            ]
         }
     }
 }
