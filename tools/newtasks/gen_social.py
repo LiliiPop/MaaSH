@@ -43,9 +43,9 @@ drink["喝水"] = {
     "focus": {"Node.Action.Starting": "[color:Dimgray]开始：日常喝水打卡[/color]"}}
 drink.update(social_entry("喝水", "喝水_社交页"))
 drink["喝水_社交页"] = {
-    "desc": "社交页：先切到「日常喝水」页签；今天打过卡就结束；勾了男主就从勾选里的第一位开始挨个打；没勾就直接打一次",
+    "desc": "社交页：先切到「日常喝水」页签。勾了男主：从勾选里的第一位开始挨个换人打卡（今天已经打过、次数满了也照样打：先加次数）。没勾男主：今天打过卡就结束，没打过就打一次",
     "next": ["[JumpBack]喝水_切喝水页", "[JumpBack]公共_获得奖励", "[JumpBack]公共_点击空白继续",
-             "Flag_喝水完成"] + [f"喝水_轮_{m}" for m in MEN] + ["喝水_打卡"],
+             ] + [f"喝水_轮_{m}" for m in MEN] + ["Flag_喝水完成", "喝水_打卡"],
     "timeout": 15000, "on_error": FAIL}
 drink["喝水_切喝水页"] = {
     "desc": "社交页停在「观影券」页签（右边是三条观影任务）：点上面的「日常喝水」页签",
@@ -56,7 +56,7 @@ drink["喝水_切喝水页"] = {
     "post_wait_freezes": PW, "max_hit": 3}
 MAIN = ocr("今日喝水", [160, 262, 140, 42])
 drink["Flag_喝水完成"] = {
-    "desc": "开始时「今日喝水 a/b ml」a=b（打满了），或者右边出现「撤回」（今天已经打过卡）：今天做过了，不再打（防止一天跑两次重复打卡）",
+    "desc": "（只在没勾男主时用到）「今日喝水 a/b ml」a=b（打满了），或者右边出现「撤回」（今天已经打过卡）：今天做过了，不再打",
     "recognition": {"type": "And", "param": {"all_of": [MAIN, {"recognition": {"type": "Or", "param": {"any_of": [
         ocr("^(\\d+)\\s*/\\s*\\1(?!\\d)", [295, 262, 140, 42]),
         ocr("^撤回$", [478, 262, 80, 42])]}}}]}},
@@ -126,15 +126,9 @@ for i, m in enumerate(MEN):
         "recognition": MAIN["recognition"], "action": "DoNothing",
         "next": [f"喝水_去打卡_{m}"]}
     drink[f"喝水_去打卡_{m}"] = {
-        "desc": f"回到喝水页，给{m}打卡；今天的打卡次数已经用完就不打了",
-        "next": ["[JumpBack]公共_获得奖励", "[JumpBack]公共_点击空白继续", f"喝水_次数满_{m}", f"喝水_打卡_{m}"],
+        "desc": f"回到喝水页，给{m}打卡；今天的进度已经满了（a=b），先把「每日打卡次数」加 1 再打（12-13 用户录屏：打满后点打卡会提示「已完成今日目标，无需再打卡」，把次数调大、重新计算后就能再打）",
+        "next": ["[JumpBack]公共_获得奖励", "[JumpBack]公共_点击空白继续", "[JumpBack]喝水_加一次", f"喝水_打卡_{m}"],
         "timeout": 10000, "on_error": FAIL}
-    drink[f"喝水_次数满_{m}"] = {
-        "desc": "「今日喝水 a/b ml」a=b：设置里的每日打卡次数用完了，后面的人都打不了",
-        "recognition": {"type": "And", "param": {"all_of": [MAIN, ocr("^(\\d+)\\s*/\\s*\\1(?!\\d)", [295, 262, 140, 42])]}},
-        "pre_wait_freezes": PW,
-        "next": ["公共_返回主界面"],
-        "focus": {"Node.Action.Succeeded": f"[color:Orange]日常喝水：今天的打卡次数用完了，{m}和后面的人没打上。要每人都打，请把游戏里「设置 → 每日打卡次数」调到不少于勾选的人数[/color]"}}
     drink[f"喝水_打卡_{m}"] = {
         "desc": "喝水页左下「打卡」：点图标",
         "recognition": {"type": "And", "param": {"all_of": [MAIN, ocr("^打卡$", [215, 572, 80, 36])], "box_index": 1}},
@@ -146,6 +140,72 @@ for i, m in enumerate(MEN):
         "desc": f"{m}打完：轮到勾选里排在后面的下一位，没有了就结束",
         "recognition": MAIN["recognition"], "action": "DoNothing", "pre_wait_freezes": PW, "timeout": 10000,
         "next": [f"喝水_轮_{o}" for o in later] + ["Flag_喝水全部打完"], "on_error": FAIL}
+# 「每日打卡次数」加 1（流程里不能算数：按现在的数字 k 分别写节点，输入 k+1）
+# 坐标取自 12-13 用户录屏 test_20261213-105656（设置页 / 「每日打卡次数」弹窗 / 输入法编辑条）
+FULL = ocr("^(\\d+)\\s*/\\s*\\1(?!\\d)", [295, 262, 140, 42])
+COUNT_LABEL = ocr("每日打卡次数", [200, 392, 190, 44])
+POPUP = ocr("每日打卡次数", [500, 205, 280, 55])
+IME = {"type": "And", "param": {"all_of": [ocr("^确\\s*定$", [905, 45, 160, 70]), ocr("^取\\s*消$", [1080, 45, 160, 70])]}}
+MAXK = 19
+drink["喝水_加一次"] = {
+    "desc": "今天的进度满了（今日喝水 a/b，a=b）：点「设置」去把每日打卡次数加 1",
+    "recognition": {"type": "And", "param": {"all_of": [MAIN, FULL, ocr("^设置$", [595, 262, 70, 42])], "box_index": 2}},
+    "action": {"type": "Click"}, "pre_wait_freezes": PW, "post_wait_freezes": PW,
+    "max_hit": 10, "timeout": 10000,
+    "next": [f"喝水_次数是_{k}" for k in range(1, MAXK + 1)] + ["喝水_次数读不出"], "on_error": FAIL}
+for k in range(1, MAXK + 1):
+    n = str(k + 1)
+    drink[f"喝水_次数是_{k}"] = {
+        "desc": f"设置页「每日打卡次数」现在是 {k}：点这一格，改成 {n}",
+        "recognition": {"type": "And", "param": {"all_of": [COUNT_LABEL, ocr(f"^{k}$", [440, 392, 150, 42])], "box_index": 1}},
+        "action": {"type": "Click"}, "pre_wait_freezes": PW, "post_wait_freezes": PW, "timeout": 8000,
+        "next": [f"喝水_次数弹窗_{k}"], "on_error": FAIL}
+    drink[f"喝水_次数弹窗_{k}"] = {
+        "desc": "「每日打卡次数 / 请输入纯数字组合」弹窗：点输入框，弹出输入法的编辑条",
+        "recognition": {"type": "And", "param": {"all_of": [POPUP, ocr(f"^{k}$", [320, 340, 200, 45])], "box_index": 1}},
+        "action": {"type": "Click", "param": {"target": [330, 340, 600, 42]}},
+        "post_wait_freezes": PW, "timeout": 8000,
+        "next": [f"喝水_次数清空_{k}"], "on_error": FAIL}
+    drink[f"喝水_次数清空_{k}"] = {
+        "desc": "输入法编辑条（顶部一长条 + 确定 / 取消）：光标在数字后面，按 4 次退格把原来的数字删掉",
+        "recognition": IME,
+        "action": {"type": "ClickKey", "param": {"key": [67, 67, 67, 67]}},
+        "post_delay": 500, "timeout": 8000,
+        "next": [f"喝水_次数输入_{k}"], "on_error": FAIL}
+    drink[f"喝水_次数输入_{k}"] = {
+        "desc": f"编辑条里输入 {n}（手偶剧场评论也是这样输字的）",
+        "recognition": IME,
+        "action": {"type": "InputText", "param": {"input_text": n}},
+        "post_delay": 800, "timeout": 8000,
+        "next": [f"喝水_次数输好_{k}"], "on_error": FAIL}
+    drink[f"喝水_次数输好_{k}"] = {
+        "desc": f"编辑条里已经是 {n}：点编辑条右边的「确定」",
+        "recognition": {"type": "And", "param": {"all_of": [ocr(f"^{n}$", [35, 45, 300, 70]), {"recognition": IME}]}},
+        "action": {"type": "Click", "param": {"target": [910, 50, 150, 60]}},
+        "post_wait_freezes": PW, "timeout": 8000,
+        "next": [f"喝水_次数弹窗确定_{k}"], "on_error": FAIL}
+    drink[f"喝水_次数弹窗确定_{k}"] = {
+        "desc": f"回到弹窗，输入框里是 {n}：点弹窗的「确定」",
+        "recognition": {"type": "And", "param": {"all_of": [POPUP, ocr(f"^{n}$", [320, 340, 200, 45]), ocr("确\\s*定", [720, 445, 185, 50])], "box_index": 2}},
+        "action": {"type": "Click"}, "post_wait_freezes": PW, "timeout": 8000,
+        "next": ["喝水_次数保存"], "on_error": FAIL,
+        "focus": {"Node.Action.Succeeded": f"[color:Dimgray]日常喝水：今天的次数打满了，每日打卡次数 {k} → {n}[/color]"}}
+drink["喝水_次数保存"] = {
+    "desc": "设置页（次数已改）：点下面的「确定」保存，会弹「今日已有打卡记录……重新进行计算」，点确定后回到喝水页",
+    "recognition": COUNT_LABEL["recognition"],
+    "action": {"type": "Click", "param": {"target": [436, 576, 205, 46]}},
+    "pre_wait_freezes": PW, "post_wait_freezes": PW, "timeout": 8000,
+    "next": ["[JumpBack]喝水_重算确定", "喝水_加完次数"], "on_error": FAIL}
+drink["喝水_加完次数"] = {
+    "desc": "回到喝水页（进度不再是满的）：回去接着打卡",
+    "recognition": MAIN["recognition"], "action": "DoNothing", "pre_wait_freezes": PW, "timeout": 8000,
+    "on_error": FAIL}
+drink["喝水_次数读不出"] = {
+    "desc": f"设置页读不出每日打卡次数（不是 1~{MAXK}）",
+    "recognition": COUNT_LABEL["recognition"],
+    "next": FAIL,
+    "focus": {"Node.Action.Succeeded": f"[color:Red]日常喝水：读不出「每日打卡次数」（只支持 1~{MAXK}），没法加次数[/color]"}}
+
 drink["喝水_重算确定"] = {
     "desc": "「今日已有打卡记录，修改后将重新进行计算，是否确认保存修改？」点「确定」",
     "recognition": {"type": "And", "param": {"all_of": [ocr("今日已有打卡记录", [300, 330, 680, 60]),
