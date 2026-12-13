@@ -271,7 +271,7 @@ post["发布_没有新作品"] = {
     "recognition": {"type": "And", "param": {"all_of": POPUP_W}},
     "action": {"type": "Click", "param": {"target": [20, 360, 40, 80]}},
     "post_wait_freezes": PW, "timeout": 10000,
-    "next": ["Flag_发布作品完成"], "on_error": ["Flag_发布作品完成"]}
+    "next": ["Flag_发布作品完成"], "on_error": ["公共_返回主界面"]}
 post["发布_点发布"] = {
     "desc": "第一张选中（下面出现文字说明）后点「发布」",
     "recognition": {"type": "OCR", "param": {"expected": "发\\s*布", "roi": [580, 545, 205, 55]}},
