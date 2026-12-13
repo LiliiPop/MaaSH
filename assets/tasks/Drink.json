@@ -9,24 +9,21 @@
             "default_check": false,
             "description": "tasks/doc/Drink.md",
             "option": [
-                "喝水换人提醒"
+                "喝水打卡男主"
             ]
         }
     ],
     "option": {
-        "喝水换人提醒": {
+        "喝水打卡男主": {
             "type": "checkbox",
-            "label": "每天换人提醒",
+            "label": "给哪些男主打卡",
             "default_case": [],
-            "description": "勾选的男主每天轮流负责「日常喝水」提醒，一天换一位（按 艾因→路辰→罗夏→司岚→叶瑄 的顺序轮），换完再打卡。<br>不勾 = 不改提醒的人，只打卡。",
+            "description": "勾选的男主每天各打一次卡：挨个把「让他提醒」换成他，再打卡（顺序 艾因→路辰→罗夏→司岚→叶瑄）。<br>不勾 = 不换人，只打一次。<br>游戏里「设置 → 每日打卡次数」要不少于勾选的人数，不然次数用完后面的人打不上。",
             "cases": [
                 {
                     "name": "艾因",
                     "pipeline_override": {
-                        "喝水_去设置": {
-                            "enabled": true
-                        },
-                        "喝水_换成_艾因": {
+                        "喝水_轮_艾因": {
                             "enabled": true
                         }
                     }
@@ -34,10 +31,7 @@
                 {
                     "name": "路辰",
                     "pipeline_override": {
-                        "喝水_去设置": {
-                            "enabled": true
-                        },
-                        "喝水_换成_路辰": {
+                        "喝水_轮_路辰": {
                             "enabled": true
                         }
                     }
@@ -45,10 +39,7 @@
                 {
                     "name": "罗夏",
                     "pipeline_override": {
-                        "喝水_去设置": {
-                            "enabled": true
-                        },
-                        "喝水_换成_罗夏": {
+                        "喝水_轮_罗夏": {
                             "enabled": true
                         }
                     }
@@ -56,10 +47,7 @@
                 {
                     "name": "司岚",
                     "pipeline_override": {
-                        "喝水_去设置": {
-                            "enabled": true
-                        },
-                        "喝水_换成_司岚": {
+                        "喝水_轮_司岚": {
                             "enabled": true
                         }
                     }
@@ -67,10 +55,7 @@
                 {
                     "name": "叶瑄",
                     "pipeline_override": {
-                        "喝水_去设置": {
-                            "enabled": true
-                        },
-                        "喝水_换成_叶瑄": {
+                        "喝水_轮_叶瑄": {
                             "enabled": true
                         }
                     }

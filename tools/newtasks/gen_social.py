@@ -37,15 +37,15 @@ AVATAR_X = [362, 507, 648, 797, 940]                     # 头像中心 x，y≈
 
 drink = {}
 drink["喝水"] = {
-    "desc": "💧日常喝水打卡入口：回主界面 → 社交 → 「日常喝水」页签 → 打卡（每天只打一次）。可选每天换一位男主来提醒（先换人再打卡：打卡后再改设置会弹「今日已有打卡记录，修改后将重新进行计算」）",
+    "desc": "💧日常喝水打卡入口：回主界面 → 社交 → 「日常喝水」页签 → 打卡。没勾男主：打一次；勾了男主：每人打一次（挨个把提醒人换成他再打卡）。今天已经打过卡就不再打",
     "next": POPS + ["喝水_点社交_全景", "喝水_点社交_默认", "[JumpBack]公共_返回主界面"],
     "timeout": 30000, "on_error": FAIL,
     "focus": {"Node.Action.Starting": "[color:Dimgray]开始：日常喝水打卡[/color]"}}
 drink.update(social_entry("喝水", "喝水_社交页"))
 drink["喝水_社交页"] = {
-    "desc": "社交页：先切到「日常喝水」页签；今天打过卡就结束；开了「换人提醒」先去设置换人；否则点打卡",
+    "desc": "社交页：先切到「日常喝水」页签；今天打过卡就结束；勾了男主就从勾选里的第一位开始挨个打；没勾就直接打一次",
     "next": ["[JumpBack]喝水_切喝水页", "[JumpBack]公共_获得奖励", "[JumpBack]公共_点击空白继续",
-             "Flag_喝水完成", "喝水_去设置", "喝水_打卡"],
+             "Flag_喝水完成"] + [f"喝水_轮_{m}" for m in MEN] + ["喝水_打卡"],
     "timeout": 15000, "on_error": FAIL}
 drink["喝水_切喝水页"] = {
     "desc": "社交页停在「观影券」页签（右边是三条观影任务）：点上面的「日常喝水」页签",
@@ -56,7 +56,7 @@ drink["喝水_切喝水页"] = {
     "post_wait_freezes": PW, "max_hit": 3}
 MAIN = ocr("今日喝水", [160, 262, 140, 42])
 drink["Flag_喝水完成"] = {
-    "desc": "「今日喝水 a/b ml」a=b（打满了），或者右边出现「撤回」（今天已经打过卡）：今天的喝水打卡做完了。每天只打一次，不管设置里打卡次数是几",
+    "desc": "开始时「今日喝水 a/b ml」a=b（打满了），或者右边出现「撤回」（今天已经打过卡）：今天做过了，不再打（防止一天跑两次重复打卡）",
     "recognition": {"type": "And", "param": {"all_of": [MAIN, {"recognition": {"type": "Or", "param": {"any_of": [
         ocr("^(\\d+)\\s*/\\s*\\1(?!\\d)", [295, 262, 140, 42]),
         ocr("^撤回$", [478, 262, 80, 42])]}}}]}},
@@ -73,26 +73,28 @@ drink["喝水_打卡"] = {
     "on_error": FAIL,
     "focus": {"Node.Action.Succeeded": "[color:Dimgray]日常喝水：打卡[/color]"}}
 
-# 换人提醒
-drink["喝水_去设置"] = {
-    "enabled": False,
-    "desc": "开了「换人提醒」（选项里勾了至少一位男主）才启用：还没打卡时先点右上「设置」换提醒的人",
-    "recognition": {"type": "And", "param": {"all_of": [MAIN, ocr("^设置$", [595, 262, 70, 42])], "box_index": 1}},
-    "action": {"type": "Click"}, "post_wait_freezes": PW, "max_hit": 1, "timeout": 10000,
-    "next": [f"喝水_现在是_{m}" for m in MEN] + ["喝水_不认识提醒人"],
-    "on_error": FAIL}
-BTN = [455, 260, 210, 46]  # 「让X 提醒」按钮
+# 勾选的男主每人打一次卡（用户 12-13：「勾选的男主每天都要打卡一遍」）
+# 每位：设置里把提醒人换成他（已经是他就不换）→ 保存（打过卡会弹「重新计算」，点确定）→ 返回 → 打卡 → 下一位。
+# 顺序固定 艾因→路辰→罗夏→司岚→叶瑄，只走勾选的人（没勾的人的节点是 enabled:false，next 里会跳过）。
+BTN = [455, 260, 210, 46]  # 设置页「让X 提醒」按钮
+SETTING = ocr("打卡提醒|每日喝水总量", [160, 262, 260, 110])
+BACK = {"type": "Click", "param": {"target": [180, 580, 45, 45]}}
 for i, m in enumerate(MEN):
-    order = MEN[i + 1:] + MEN[:i]           # 从下一位开始轮
-    drink[f"喝水_现在是_{m}"] = {
-        "desc": f"设置页「让{m} 提醒」：换成勾选里排在{m}后面的第一位（顺序 艾因→路辰→罗夏→司岚→叶瑄→艾因…）；只勾了{m}或都没勾就不换",
-        "recognition": {"type": "OCR", "param": {"expected": f"让\\s*{m}", "roi": BTN}},
-        "action": "DoNothing",
-        "next": [f"喝水_换成_{o}" for o in order] + ["喝水_不换"]}
-for i, m in enumerate(MEN):
-    drink[f"喝水_换成_{m}"] = {
+    later = MEN[i + 1:]
+    drink[f"喝水_轮_{m}"] = {
         "enabled": False,
-        "desc": f"选项里勾了{m}才启用：点「让X 提醒」打开「让他提醒」弹窗",
+        "desc": f"选项里勾了{m}才启用：轮到{m}，先点右上「设置」把提醒的人换成他",
+        "recognition": {"type": "And", "param": {"all_of": [MAIN, ocr("^设置$", [595, 262, 70, 42])], "box_index": 1}},
+        "action": {"type": "Click"}, "pre_wait_freezes": PW, "post_wait_freezes": PW, "timeout": 10000,
+        "next": [f"喝水_已是_{m}", f"喝水_换成_{m}"], "on_error": FAIL}
+    drink[f"喝水_已是_{m}"] = {
+        "desc": f"设置页按钮已经是「让{m} 提醒」：不用换，返回去打卡",
+        "recognition": {"type": "OCR", "param": {"expected": f"让\\s*{m}", "roi": BTN}},
+        "action": BACK, "post_wait_freezes": PW, "timeout": 8000,
+        "next": [f"喝水_去打卡_{m}"], "on_error": FAIL}
+    drink[f"喝水_换成_{m}"] = {
+        "desc": "设置页「让X 提醒」按钮：点开「让他提醒」弹窗",
+        "recognition": {"type": "OCR", "param": {"expected": "^让", "roi": BTN}},
         "action": {"type": "Click", "param": {"target": [470, 266, 180, 36]}},
         "post_wait_freezes": PW, "timeout": 8000,
         "next": [f"喝水_选_{m}"], "on_error": FAIL}
@@ -112,30 +114,48 @@ for i, m in enumerate(MEN):
         "recognition": {"type": "OCR", "param": {"expected": f"让\\s*{m}", "roi": BTN}},
         "action": {"type": "Click", "param": {"target": [436, 576, 205, 46]}},
         "post_wait_freezes": PW, "timeout": 8000,
-        "next": ["[JumpBack]喝水_重算确定", "喝水_设置返回"], "on_error": FAIL,
+        "next": ["[JumpBack]喝水_重算确定", f"喝水_设置返回_{m}", f"喝水_已回喝水页_{m}"], "on_error": FAIL,
         "focus": {"Node.Action.Succeeded": f"[color:Dimgray]日常喝水：改成让{m}提醒[/color]"}}
+    drink[f"喝水_设置返回_{m}"] = {
+        "desc": "保存后还停在设置页：点左下返回箭头回到喝水页",
+        "recognition": SETTING["recognition"],
+        "action": BACK, "pre_wait_freezes": PW, "post_wait_freezes": PW, "timeout": 8000,
+        "next": [f"喝水_去打卡_{m}"], "on_error": FAIL}
+    drink[f"喝水_已回喝水页_{m}"] = {
+        "desc": "保存后直接回到了喝水页",
+        "recognition": MAIN["recognition"], "action": "DoNothing",
+        "next": [f"喝水_去打卡_{m}"]}
+    drink[f"喝水_去打卡_{m}"] = {
+        "desc": f"回到喝水页，给{m}打卡；今天的打卡次数已经用完就不打了",
+        "next": ["[JumpBack]公共_获得奖励", "[JumpBack]公共_点击空白继续", f"喝水_次数满_{m}", f"喝水_打卡_{m}"],
+        "timeout": 10000, "on_error": FAIL}
+    drink[f"喝水_次数满_{m}"] = {
+        "desc": "「今日喝水 a/b ml」a=b：设置里的每日打卡次数用完了，后面的人都打不了",
+        "recognition": {"type": "And", "param": {"all_of": [MAIN, ocr("^(\\d+)\\s*/\\s*\\1(?!\\d)", [295, 262, 140, 42])]}},
+        "pre_wait_freezes": PW,
+        "next": ["公共_返回主界面"],
+        "focus": {"Node.Action.Succeeded": f"[color:Orange]日常喝水：今天的打卡次数用完了，{m}和后面的人没打上。要每人都打，请把游戏里「设置 → 每日打卡次数」调到不少于勾选的人数[/color]"}}
+    drink[f"喝水_打卡_{m}"] = {
+        "desc": "喝水页左下「打卡」：点图标",
+        "recognition": {"type": "And", "param": {"all_of": [MAIN, ocr("^打卡$", [215, 572, 80, 36])], "box_index": 1}},
+        "action": {"type": "Click", "param": {"target_offset": [5, -35, -10, 0]}},
+        "post_wait_freezes": {"time": 1000, "timeout": 5000, "rate_limit": 200}, "timeout": 10000,
+        "next": ["[JumpBack]公共_获得奖励", "[JumpBack]公共_点击空白继续", f"喝水_下一位_{m}"], "on_error": FAIL,
+        "focus": {"Node.Action.Succeeded": f"[color:Dimgray]日常喝水：{m}打卡[/color]"}}
+    drink[f"喝水_下一位_{m}"] = {
+        "desc": f"{m}打完：轮到勾选里排在后面的下一位，没有了就结束",
+        "recognition": MAIN["recognition"], "action": "DoNothing", "pre_wait_freezes": PW, "timeout": 10000,
+        "next": [f"喝水_轮_{o}" for o in later] + ["Flag_喝水全部打完"], "on_error": FAIL}
 drink["喝水_重算确定"] = {
-    "desc": "「今日已有打卡记录，修改后将重新进行计算，是否确认保存修改？」点「确定」（正常不会出现：先换人再打卡）",
+    "desc": "「今日已有打卡记录，修改后将重新进行计算，是否确认保存修改？」点「确定」",
     "recognition": {"type": "And", "param": {"all_of": [ocr("今日已有打卡记录", [300, 330, 680, 60]),
                                                        ocr("确\\s*定", [720, 445, 185, 50])], "box_index": 1}},
-    "action": {"type": "Click"}, "post_wait_freezes": PW, "max_hit": 2}
-drink["喝水_不换"] = {
-    "desc": "勾选里只有现在这位（或没有可换的人）：不改，直接返回",
-    "action": {"type": "Click", "param": {"target": [180, 580, 45, 45]}},
-    "post_wait_freezes": PW, "timeout": 8000, "next": ["喝水_社交页"], "on_error": FAIL}
-drink["喝水_设置返回"] = {
-    "desc": "设置页（左边「打卡提醒」那一列）：点左下返回箭头回到喝水页",
-    "recognition": {"type": "OCR", "param": {"expected": "打卡提醒|每日喝水总量", "roi": [160, 262, 260, 110]}},
-    "action": {"type": "Click", "param": {"target": [180, 580, 45, 45]}},
-    "pre_wait_freezes": PW, "post_wait_freezes": PW, "timeout": 8000,
-    "next": ["喝水_社交页"], "on_error": FAIL}
-drink["喝水_不认识提醒人"] = {
-    "desc": "设置页认不出「让X 提醒」上的名字：不换人，返回去打卡",
-    "recognition": {"type": "OCR", "param": {"expected": "打卡提醒|每日喝水总量", "roi": [160, 262, 260, 110]}},
-    "action": {"type": "Click", "param": {"target": [180, 580, 45, 45]}},
-    "pre_wait_freezes": PW, "post_wait_freezes": PW, "timeout": 8000,
-    "next": ["喝水_社交页"], "on_error": FAIL,
-    "focus": {"Node.Action.Succeeded": "[color:Orange]日常喝水：没认出现在是谁提醒，这次不换人[/color]"}}
+    "action": {"type": "Click"}, "post_wait_freezes": PW, "max_hit": 10}
+drink["Flag_喝水全部打完"] = {
+    "desc": "勾选的男主都打过卡了",
+    "recognition": MAIN["recognition"],
+    "next": ["公共_返回主界面"],
+    "focus": {"Node.Action.Succeeded": "[color:Limegreen]日常喝水：勾选的男主都打过卡了[/color]"}}
 
 # ---------------- 📤发布作品 ----------------
 post = {}

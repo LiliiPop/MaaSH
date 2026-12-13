@@ -1,6 +1,6 @@
 {
     "喝水": {
-        "desc": "💧日常喝水打卡入口：回主界面 → 社交 → 「日常喝水」页签 → 打卡（每天只打一次）。可选每天换一位男主来提醒（先换人再打卡：打卡后再改设置会弹「今日已有打卡记录，修改后将重新进行计算」）",
+        "desc": "💧日常喝水打卡入口：回主界面 → 社交 → 「日常喝水」页签 → 打卡。没勾男主：打一次；勾了男主：每人打一次（挨个把提醒人换成他再打卡）。今天已经打过卡就不再打",
         "next": [
             "[JumpBack]公共_晚点再说",
             "[JumpBack]公共_生日弹窗等待",
@@ -353,13 +353,17 @@
         ]
     },
     "喝水_社交页": {
-        "desc": "社交页：先切到「日常喝水」页签；今天打过卡就结束；开了「换人提醒」先去设置换人；否则点打卡",
+        "desc": "社交页：先切到「日常喝水」页签；今天打过卡就结束；勾了男主就从勾选里的第一位开始挨个打；没勾就直接打一次",
         "next": [
             "[JumpBack]喝水_切喝水页",
             "[JumpBack]公共_获得奖励",
             "[JumpBack]公共_点击空白继续",
             "Flag_喝水完成",
-            "喝水_去设置",
+            "喝水_轮_艾因",
+            "喝水_轮_路辰",
+            "喝水_轮_罗夏",
+            "喝水_轮_司岚",
+            "喝水_轮_叶瑄",
             "喝水_打卡"
         ],
         "timeout": 15000,
@@ -423,7 +427,7 @@
         "max_hit": 3
     },
     "Flag_喝水完成": {
-        "desc": "「今日喝水 a/b ml」a=b（打满了），或者右边出现「撤回」（今天已经打过卡）：今天的喝水打卡做完了。每天只打一次，不管设置里打卡次数是几",
+        "desc": "开始时「今日喝水 a/b ml」a=b（打满了），或者右边出现「撤回」（今天已经打过卡）：今天做过了，不再打（防止一天跑两次重复打卡）",
         "recognition": {
             "type": "And",
             "param": {
@@ -562,9 +566,9 @@
             "Node.Action.Succeeded": "[color:Dimgray]日常喝水：打卡[/color]"
         }
     },
-    "喝水_去设置": {
+    "喝水_轮_艾因": {
         "enabled": false,
-        "desc": "开了「换人提醒」（选项里勾了至少一位男主）才启用：还没打卡时先点右上「设置」换提醒的人",
+        "desc": "选项里勾了艾因才启用：轮到艾因，先点右上「设置」把提醒的人换成他",
         "recognition": {
             "type": "And",
             "param": {
@@ -604,27 +608,27 @@
         "action": {
             "type": "Click"
         },
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
         "post_wait_freezes": {
             "time": 500,
             "timeout": 2000,
             "rate_limit": 200
         },
-        "max_hit": 1,
         "timeout": 10000,
         "next": [
-            "喝水_现在是_艾因",
-            "喝水_现在是_路辰",
-            "喝水_现在是_罗夏",
-            "喝水_现在是_司岚",
-            "喝水_现在是_叶瑄",
-            "喝水_不认识提醒人"
+            "喝水_已是_艾因",
+            "喝水_换成_艾因"
         ],
         "on_error": [
             "公共_任务失败"
         ]
     },
-    "喝水_现在是_艾因": {
-        "desc": "设置页「让艾因 提醒」：换成勾选里排在艾因后面的第一位（顺序 艾因→路辰→罗夏→司岚→叶瑄→艾因…）；只勾了艾因或都没勾就不换",
+    "喝水_已是_艾因": {
+        "desc": "设置页按钮已经是「让艾因 提醒」：不用换，返回去打卡",
         "recognition": {
             "type": "OCR",
             "param": {
@@ -637,110 +641,44 @@
                 ]
             }
         },
-        "action": "DoNothing",
-        "next": [
-            "喝水_换成_路辰",
-            "喝水_换成_罗夏",
-            "喝水_换成_司岚",
-            "喝水_换成_叶瑄",
-            "喝水_不换"
-        ]
-    },
-    "喝水_现在是_路辰": {
-        "desc": "设置页「让路辰 提醒」：换成勾选里排在路辰后面的第一位（顺序 艾因→路辰→罗夏→司岚→叶瑄→艾因…）；只勾了路辰或都没勾就不换",
-        "recognition": {
-            "type": "OCR",
+        "action": {
+            "type": "Click",
             "param": {
-                "expected": "让\\s*路辰",
-                "roi": [
-                    455,
-                    260,
-                    210,
-                    46
+                "target": [
+                    180,
+                    580,
+                    45,
+                    45
                 ]
             }
         },
-        "action": "DoNothing",
-        "next": [
-            "喝水_换成_罗夏",
-            "喝水_换成_司岚",
-            "喝水_换成_叶瑄",
-            "喝水_换成_艾因",
-            "喝水_不换"
-        ]
-    },
-    "喝水_现在是_罗夏": {
-        "desc": "设置页「让罗夏 提醒」：换成勾选里排在罗夏后面的第一位（顺序 艾因→路辰→罗夏→司岚→叶瑄→艾因…）；只勾了罗夏或都没勾就不换",
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": "让\\s*罗夏",
-                "roi": [
-                    455,
-                    260,
-                    210,
-                    46
-                ]
-            }
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
         },
-        "action": "DoNothing",
+        "timeout": 8000,
         "next": [
-            "喝水_换成_司岚",
-            "喝水_换成_叶瑄",
-            "喝水_换成_艾因",
-            "喝水_换成_路辰",
-            "喝水_不换"
-        ]
-    },
-    "喝水_现在是_司岚": {
-        "desc": "设置页「让司岚 提醒」：换成勾选里排在司岚后面的第一位（顺序 艾因→路辰→罗夏→司岚→叶瑄→艾因…）；只勾了司岚或都没勾就不换",
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": "让\\s*司岚",
-                "roi": [
-                    455,
-                    260,
-                    210,
-                    46
-                ]
-            }
-        },
-        "action": "DoNothing",
-        "next": [
-            "喝水_换成_叶瑄",
-            "喝水_换成_艾因",
-            "喝水_换成_路辰",
-            "喝水_换成_罗夏",
-            "喝水_不换"
-        ]
-    },
-    "喝水_现在是_叶瑄": {
-        "desc": "设置页「让叶瑄 提醒」：换成勾选里排在叶瑄后面的第一位（顺序 艾因→路辰→罗夏→司岚→叶瑄→艾因…）；只勾了叶瑄或都没勾就不换",
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": "让\\s*叶瑄",
-                "roi": [
-                    455,
-                    260,
-                    210,
-                    46
-                ]
-            }
-        },
-        "action": "DoNothing",
-        "next": [
-            "喝水_换成_艾因",
-            "喝水_换成_路辰",
-            "喝水_换成_罗夏",
-            "喝水_换成_司岚",
-            "喝水_不换"
+            "喝水_去打卡_艾因"
+        ],
+        "on_error": [
+            "公共_任务失败"
         ]
     },
     "喝水_换成_艾因": {
-        "enabled": false,
-        "desc": "选项里勾了艾因才启用：点「让X 提醒」打开「让他提醒」弹窗",
+        "desc": "设置页「让X 提醒」按钮：点开「让他提醒」弹窗",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "^让",
+                "roi": [
+                    455,
+                    260,
+                    210,
+                    46
+                ]
+            }
+        },
         "action": {
             "type": "Click",
             "param": {
@@ -866,7 +804,8 @@
         "timeout": 8000,
         "next": [
             "[JumpBack]喝水_重算确定",
-            "喝水_设置返回"
+            "喝水_设置返回_艾因",
+            "喝水_已回喝水页_艾因"
         ],
         "on_error": [
             "公共_任务失败"
@@ -875,9 +814,342 @@
             "Node.Action.Succeeded": "[color:Dimgray]日常喝水：改成让艾因提醒[/color]"
         }
     },
-    "喝水_换成_路辰": {
+    "喝水_设置返回_艾因": {
+        "desc": "保存后还停在设置页：点左下返回箭头回到喝水页",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "打卡提醒|每日喝水总量",
+                "roi": [
+                    160,
+                    262,
+                    260,
+                    110
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    180,
+                    580,
+                    45,
+                    45
+                ]
+            }
+        },
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 8000,
+        "next": [
+            "喝水_去打卡_艾因"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_已回喝水页_艾因": {
+        "desc": "保存后直接回到了喝水页",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "今日喝水",
+                "roi": [
+                    160,
+                    262,
+                    140,
+                    42
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "next": [
+            "喝水_去打卡_艾因"
+        ]
+    },
+    "喝水_去打卡_艾因": {
+        "desc": "回到喝水页，给艾因打卡；今天的打卡次数已经用完就不打了",
+        "next": [
+            "[JumpBack]公共_获得奖励",
+            "[JumpBack]公共_点击空白继续",
+            "喝水_次数满_艾因",
+            "喝水_打卡_艾因"
+        ],
+        "timeout": 10000,
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_次数满_艾因": {
+        "desc": "「今日喝水 a/b ml」a=b：设置里的每日打卡次数用完了，后面的人都打不了",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "今日喝水",
+                                "roi": [
+                                    160,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^(\\d+)\\s*/\\s*\\1(?!\\d)",
+                                "roi": [
+                                    295,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "next": [
+            "公共_返回主界面"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Orange]日常喝水：今天的打卡次数用完了，艾因和后面的人没打上。要每人都打，请把游戏里「设置 → 每日打卡次数」调到不少于勾选的人数[/color]"
+        }
+    },
+    "喝水_打卡_艾因": {
+        "desc": "喝水页左下「打卡」：点图标",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "今日喝水",
+                                "roi": [
+                                    160,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^打卡$",
+                                "roi": [
+                                    215,
+                                    572,
+                                    80,
+                                    36
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    5,
+                    -35,
+                    -10,
+                    0
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 1000,
+            "timeout": 5000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "[JumpBack]公共_获得奖励",
+            "[JumpBack]公共_点击空白继续",
+            "喝水_下一位_艾因"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Dimgray]日常喝水：艾因打卡[/color]"
+        }
+    },
+    "喝水_下一位_艾因": {
+        "desc": "艾因打完：轮到勾选里排在后面的下一位，没有了就结束",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "今日喝水",
+                "roi": [
+                    160,
+                    262,
+                    140,
+                    42
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "喝水_轮_路辰",
+            "喝水_轮_罗夏",
+            "喝水_轮_司岚",
+            "喝水_轮_叶瑄",
+            "Flag_喝水全部打完"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_轮_路辰": {
         "enabled": false,
-        "desc": "选项里勾了路辰才启用：点「让X 提醒」打开「让他提醒」弹窗",
+        "desc": "选项里勾了路辰才启用：轮到路辰，先点右上「设置」把提醒的人换成他",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "今日喝水",
+                                "roi": [
+                                    160,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^设置$",
+                                "roi": [
+                                    595,
+                                    262,
+                                    70,
+                                    42
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "喝水_已是_路辰",
+            "喝水_换成_路辰"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_已是_路辰": {
+        "desc": "设置页按钮已经是「让路辰 提醒」：不用换，返回去打卡",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "让\\s*路辰",
+                "roi": [
+                    455,
+                    260,
+                    210,
+                    46
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    180,
+                    580,
+                    45,
+                    45
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 8000,
+        "next": [
+            "喝水_去打卡_路辰"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_换成_路辰": {
+        "desc": "设置页「让X 提醒」按钮：点开「让他提醒」弹窗",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "^让",
+                "roi": [
+                    455,
+                    260,
+                    210,
+                    46
+                ]
+            }
+        },
         "action": {
             "type": "Click",
             "param": {
@@ -1003,7 +1275,8 @@
         "timeout": 8000,
         "next": [
             "[JumpBack]喝水_重算确定",
-            "喝水_设置返回"
+            "喝水_设置返回_路辰",
+            "喝水_已回喝水页_路辰"
         ],
         "on_error": [
             "公共_任务失败"
@@ -1012,9 +1285,341 @@
             "Node.Action.Succeeded": "[color:Dimgray]日常喝水：改成让路辰提醒[/color]"
         }
     },
-    "喝水_换成_罗夏": {
+    "喝水_设置返回_路辰": {
+        "desc": "保存后还停在设置页：点左下返回箭头回到喝水页",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "打卡提醒|每日喝水总量",
+                "roi": [
+                    160,
+                    262,
+                    260,
+                    110
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    180,
+                    580,
+                    45,
+                    45
+                ]
+            }
+        },
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 8000,
+        "next": [
+            "喝水_去打卡_路辰"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_已回喝水页_路辰": {
+        "desc": "保存后直接回到了喝水页",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "今日喝水",
+                "roi": [
+                    160,
+                    262,
+                    140,
+                    42
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "next": [
+            "喝水_去打卡_路辰"
+        ]
+    },
+    "喝水_去打卡_路辰": {
+        "desc": "回到喝水页，给路辰打卡；今天的打卡次数已经用完就不打了",
+        "next": [
+            "[JumpBack]公共_获得奖励",
+            "[JumpBack]公共_点击空白继续",
+            "喝水_次数满_路辰",
+            "喝水_打卡_路辰"
+        ],
+        "timeout": 10000,
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_次数满_路辰": {
+        "desc": "「今日喝水 a/b ml」a=b：设置里的每日打卡次数用完了，后面的人都打不了",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "今日喝水",
+                                "roi": [
+                                    160,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^(\\d+)\\s*/\\s*\\1(?!\\d)",
+                                "roi": [
+                                    295,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "next": [
+            "公共_返回主界面"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Orange]日常喝水：今天的打卡次数用完了，路辰和后面的人没打上。要每人都打，请把游戏里「设置 → 每日打卡次数」调到不少于勾选的人数[/color]"
+        }
+    },
+    "喝水_打卡_路辰": {
+        "desc": "喝水页左下「打卡」：点图标",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "今日喝水",
+                                "roi": [
+                                    160,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^打卡$",
+                                "roi": [
+                                    215,
+                                    572,
+                                    80,
+                                    36
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    5,
+                    -35,
+                    -10,
+                    0
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 1000,
+            "timeout": 5000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "[JumpBack]公共_获得奖励",
+            "[JumpBack]公共_点击空白继续",
+            "喝水_下一位_路辰"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Dimgray]日常喝水：路辰打卡[/color]"
+        }
+    },
+    "喝水_下一位_路辰": {
+        "desc": "路辰打完：轮到勾选里排在后面的下一位，没有了就结束",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "今日喝水",
+                "roi": [
+                    160,
+                    262,
+                    140,
+                    42
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "喝水_轮_罗夏",
+            "喝水_轮_司岚",
+            "喝水_轮_叶瑄",
+            "Flag_喝水全部打完"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_轮_罗夏": {
         "enabled": false,
-        "desc": "选项里勾了罗夏才启用：点「让X 提醒」打开「让他提醒」弹窗",
+        "desc": "选项里勾了罗夏才启用：轮到罗夏，先点右上「设置」把提醒的人换成他",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "今日喝水",
+                                "roi": [
+                                    160,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^设置$",
+                                "roi": [
+                                    595,
+                                    262,
+                                    70,
+                                    42
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "喝水_已是_罗夏",
+            "喝水_换成_罗夏"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_已是_罗夏": {
+        "desc": "设置页按钮已经是「让罗夏 提醒」：不用换，返回去打卡",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "让\\s*罗夏",
+                "roi": [
+                    455,
+                    260,
+                    210,
+                    46
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    180,
+                    580,
+                    45,
+                    45
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 8000,
+        "next": [
+            "喝水_去打卡_罗夏"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_换成_罗夏": {
+        "desc": "设置页「让X 提醒」按钮：点开「让他提醒」弹窗",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "^让",
+                "roi": [
+                    455,
+                    260,
+                    210,
+                    46
+                ]
+            }
+        },
         "action": {
             "type": "Click",
             "param": {
@@ -1140,7 +1745,8 @@
         "timeout": 8000,
         "next": [
             "[JumpBack]喝水_重算确定",
-            "喝水_设置返回"
+            "喝水_设置返回_罗夏",
+            "喝水_已回喝水页_罗夏"
         ],
         "on_error": [
             "公共_任务失败"
@@ -1149,9 +1755,340 @@
             "Node.Action.Succeeded": "[color:Dimgray]日常喝水：改成让罗夏提醒[/color]"
         }
     },
-    "喝水_换成_司岚": {
+    "喝水_设置返回_罗夏": {
+        "desc": "保存后还停在设置页：点左下返回箭头回到喝水页",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "打卡提醒|每日喝水总量",
+                "roi": [
+                    160,
+                    262,
+                    260,
+                    110
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    180,
+                    580,
+                    45,
+                    45
+                ]
+            }
+        },
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 8000,
+        "next": [
+            "喝水_去打卡_罗夏"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_已回喝水页_罗夏": {
+        "desc": "保存后直接回到了喝水页",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "今日喝水",
+                "roi": [
+                    160,
+                    262,
+                    140,
+                    42
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "next": [
+            "喝水_去打卡_罗夏"
+        ]
+    },
+    "喝水_去打卡_罗夏": {
+        "desc": "回到喝水页，给罗夏打卡；今天的打卡次数已经用完就不打了",
+        "next": [
+            "[JumpBack]公共_获得奖励",
+            "[JumpBack]公共_点击空白继续",
+            "喝水_次数满_罗夏",
+            "喝水_打卡_罗夏"
+        ],
+        "timeout": 10000,
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_次数满_罗夏": {
+        "desc": "「今日喝水 a/b ml」a=b：设置里的每日打卡次数用完了，后面的人都打不了",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "今日喝水",
+                                "roi": [
+                                    160,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^(\\d+)\\s*/\\s*\\1(?!\\d)",
+                                "roi": [
+                                    295,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "next": [
+            "公共_返回主界面"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Orange]日常喝水：今天的打卡次数用完了，罗夏和后面的人没打上。要每人都打，请把游戏里「设置 → 每日打卡次数」调到不少于勾选的人数[/color]"
+        }
+    },
+    "喝水_打卡_罗夏": {
+        "desc": "喝水页左下「打卡」：点图标",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "今日喝水",
+                                "roi": [
+                                    160,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^打卡$",
+                                "roi": [
+                                    215,
+                                    572,
+                                    80,
+                                    36
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    5,
+                    -35,
+                    -10,
+                    0
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 1000,
+            "timeout": 5000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "[JumpBack]公共_获得奖励",
+            "[JumpBack]公共_点击空白继续",
+            "喝水_下一位_罗夏"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Dimgray]日常喝水：罗夏打卡[/color]"
+        }
+    },
+    "喝水_下一位_罗夏": {
+        "desc": "罗夏打完：轮到勾选里排在后面的下一位，没有了就结束",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "今日喝水",
+                "roi": [
+                    160,
+                    262,
+                    140,
+                    42
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "喝水_轮_司岚",
+            "喝水_轮_叶瑄",
+            "Flag_喝水全部打完"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_轮_司岚": {
         "enabled": false,
-        "desc": "选项里勾了司岚才启用：点「让X 提醒」打开「让他提醒」弹窗",
+        "desc": "选项里勾了司岚才启用：轮到司岚，先点右上「设置」把提醒的人换成他",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "今日喝水",
+                                "roi": [
+                                    160,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^设置$",
+                                "roi": [
+                                    595,
+                                    262,
+                                    70,
+                                    42
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "喝水_已是_司岚",
+            "喝水_换成_司岚"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_已是_司岚": {
+        "desc": "设置页按钮已经是「让司岚 提醒」：不用换，返回去打卡",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "让\\s*司岚",
+                "roi": [
+                    455,
+                    260,
+                    210,
+                    46
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    180,
+                    580,
+                    45,
+                    45
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 8000,
+        "next": [
+            "喝水_去打卡_司岚"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_换成_司岚": {
+        "desc": "设置页「让X 提醒」按钮：点开「让他提醒」弹窗",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "^让",
+                "roi": [
+                    455,
+                    260,
+                    210,
+                    46
+                ]
+            }
+        },
         "action": {
             "type": "Click",
             "param": {
@@ -1277,7 +2214,8 @@
         "timeout": 8000,
         "next": [
             "[JumpBack]喝水_重算确定",
-            "喝水_设置返回"
+            "喝水_设置返回_司岚",
+            "喝水_已回喝水页_司岚"
         ],
         "on_error": [
             "公共_任务失败"
@@ -1286,9 +2224,339 @@
             "Node.Action.Succeeded": "[color:Dimgray]日常喝水：改成让司岚提醒[/color]"
         }
     },
-    "喝水_换成_叶瑄": {
+    "喝水_设置返回_司岚": {
+        "desc": "保存后还停在设置页：点左下返回箭头回到喝水页",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "打卡提醒|每日喝水总量",
+                "roi": [
+                    160,
+                    262,
+                    260,
+                    110
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    180,
+                    580,
+                    45,
+                    45
+                ]
+            }
+        },
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 8000,
+        "next": [
+            "喝水_去打卡_司岚"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_已回喝水页_司岚": {
+        "desc": "保存后直接回到了喝水页",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "今日喝水",
+                "roi": [
+                    160,
+                    262,
+                    140,
+                    42
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "next": [
+            "喝水_去打卡_司岚"
+        ]
+    },
+    "喝水_去打卡_司岚": {
+        "desc": "回到喝水页，给司岚打卡；今天的打卡次数已经用完就不打了",
+        "next": [
+            "[JumpBack]公共_获得奖励",
+            "[JumpBack]公共_点击空白继续",
+            "喝水_次数满_司岚",
+            "喝水_打卡_司岚"
+        ],
+        "timeout": 10000,
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_次数满_司岚": {
+        "desc": "「今日喝水 a/b ml」a=b：设置里的每日打卡次数用完了，后面的人都打不了",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "今日喝水",
+                                "roi": [
+                                    160,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^(\\d+)\\s*/\\s*\\1(?!\\d)",
+                                "roi": [
+                                    295,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "next": [
+            "公共_返回主界面"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Orange]日常喝水：今天的打卡次数用完了，司岚和后面的人没打上。要每人都打，请把游戏里「设置 → 每日打卡次数」调到不少于勾选的人数[/color]"
+        }
+    },
+    "喝水_打卡_司岚": {
+        "desc": "喝水页左下「打卡」：点图标",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "今日喝水",
+                                "roi": [
+                                    160,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^打卡$",
+                                "roi": [
+                                    215,
+                                    572,
+                                    80,
+                                    36
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    5,
+                    -35,
+                    -10,
+                    0
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 1000,
+            "timeout": 5000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "[JumpBack]公共_获得奖励",
+            "[JumpBack]公共_点击空白继续",
+            "喝水_下一位_司岚"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Dimgray]日常喝水：司岚打卡[/color]"
+        }
+    },
+    "喝水_下一位_司岚": {
+        "desc": "司岚打完：轮到勾选里排在后面的下一位，没有了就结束",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "今日喝水",
+                "roi": [
+                    160,
+                    262,
+                    140,
+                    42
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "喝水_轮_叶瑄",
+            "Flag_喝水全部打完"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_轮_叶瑄": {
         "enabled": false,
-        "desc": "选项里勾了叶瑄才启用：点「让X 提醒」打开「让他提醒」弹窗",
+        "desc": "选项里勾了叶瑄才启用：轮到叶瑄，先点右上「设置」把提醒的人换成他",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "今日喝水",
+                                "roi": [
+                                    160,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^设置$",
+                                "roi": [
+                                    595,
+                                    262,
+                                    70,
+                                    42
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "喝水_已是_叶瑄",
+            "喝水_换成_叶瑄"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_已是_叶瑄": {
+        "desc": "设置页按钮已经是「让叶瑄 提醒」：不用换，返回去打卡",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "让\\s*叶瑄",
+                "roi": [
+                    455,
+                    260,
+                    210,
+                    46
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    180,
+                    580,
+                    45,
+                    45
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 8000,
+        "next": [
+            "喝水_去打卡_叶瑄"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_换成_叶瑄": {
+        "desc": "设置页「让X 提醒」按钮：点开「让他提醒」弹窗",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "^让",
+                "roi": [
+                    455,
+                    260,
+                    210,
+                    46
+                ]
+            }
+        },
         "action": {
             "type": "Click",
             "param": {
@@ -1414,7 +2682,8 @@
         "timeout": 8000,
         "next": [
             "[JumpBack]喝水_重算确定",
-            "喝水_设置返回"
+            "喝水_设置返回_叶瑄",
+            "喝水_已回喝水页_叶瑄"
         ],
         "on_error": [
             "公共_任务失败"
@@ -1423,8 +2692,227 @@
             "Node.Action.Succeeded": "[color:Dimgray]日常喝水：改成让叶瑄提醒[/color]"
         }
     },
+    "喝水_设置返回_叶瑄": {
+        "desc": "保存后还停在设置页：点左下返回箭头回到喝水页",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "打卡提醒|每日喝水总量",
+                "roi": [
+                    160,
+                    262,
+                    260,
+                    110
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    180,
+                    580,
+                    45,
+                    45
+                ]
+            }
+        },
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 8000,
+        "next": [
+            "喝水_去打卡_叶瑄"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_已回喝水页_叶瑄": {
+        "desc": "保存后直接回到了喝水页",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "今日喝水",
+                "roi": [
+                    160,
+                    262,
+                    140,
+                    42
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "next": [
+            "喝水_去打卡_叶瑄"
+        ]
+    },
+    "喝水_去打卡_叶瑄": {
+        "desc": "回到喝水页，给叶瑄打卡；今天的打卡次数已经用完就不打了",
+        "next": [
+            "[JumpBack]公共_获得奖励",
+            "[JumpBack]公共_点击空白继续",
+            "喝水_次数满_叶瑄",
+            "喝水_打卡_叶瑄"
+        ],
+        "timeout": 10000,
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "喝水_次数满_叶瑄": {
+        "desc": "「今日喝水 a/b ml」a=b：设置里的每日打卡次数用完了，后面的人都打不了",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "今日喝水",
+                                "roi": [
+                                    160,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^(\\d+)\\s*/\\s*\\1(?!\\d)",
+                                "roi": [
+                                    295,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "next": [
+            "公共_返回主界面"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Orange]日常喝水：今天的打卡次数用完了，叶瑄和后面的人没打上。要每人都打，请把游戏里「设置 → 每日打卡次数」调到不少于勾选的人数[/color]"
+        }
+    },
+    "喝水_打卡_叶瑄": {
+        "desc": "喝水页左下「打卡」：点图标",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "今日喝水",
+                                "roi": [
+                                    160,
+                                    262,
+                                    140,
+                                    42
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^打卡$",
+                                "roi": [
+                                    215,
+                                    572,
+                                    80,
+                                    36
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    5,
+                    -35,
+                    -10,
+                    0
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 1000,
+            "timeout": 5000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "[JumpBack]公共_获得奖励",
+            "[JumpBack]公共_点击空白继续",
+            "喝水_下一位_叶瑄"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Dimgray]日常喝水：叶瑄打卡[/color]"
+        }
+    },
+    "喝水_下一位_叶瑄": {
+        "desc": "叶瑄打完：轮到勾选里排在后面的下一位，没有了就结束",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "今日喝水",
+                "roi": [
+                    160,
+                    262,
+                    140,
+                    42
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "Flag_喝水全部打完"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
     "喝水_重算确定": {
-        "desc": "「今日已有打卡记录，修改后将重新进行计算，是否确认保存修改？」点「确定」（正常不会出现：先换人再打卡）",
+        "desc": "「今日已有打卡记录，修改后将重新进行计算，是否确认保存修改？」点「确定」",
         "recognition": {
             "type": "And",
             "param": {
@@ -1469,121 +2957,27 @@
             "timeout": 2000,
             "rate_limit": 200
         },
-        "max_hit": 2
+        "max_hit": 10
     },
-    "喝水_不换": {
-        "desc": "勾选里只有现在这位（或没有可换的人）：不改，直接返回",
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    180,
-                    580,
-                    45,
-                    45
-                ]
-            }
-        },
-        "post_wait_freezes": {
-            "time": 500,
-            "timeout": 2000,
-            "rate_limit": 200
-        },
-        "timeout": 8000,
-        "next": [
-            "喝水_社交页"
-        ],
-        "on_error": [
-            "公共_任务失败"
-        ]
-    },
-    "喝水_设置返回": {
-        "desc": "设置页（左边「打卡提醒」那一列）：点左下返回箭头回到喝水页",
+    "Flag_喝水全部打完": {
+        "desc": "勾选的男主都打过卡了",
         "recognition": {
             "type": "OCR",
             "param": {
-                "expected": "打卡提醒|每日喝水总量",
+                "expected": "今日喝水",
                 "roi": [
                     160,
                     262,
-                    260,
-                    110
+                    140,
+                    42
                 ]
             }
         },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    180,
-                    580,
-                    45,
-                    45
-                ]
-            }
-        },
-        "pre_wait_freezes": {
-            "time": 500,
-            "timeout": 2000,
-            "rate_limit": 200
-        },
-        "post_wait_freezes": {
-            "time": 500,
-            "timeout": 2000,
-            "rate_limit": 200
-        },
-        "timeout": 8000,
         "next": [
-            "喝水_社交页"
-        ],
-        "on_error": [
-            "公共_任务失败"
-        ]
-    },
-    "喝水_不认识提醒人": {
-        "desc": "设置页认不出「让X 提醒」上的名字：不换人，返回去打卡",
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": "打卡提醒|每日喝水总量",
-                "roi": [
-                    160,
-                    262,
-                    260,
-                    110
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    180,
-                    580,
-                    45,
-                    45
-                ]
-            }
-        },
-        "pre_wait_freezes": {
-            "time": 500,
-            "timeout": 2000,
-            "rate_limit": 200
-        },
-        "post_wait_freezes": {
-            "time": 500,
-            "timeout": 2000,
-            "rate_limit": 200
-        },
-        "timeout": 8000,
-        "next": [
-            "喝水_社交页"
-        ],
-        "on_error": [
-            "公共_任务失败"
+            "公共_返回主界面"
         ],
         "focus": {
-            "Node.Action.Succeeded": "[color:Orange]日常喝水：没认出现在是谁提醒，这次不换人[/color]"
+            "Node.Action.Succeeded": "[color:Limegreen]日常喝水：勾选的男主都打过卡了[/color]"
         }
     }
 }
