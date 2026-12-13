@@ -220,7 +220,7 @@ drink["Flag_喝水全部打完"] = {
 # ---------------- 📤发布作品 ----------------
 post = {}
 post["发布作品"] = {
-    "desc": "📤发布作品入口：只为消掉手机「社交 → 作品」上的红点。作品页右下「+」带红点 = 有新作品没发：点「+」→ 选第一张 →「发布」。没红点就结束",
+    "desc": "📤发布作品入口：把能发的新作品全部发掉（消掉手机「社交 → 作品」上的红点）。作品页右下「+」带红点 = 还有新作品没发：点「+」→ 选第一张 →「发布」，回到作品页再看红点，一直发到红点消失",
     "next": POPS + ["发布_点社交_全景", "发布_点社交_默认", "[JumpBack]公共_返回主界面"],
     "timeout": 30000, "on_error": FAIL,
     "focus": {"Node.Action.Starting": "[color:Dimgray]开始：发布作品（清作品红点）[/color]"}}
@@ -237,16 +237,16 @@ post["发布_点作品"] = {
     "next": ["发布_作品页"], "on_error": FAIL}
 LIST = ocr("^全部$", [220, 50, 120, 50])
 post["发布_作品页"] = {
-    "desc": "作品页（顶部「全部 / 发现 / 主题 / 收藏」）：右下「+」有红点就去发，没有就结束",
+    "desc": "作品页（顶部「全部 / 发现 / 主题 / 收藏」）：右下「+」有红点就再发一张，没有就结束",
     "recognition": LIST["recognition"],
     "action": "DoNothing", "pre_wait_freezes": PW, "timeout": 10000,
     "next": ["发布_点加号", "Flag_发布作品完成"], "on_error": FAIL}
 post["发布_点加号"] = {
-    "desc": "右下「+」按钮右上角的红点（录屏 c_032：红点中心 (1203,485)）。每次只发 1 张：录屏里发完一张后红点还在，不反复发",
+    "desc": "右下「+」按钮右上角的红点（录屏 c_032：红点中心 (1203,485)）。用户 12-13：一直发到没有新作品为止。录屏里发完一张后红点还在（选作品弹窗里还剩 3 张），所以每发一张回来再看一次；max_hit 60 只是防止红点一直消不掉时无限循环",
     "recognition": {"type": "And", "param": {"all_of": [LIST, {"recognition": {"type": "ColorMatch", "param": {
         "roi": [1190, 472, 28, 28], "lower": [200, 60, 40], "upper": [255, 130, 110], "count": 80}}}]}},
     "action": {"type": "Click", "param": {"target": [1155, 495, 50, 45]}},
-    "post_wait_freezes": PW, "max_hit": 1, "timeout": 10000,
+    "post_wait_freezes": PW, "max_hit": 60, "timeout": 10000,
     "next": ["发布_选第一张"], "on_error": FAIL}
 post["发布_选第一张"] = {
     "desc": "选作品弹窗（「作品 / 剧场」页签 + 底部「发布」）：点第一张",
@@ -269,10 +269,10 @@ post["发布_详情页"] = {
     "post_wait_freezes": PW, "max_hit": 5, "timeout": 10000,
     "next": ["发布_作品页"], "on_error": FAIL}
 post["Flag_发布作品完成"] = {
-    "desc": "作品页：「+」上没有红点（不用发），或者这次已经发过 1 张",
+    "desc": "作品页：「+」上没有红点了（新作品都发完了）",
     "recognition": LIST["recognition"],
     "next": ["公共_返回主界面"],
-    "focus": {"Node.Action.Succeeded": "[color:Limegreen]发布作品完成[/color]"}}
+    "focus": {"Node.Action.Succeeded": "[color:Limegreen]发布作品完成：没有新作品可发了[/color]"}}
 
 for name, d in (("drink.json", drink), ("post_work.json", post)):
     open(os.path.join(PIPE, name), "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=4) + "\n")
