@@ -19,6 +19,8 @@
             "[JumpBack]公共_回归确定",
             "[JumpBack]公共_关闭大白窗口",
             "Flag_在主界面",
+            "[JumpBack]公共_关闭右侧菜单",
+            "[JumpBack]公共_天气设定取消",
             "[JumpBack]兑换_关选择弹窗",
             "[JumpBack]公共_跳过卡面",
             "[JumpBack]公共_退出速写",
@@ -3595,6 +3597,124 @@
         },
         "focus": {
             "Node.Action.Succeeded": "[color:Dimgray]剧情选项：选「我愿意」[/color]"
+        }
+    },
+    "公共_关闭右侧菜单": {
+        "desc": "全景主界面右下角的花形按钮打开了右侧菜单（编队 / 成就 / 手偶 / 笔记 / 养成小屋 / 游戏合集 / 解压站），菜单盖住了「画廊」，主界面认不出来；这时点公告关闭位 (960,105) 会点到菜单里的天气（晴 SUNNY）打开「天气设定」。所以先点右下角同一个按钮（现在是 ✕）收起菜单。12-13 拍照任务停在菜单打开的状态，后面喝水打卡就卡在天气设定里。截图：录屏 12-12 a_121 / a_124",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^编队$",
+                                "roi": [
+                                    965,
+                                    285,
+                                    100,
+                                    50
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^成就$",
+                                "roi": [
+                                    1120,
+                                    280,
+                                    110,
+                                    55
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "图鉴|故事|练习|社交",
+                                "roi": [
+                                    680,
+                                    625,
+                                    560,
+                                    90
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1196,
+                    648,
+                    40,
+                    40
+                ]
+            }
+        },
+        "max_hit": 3,
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        }
+    },
+    "公共_天气设定取消": {
+        "enabled": false,
+        "desc": "待截图：主界面右侧菜单里的天气被点开后出现的「天气设定」弹窗（节气推送 / 自定季节 / 气象播报员，底部 取消 / 保存）→ 点「取消」。坐标来自 12-13 maafw 日志里的 OCR（天气设定 (918,229)、取消 (813,644)），还没有原图",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "天气设定",
+                                "roi": [
+                                    895,
+                                    215,
+                                    150,
+                                    55
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^取\\s*消$",
+                                "roi": [
+                                    790,
+                                    630,
+                                    110,
+                                    60
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "max_hit": 3,
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
         }
     }
 }
