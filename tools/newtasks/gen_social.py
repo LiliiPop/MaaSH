@@ -247,13 +247,31 @@ post["发布_点加号"] = {
         "roi": [1190, 472, 28, 28], "lower": [200, 60, 40], "upper": [255, 130, 110], "count": 80}}}]}},
     "action": {"type": "Click", "param": {"target": [1155, 495, 50, 45]}},
     "post_wait_freezes": PW, "max_hit": 60, "timeout": 10000,
-    "next": ["发布_选第一张"], "on_error": FAIL}
+    "next": ["发布_选作品弹窗"], "on_error": FAIL}
+HAS_WORK = {"recognition": {"type": "ColorMatch", "param": {"roi": [215, 230, 230, 220], "lower": [0, 0, 0], "upper": [199, 199, 199], "count": 10000}}}
+POPUP_W = [ocr("^作品", [230, 120, 110, 45]), ocr("发\\s*布", [580, 545, 205, 55])]
+post["发布_选作品弹窗"] = {
+    "desc": "点「+」后的选作品弹窗（「作品 / 剧场」页签 + 底部「发布」）：第一格有作品就选它；没有就等图片加载完再看一次",
+    "recognition": {"type": "And", "param": {"all_of": POPUP_W}},
+    "action": "DoNothing", "pre_wait_freezes": PW, "timeout": 10000,
+    "next": ["发布_选第一张", "发布_列表像是空的"], "on_error": FAIL}
 post["发布_选第一张"] = {
-    "desc": "选作品弹窗（「作品 / 剧场」页签 + 底部「发布」）：点第一张",
-    "recognition": {"type": "And", "param": {"all_of": [ocr("^作品", [230, 120, 110, 45]), ocr("发\\s*布", [580, 545, 205, 55])]}},
+    "desc": "第一格有作品（彩色图片；空白时是浅色底，录屏 c_034 第一格深色像素约 3.8 万）：点它",
+    "recognition": {"type": "And", "param": {"all_of": POPUP_W + [HAS_WORK]}},
     "action": {"type": "Click", "param": {"target": [230, 260, 200, 170]}},
     "post_wait_freezes": PW, "timeout": 10000,
     "next": ["发布_点发布"], "on_error": FAIL}
+post["发布_列表像是空的"] = {
+    "desc": "第一格是空的：可能图片还没加载出来，等画面静止 1.5 秒再看",
+    "recognition": {"type": "And", "param": {"all_of": POPUP_W}},
+    "action": "DoNothing", "post_wait_freezes": {"time": 1500, "timeout": 5000, "rate_limit": 200}, "timeout": 10000,
+    "next": ["发布_选第一张", "发布_没有新作品"], "on_error": FAIL}
+post["发布_没有新作品"] = {
+    "desc": "用户 12-13：作品全部发完后，选作品弹窗里「作品」那一栏是空白的 → 点弹窗外面关掉，结束。待截图：还没有空白弹窗的原图",
+    "recognition": {"type": "And", "param": {"all_of": POPUP_W}},
+    "action": {"type": "Click", "param": {"target": [20, 360, 40, 80]}},
+    "post_wait_freezes": PW, "timeout": 10000,
+    "next": ["Flag_发布作品完成"], "on_error": ["Flag_发布作品完成"]}
 post["发布_点发布"] = {
     "desc": "第一张选中（下面出现文字说明）后点「发布」",
     "recognition": {"type": "OCR", "param": {"expected": "发\\s*布", "roi": [580, 545, 205, 55]}},
@@ -269,7 +287,7 @@ post["发布_详情页"] = {
     "post_wait_freezes": PW, "max_hit": 5, "timeout": 10000,
     "next": ["发布_作品页"], "on_error": FAIL}
 post["Flag_发布作品完成"] = {
-    "desc": "作品页：「+」上没有红点了（新作品都发完了）",
+    "desc": "作品页：「+」上没有红点了，或者选作品弹窗里已经没有作品（新作品都发完了）",
     "recognition": LIST["recognition"],
     "next": ["公共_返回主界面"],
     "focus": {"Node.Action.Succeeded": "[color:Limegreen]发布作品完成：没有新作品可发了[/color]"}}

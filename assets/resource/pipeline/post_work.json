@@ -498,14 +498,203 @@
         "max_hit": 60,
         "timeout": 10000,
         "next": [
-            "发布_选第一张"
+            "发布_选作品弹窗"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "发布_选作品弹窗": {
+        "desc": "点「+」后的选作品弹窗（「作品 / 剧场」页签 + 底部「发布」）：第一格有作品就选它；没有就等图片加载完再看一次",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^作品",
+                                "roi": [
+                                    230,
+                                    120,
+                                    110,
+                                    45
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "发\\s*布",
+                                "roi": [
+                                    580,
+                                    545,
+                                    205,
+                                    55
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "pre_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "发布_选第一张",
+            "发布_列表像是空的"
         ],
         "on_error": [
             "公共_任务失败"
         ]
     },
     "发布_选第一张": {
-        "desc": "选作品弹窗（「作品 / 剧场」页签 + 底部「发布」）：点第一张",
+        "desc": "第一格有作品（彩色图片；空白时是浅色底，录屏 c_034 第一格深色像素约 3.8 万）：点它",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^作品",
+                                "roi": [
+                                    230,
+                                    120,
+                                    110,
+                                    45
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "发\\s*布",
+                                "roi": [
+                                    580,
+                                    545,
+                                    205,
+                                    55
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "ColorMatch",
+                            "param": {
+                                "roi": [
+                                    215,
+                                    230,
+                                    230,
+                                    220
+                                ],
+                                "lower": [
+                                    0,
+                                    0,
+                                    0
+                                ],
+                                "upper": [
+                                    199,
+                                    199,
+                                    199
+                                ],
+                                "count": 10000
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    230,
+                    260,
+                    200,
+                    170
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "发布_点发布"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "发布_列表像是空的": {
+        "desc": "第一格是空的：可能图片还没加载出来，等画面静止 1.5 秒再看",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^作品",
+                                "roi": [
+                                    230,
+                                    120,
+                                    110,
+                                    45
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "发\\s*布",
+                                "roi": [
+                                    580,
+                                    545,
+                                    205,
+                                    55
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "post_wait_freezes": {
+            "time": 1500,
+            "timeout": 5000,
+            "rate_limit": 200
+        },
+        "timeout": 10000,
+        "next": [
+            "发布_选第一张",
+            "发布_没有新作品"
+        ],
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "发布_没有新作品": {
+        "desc": "用户 12-13：作品全部发完后，选作品弹窗里「作品」那一栏是空白的 → 点弹窗外面关掉，结束。待截图：还没有空白弹窗的原图",
         "recognition": {
             "type": "And",
             "param": {
@@ -545,10 +734,10 @@
             "type": "Click",
             "param": {
                 "target": [
-                    230,
-                    260,
-                    200,
-                    170
+                    20,
+                    360,
+                    40,
+                    80
                 ]
             }
         },
@@ -559,10 +748,10 @@
         },
         "timeout": 10000,
         "next": [
-            "发布_点发布"
+            "Flag_发布作品完成"
         ],
         "on_error": [
-            "公共_任务失败"
+            "Flag_发布作品完成"
         ]
     },
     "发布_点发布": {
@@ -667,7 +856,7 @@
         ]
     },
     "Flag_发布作品完成": {
-        "desc": "作品页：「+」上没有红点了（新作品都发完了）",
+        "desc": "作品页：「+」上没有红点了，或者选作品弹窗里已经没有作品（新作品都发完了）",
         "recognition": {
             "type": "OCR",
             "param": {
