@@ -5,6 +5,7 @@
 流程里不能做算术，所以按「一轮 SHOTS 张 + 回去复查」循环，最多 MAX_ROUNDS 轮。
 画面坐标来自 12-12 用户录屏（recordings/test_20261212-023454）和用户的成就页截图，1280×720。
 用法：python tools/newtasks/gen_photo.py
+12-13：实测第一版点开菜单后就结束了（菜单节点没写成 JumpBack），已改；任务先不放进 interface.json，等再录屏核对后再上。
 """
 import copy, json, os
 
@@ -32,7 +33,7 @@ d["拍照"] = {
     "focus": {"Node.Action.Starting": "[color:Dimgray]开始：拍照刷成就（拍到「与他留念」这一档满为止）[/color]"}}
 d["拍照_看成就"] = {
     "desc": "回主界面 → 右下菜单开关 →「成就」→「日常点滴」→ 往下翻找「与他留念」那一行",
-    "next": POPS + ["拍照_成就_找行", "拍照_成就_点日常点滴", "拍照_成就_点成就", "拍照_成就_开菜单",
+    "next": POPS + ["拍照_成就_找行", "[JumpBack]拍照_成就_点日常点滴", "[JumpBack]拍照_成就_点成就", "[JumpBack]拍照_成就_开菜单",
                     "[JumpBack]公共_返回主界面"],
     "timeout": 40000, "on_error": FAIL}
 d["拍照_成就_开菜单"] = {
@@ -60,7 +61,7 @@ d["拍照_成就_翻页"] = {
     "recognition": LIST["recognition"],
     "action": {"type": "Swipe", "param": {"begin": [620, 560, 40, 30], "end": [620, 290, 40, 30], "duration": 600}},
     "post_wait_freezes": {"time": 600, "timeout": 3000, "rate_limit": 200}, "max_hit": 200}
-d["拍照_看成就"]["next"].insert(len(POPS) + 1, "拍照_成就_翻页")
+d["拍照_看成就"]["next"].insert(len(POPS) + 1, "[JumpBack]拍照_成就_翻页")
 PROG = "拍照_成就_找行"
 d["拍照_成就_满了"] = {
     "desc": "这一行的进度两边相等（如 100/100），或者变成了「领取」：这一档满了",

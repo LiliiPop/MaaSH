@@ -102,12 +102,14 @@ class FeatureIntegrationTests(unittest.TestCase):
         # 12-12 新加的可选功能：默认不勾、不进预设
         interface = load('assets/interface.json')
         preset_tasks = json.dumps(interface.get('preset', []), ensure_ascii=False)
-        for f, name in (('Drink', '💧日常喝水打卡'), ('PostWork', '📤发布作品'), ('Photo', '📷拍照刷成就')):
+        for f, name in (('Drink', '💧日常喝水打卡'), ('PostWork', '📤发布作品')):
             self.assertIn(f'tasks/{f}.json', interface['import'])
             task = load(f'assets/tasks/{f}.json')['task'][0]
             self.assertEqual(task['name'], name)
             self.assertFalse(task.get('default_check', False))
             self.assertNotIn(name, preset_tasks)
+        # 拍照刷成就 12-13 实测不行，先不放进界面（流程文件保留）
+        self.assertNotIn('tasks/Photo.json', interface['import'])
 
 
 if __name__ == '__main__':
