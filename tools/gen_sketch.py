@@ -207,6 +207,9 @@ out[UNKNOWN]['next'] = [f'速写_猜_{t}' for t in guess_titles] + ['速写_未�
 out[UNKNOWN]['focus'] = {'Node.Action.Succeeded': '[color:Orange]速写：题目还不在题库里，已截图；按图标猜写真，猜不出就把所有气泡连起来（A 级）[/color]'}
 for n in ('速写_结果截图', '速写_未知_结果截图'):
     out[n]['next'] = [f'速写_结果_{t}' for t in title2themes] + ['速写_结果退出']
+# 12-14 用户：题库里有的题，结果图归进「📸质检截图 → 速写结果」（默认不截）；新题的题目图和结果图照常截（补题库要用）
+out['速写_结果截图']['action'] = 'DoNothing'
+out['速写_结果截图']['desc'] = '速写结果页（写真标题 + 评分）：等画面静止后再往下认标题。默认不截图；在「📸质检截图」勾上「速写结果」后这里截一张（存 debug/screencap）。新题的结果图在「速写_未知_结果截图」，那边一直截'
 
 # ---- 任务选项（assets/tasks/Sketch.json）----
 task = json.load(open(TP, encoding='utf-8'), object_pairs_hook=collections.OrderedDict)
@@ -228,14 +231,14 @@ for loc in gallery:
 counts = '、'.join(f'{loc} {len(v)} 张' for loc, v in gallery.items())
 opts = collections.OrderedDict()
 opts['速写地点'] = {'type': 'select', 'label': '速写地点', 'default_case': '地点·港口',
-    'description': f'选男主：在校园地图上认男主头像（男主每天站的地点不固定），点他所在的地点；选地点：直接点地点名。<br>地点里的写真：{counts}。',
+    'description': '选男主：去他今天所在的地点画（男主每天的位置不一样）。选地点：直接去那里画。',
     'cases': loc_cases}
 opts['速写赠送'] = {'type': 'select', 'label': '赠送对象', 'default_case': '送给男主',
-    'description': '<b>送给男主</b>：送给「速写地点」里选的那位男主（选的是地点时，送给赠送窗口默认选中的第一位）。<br><b>题材偏好优先</b>：画里有 NPC 偏好的题材就送那位 NPC；没有就送偏好这些题材的男主；都没有再按「送给男主」送。（偏好表来自灰机 wiki）',
+    'description': '<b>送给男主</b>：送给上面选的男主；选的是地点时，送给赠送窗口默认的第一位。<br><b>题材偏好优先</b>：优先送给喜欢画里题材的 NPC 或男主，都没有时按「送给男主」送。',
     'cases': [{'name': '送给男主'}, {'name': '题材偏好优先', 'pipeline_override': {n: {'enabled': True} for n in pref_nodes}}]}
 opts['速写练习方向'] = task['option']['速写练习方向']
 opts['速写文具券'] = {'type': 'switch', 'label': '工具用完时用文具券补充', 'default_case': 'No',
-    'description': '今天的速写工具用完时，游戏会问「是否使用文具兑换券补充1份？」。<br><b>关（默认）</b>：不兑换，关掉提示回主页。<br><b>开</b>：用 1 张文具兑换券补充 1 份，接着画一张。每次跑最多兑换 1 份；没有券时照常关掉提示。',
+    'description': '今天的速写工具用完时，用 1 张文具兑换券补充 1 份接着画，每次最多 1 份，不花钻石。关闭时直接回主页。',
     'cases': [{'name': 'Yes', 'pipeline_override': {'速写_工具不足兑换弹窗': {
         'target': [590, 450, 100, 40], 'max_hit': 1, 'post_delay': 1500,
         'next': ['[JumpBack]公共_获得奖励', '[JumpBack]公共_点击空白继续', '[JumpBack]速写_场景事件', '速写_兑换后点入口', '速写_一键收集', '速写_选地点', '速写_选方向', '速写_开始弹窗', '速写_开始画画吧', '速写_出题'],

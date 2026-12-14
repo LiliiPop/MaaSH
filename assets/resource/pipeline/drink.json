@@ -492,6 +492,7 @@
             "rate_limit": 200
         },
         "next": [
+            "[JumpBack]质检_喝水打卡完",
             "公共_返回主界面"
         ],
         "focus": {
@@ -10231,6 +10232,27 @@
         },
         "max_hit": 10
     },
+    "质检_喝水打卡完": {
+        "desc": "质检截图点：打完卡后的喝水页（今日喝水进度）。默认什么都不做；在「📸质检截图」勾上「喝水打卡完」后这里截一张（存 debug/screencap）",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "今日喝水",
+                "roi": [
+                    160,
+                    262,
+                    140,
+                    42
+                ]
+            }
+        },
+        "pre_wait_freezes": {
+            "time": 800,
+            "timeout": 3000,
+            "rate_limit": 200
+        },
+        "max_hit": 1
+    },
     "Flag_喝水全部打完": {
         "desc": "勾选的男主都打过卡了",
         "recognition": {
@@ -10246,6 +10268,7 @@
             }
         },
         "next": [
+            "[JumpBack]质检_喝水打卡完",
             "公共_返回主界面"
         ],
         "focus": {

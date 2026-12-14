@@ -61,7 +61,7 @@ drink["Flag_喝水完成"] = {
         ocr("^(\\d+)\\s*/\\s*\\1(?!\\d)", [295, 262, 140, 42]),
         ocr("^撤回$", [478, 262, 80, 42])]}}}]}},
     "pre_wait_freezes": PW,
-    "next": ["公共_返回主界面"],
+    "next": ["[JumpBack]质检_喝水打卡完", "公共_返回主界面"],
     "focus": {"Node.Action.Succeeded": "[color:Limegreen]日常喝水今天已打卡[/color]"}}
 drink["喝水_打卡"] = {
     "desc": "喝水页左下「打卡」（杯子图标，下面是「打卡」两个字）：点图标",
@@ -212,10 +212,14 @@ drink["喝水_重算确定"] = {
     "recognition": {"type": "And", "param": {"all_of": [ocr("今日已有打卡记录", [300, 330, 680, 60]),
                                                        ocr("确\\s*定", [720, 445, 185, 50])], "box_index": 1}},
     "action": {"type": "Click"}, "post_wait_freezes": PW, "max_hit": 10}
+drink["质检_喝水打卡完"] = {
+    "desc": "质检截图点：打完卡后的喝水页（今日喝水进度）。默认什么都不做；在「📸质检截图」勾上「喝水打卡完」后这里截一张（存 debug/screencap）",
+    "recognition": MAIN["recognition"],
+    "pre_wait_freezes": {"time": 800, "timeout": 3000, "rate_limit": 200}, "max_hit": 1}
 drink["Flag_喝水全部打完"] = {
     "desc": "勾选的男主都打过卡了",
     "recognition": MAIN["recognition"],
-    "next": ["公共_返回主界面"],
+    "next": ["[JumpBack]质检_喝水打卡完", "公共_返回主界面"],
     "focus": {"Node.Action.Succeeded": "[color:Limegreen]日常喝水：勾选的男主都打过卡了[/color]"}}
 
 # ---------------- 📤发布作品 ----------------

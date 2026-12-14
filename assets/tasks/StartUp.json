@@ -94,7 +94,7 @@
         "质检截图": {
             "type": "checkbox",
             "default_case": [],
-            "description": "勾选的环节到结算 / 奖励页面时截一张图，方便你检查脚本有没有做对。图片存在 MaaSH 目录的 <b>debug\\screencap</b>，<b>不会自动删除</b>，请定期清理。",
+            "description": "勾选的环节到结算 / 奖励页面时截一张图，方便你检查脚本有没有做对。图片存在 MaaSH 目录的 <b>debug\\screencap</b>，<b>不会自动删除</b>，请定期清理。速写遇到新题时的截图不受这里控制，一直会存。",
             "cases": [
                 {
                     "name": "手偶剧场结算",
@@ -240,6 +240,48 @@
                     "name": "日程结算",
                     "pipeline_override": {
                         "质检_日程结算": {
+                            "action": {
+                                "type": "Screencap",
+                                "param": {
+                                    "format": "jpg",
+                                    "quality": 85
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "速写结果",
+                    "pipeline_override": {
+                        "速写_结果截图": {
+                            "action": {
+                                "type": "Screencap",
+                                "param": {
+                                    "format": "jpg",
+                                    "quality": 90
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "佳期计划完成",
+                    "pipeline_override": {
+                        "质检_佳期计划完成": {
+                            "action": {
+                                "type": "Screencap",
+                                "param": {
+                                    "format": "jpg",
+                                    "quality": 85
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "喝水打卡完",
+                    "pipeline_override": {
+                        "质检_喝水打卡完": {
                             "action": {
                                 "type": "Screencap",
                                 "param": {
