@@ -242,11 +242,11 @@ post["发布_作品页"] = {
     "action": "DoNothing", "pre_wait_freezes": PW, "timeout": 10000,
     "next": ["发布_点加号", "Flag_发布作品完成"], "on_error": FAIL}
 post["发布_点加号"] = {
-    "desc": "右下「+」按钮右上角的红点（录屏 c_032：红点中心 (1203,485)）。用户 12-13：一直发到没有新作品为止。录屏里发完一张后红点还在（选作品弹窗里还剩 3 张），所以每发一张回来再看一次；max_hit 60 只是防止红点一直消不掉时无限循环",
+    "desc": "右下「+」按钮右上角的红点（录屏 c_032：红点中心 (1203,485)）。每发一张回作品页再点一次。max_hit = 每次最多发几张（选项「发布作品张数」，默认 5，用户 12-14：没发的作品太多时一次别发完）；到数了就落到 Flag_发布作品完成",
     "recognition": {"type": "And", "param": {"all_of": [LIST, {"recognition": {"type": "ColorMatch", "param": {
         "roi": [1190, 472, 28, 28], "lower": [200, 60, 40], "upper": [255, 130, 110], "count": 80}}}]}},
     "action": {"type": "Click", "param": {"target": [1155, 495, 50, 45]}},
-    "post_wait_freezes": PW, "max_hit": 60, "timeout": 10000,
+    "post_wait_freezes": PW, "max_hit": 5, "timeout": 10000,
     "next": ["发布_选作品弹窗"], "on_error": FAIL}
 HAS_WORK = {"recognition": {"type": "ColorMatch", "param": {"roi": [215, 230, 230, 220], "lower": [0, 0, 0], "upper": [199, 199, 199], "count": 10000}}}
 POPUP_W = [ocr("^作品", [230, 120, 110, 45]), ocr("发\\s*布", [580, 545, 205, 55])]
@@ -287,10 +287,10 @@ post["发布_详情页"] = {
     "post_wait_freezes": PW, "max_hit": 5, "timeout": 10000,
     "next": ["发布_作品页"], "on_error": FAIL}
 post["Flag_发布作品完成"] = {
-    "desc": "作品页：「+」上没有红点了，或者选作品弹窗里已经没有作品（新作品都发完了）",
+    "desc": "作品页：「+」上没有红点了、选作品弹窗里已经没有作品，或者这次已经发够了张数",
     "recognition": LIST["recognition"],
     "next": ["公共_返回主界面"],
-    "focus": {"Node.Action.Succeeded": "[color:Limegreen]发布作品完成：没有新作品可发了[/color]"}}
+    "focus": {"Node.Action.Succeeded": "[color:Limegreen]发布作品完成[/color]"}}
 
 for name, d in (("drink.json", drink), ("post_work.json", post)):
     open(os.path.join(PIPE, name), "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=4) + "\n")

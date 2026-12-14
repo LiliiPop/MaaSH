@@ -7,7 +7,30 @@
                 "daily"
             ],
             "default_check": false,
-            "description": "tasks/doc/PostWork.md"
+            "description": "tasks/doc/PostWork.md",
+            "option": [
+                "发布作品张数"
+            ]
         }
-    ]
+    ],
+    "option": {
+        "发布作品张数": {
+            "type": "input",
+            "description": "每次最多发几张（默认 5）。可发的作品不够这么多张时，发完就结束。",
+            "inputs": [
+                {
+                    "name": "张数",
+                    "default": "5",
+                    "pipeline_type": "int",
+                    "verify": "^([1-9]|[1-5]\\d|60)$",
+                    "pattern_msg": "填 1~60 的整数"
+                }
+            ],
+            "pipeline_override": {
+                "发布_点加号": {
+                    "max_hit": "{张数}"
+                }
+            }
+        }
+    }
 }
