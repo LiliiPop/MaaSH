@@ -277,7 +277,7 @@ post["发布_没有新作品"] = {
     "recognition": {"type": "And", "param": {"all_of": POPUP_W}},
     "action": {"type": "Click", "param": {"target": [20, 360, 40, 80]}},
     "post_wait_freezes": PW, "timeout": 10000,
-    "next": ["公共_返回主界面"], "on_error": ["公共_返回主界面"],
+    "next": ["公共_返回主界面"], "on_error": FAIL,
     "focus": {"Node.Action.Succeeded": "[color:Limegreen]新作品已经全部发完[/color]"}}
 post["发布_点发布"] = {
     "desc": "第一张选中（下面出现文字说明）后点「发布」",

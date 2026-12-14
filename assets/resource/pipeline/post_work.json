@@ -772,7 +772,7 @@
             "公共_返回主界面"
         ],
         "on_error": [
-            "公共_返回主界面"
+            "公共_任务失败"
         ],
         "focus": {
             "Node.Action.Succeeded": "[color:Limegreen]新作品已经全部发完[/color]"
