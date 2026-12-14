@@ -19,7 +19,7 @@
 | 🎭手偶剧场 | `tasks/doc/Theater.md` |
 | 💧日常喝水打卡 | `tasks/doc/Drink.md` |
 | 📤发布作品 | `tasks/doc/PostWork.md` |
-| 🔴清活动红点（实验性功能） | `tasks/doc/RedPoint.md` |
+| 🔴清活动红点（可领季旅专列） | `tasks/doc/RedPoint.md` |
 | 🍰清体力 | `tasks/doc/Sweep.md` |
 | 🍓领体力 | `tasks/doc/Stamina.md` |
 | 🎁出行赠礼 | `tasks/doc/OutingGift.md` |
