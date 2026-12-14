@@ -148,11 +148,11 @@ POPUP = ocr("每日打卡次数", [500, 205, 280, 55])
 IME = {"type": "And", "param": {"all_of": [ocr("^确\\s*定$", [905, 45, 160, 70]), ocr("^取\\s*消$", [1080, 45, 160, 70])]}}
 MAXK = 19
 drink["喝水_加一次"] = {
-    "desc": "今天的进度满了（今日喝水 a/b，a=b）：点「设置」去把每日打卡次数加 1",
+    "desc": "今天的进度满了（今日喝水 a/b，a=b）：点「设置」去把每日打卡次数加 1。12-14 实机：刚重新计算完时点「设置」有时没反应，还停在喝水页就再点（自己排在自己的 next 最后，max_hit 10）",
     "recognition": {"type": "And", "param": {"all_of": [MAIN, FULL, ocr("^设置$", [595, 262, 70, 42])], "box_index": 2}},
     "action": {"type": "Click"}, "pre_wait_freezes": PW, "post_wait_freezes": PW,
     "max_hit": 10, "timeout": 10000,
-    "next": [f"喝水_次数是_{k}" for k in range(1, MAXK + 1)] + ["喝水_次数读不出"], "on_error": FAIL}
+    "next": [f"喝水_次数是_{k}" for k in range(1, MAXK + 1)] + ["喝水_次数读不出", "喝水_加一次"], "on_error": FAIL}
 for k in range(1, MAXK + 1):
     n = str(k + 1)
     drink[f"喝水_次数是_{k}"] = {
@@ -196,9 +196,10 @@ drink["喝水_次数保存"] = {
     "action": {"type": "Click", "param": {"target": [436, 576, 205, 46]}},
     "pre_wait_freezes": PW, "post_wait_freezes": PW, "timeout": 8000,
     "next": ["[JumpBack]喝水_重算确定", "喝水_加完次数"], "on_error": FAIL}
+NOT_FULL = ocr("^(\\d+)\\s*/\\s*(?!\\1\\b)\\d+", [295, 262, 140, 42])
 drink["喝水_加完次数"] = {
-    "desc": "回到喝水页（进度不再是满的）：回去接着打卡",
-    "recognition": MAIN["recognition"], "action": "DoNothing", "pre_wait_freezes": PW, "timeout": 8000,
+    "desc": "回到喝水页，等进度变成没满（a/b，a≠b）再回去打卡。12-14 实机：重新计算后喝水页先显示旧的 100/100，马上再认会以为还满着，连加了 3 次",
+    "recognition": {"type": "And", "param": {"all_of": [MAIN, NOT_FULL]}}, "action": "DoNothing", "timeout": 8000,
     "on_error": FAIL}
 drink["喝水_次数读不出"] = {
     "desc": f"设置页读不出每日打卡次数（不是 1~{MAXK}）",
@@ -220,7 +221,7 @@ drink["Flag_喝水全部打完"] = {
 # ---------------- 📤发布作品 ----------------
 post = {}
 post["发布作品"] = {
-    "desc": "📤发布作品入口：把能发的新作品全部发掉（消掉手机「社交 → 作品」上的红点）。作品页右下「+」带红点 = 还有新作品没发：点「+」→ 选第一张 →「发布」，回到作品页再看红点，一直发到红点消失",
+    "desc": "📤发布作品入口：发 1 张新作品（手机「社交 → 作品」右下「+」带红点 = 有新作品没发）：点「+」→ 选第一张 →「发布」。没有新作品就提示已经全部发完",
     "next": POPS + ["发布_点社交_全景", "发布_点社交_默认", "[JumpBack]公共_返回主界面"],
     "timeout": 30000, "on_error": FAIL,
     "focus": {"Node.Action.Starting": "[color:Dimgray]开始：发布作品（清作品红点）[/color]"}}
@@ -237,17 +238,22 @@ post["发布_点作品"] = {
     "next": ["发布_作品页"], "on_error": FAIL}
 LIST = ocr("^全部$", [220, 50, 120, 50])
 post["发布_作品页"] = {
-    "desc": "作品页（顶部「全部 / 发现 / 主题 / 收藏」）：右下「+」有红点就再发一张，没有就结束",
+    "desc": "作品页（顶部「全部 / 发现 / 主题 / 收藏」）：右下「+」有红点就去发一张，没有就是新作品发完了",
     "recognition": LIST["recognition"],
     "action": "DoNothing", "pre_wait_freezes": PW, "timeout": 10000,
-    "next": ["发布_点加号", "Flag_发布作品完成"], "on_error": FAIL}
+    "next": ["发布_点加号", "发布_没有红点"], "on_error": FAIL}
 post["发布_点加号"] = {
-    "desc": "右下「+」按钮右上角的红点（录屏 c_032：红点中心 (1203,485)）。每发一张回作品页再点一次。max_hit = 每次最多发几张（选项「发布作品张数」，默认 5，用户 12-14：没发的作品太多时一次别发完）；到数了就落到 Flag_发布作品完成",
+    "desc": "右下「+」按钮右上角的红点（录屏 c_032：红点中心 (1203,485)）。用户 12-14：每次只发 1 张就算完成（调整张数的功能还在测试，先不放）",
     "recognition": {"type": "And", "param": {"all_of": [LIST, {"recognition": {"type": "ColorMatch", "param": {
         "roi": [1190, 472, 28, 28], "lower": [200, 60, 40], "upper": [255, 130, 110], "count": 80}}}]}},
     "action": {"type": "Click", "param": {"target": [1155, 495, 50, 45]}},
-    "post_wait_freezes": PW, "max_hit": 5, "timeout": 10000,
+    "post_wait_freezes": PW, "max_hit": 3, "timeout": 10000,
     "next": ["发布_选作品弹窗"], "on_error": FAIL}
+post["发布_没有红点"] = {
+    "desc": "作品页「+」上没有红点：没有新作品可发",
+    "recognition": LIST["recognition"],
+    "next": ["公共_返回主界面"],
+    "focus": {"Node.Action.Succeeded": "[color:Limegreen]新作品已经全部发完[/color]"}}
 HAS_WORK = {"recognition": {"type": "ColorMatch", "param": {"roi": [215, 230, 230, 220], "lower": [0, 0, 0], "upper": [199, 199, 199], "count": 10000}}}
 POPUP_W = [ocr("^作品", [230, 120, 110, 45]), ocr("发\\s*布", [580, 545, 205, 55])]
 post["发布_选作品弹窗"] = {
@@ -271,12 +277,13 @@ post["发布_没有新作品"] = {
     "recognition": {"type": "And", "param": {"all_of": POPUP_W}},
     "action": {"type": "Click", "param": {"target": [20, 360, 40, 80]}},
     "post_wait_freezes": PW, "timeout": 10000,
-    "next": ["Flag_发布作品完成"], "on_error": ["公共_返回主界面"]}
+    "next": ["公共_返回主界面"], "on_error": ["公共_返回主界面"],
+    "focus": {"Node.Action.Succeeded": "[color:Limegreen]新作品已经全部发完[/color]"}}
 post["发布_点发布"] = {
     "desc": "第一张选中（下面出现文字说明）后点「发布」",
     "recognition": {"type": "OCR", "param": {"expected": "发\\s*布", "roi": [580, 545, 205, 55]}},
     "action": {"type": "Click"}, "post_wait_freezes": {"time": 800, "timeout": 4000, "rate_limit": 200},
-    "timeout": 10000, "next": ["发布_详情页", "发布_作品页"], "on_error": FAIL,
+    "timeout": 10000, "next": ["发布_详情页", "Flag_发布作品完成"], "on_error": FAIL,
     "focus": {"Node.Action.Succeeded": "[color:Dimgray]发布作品：发了一张[/color]"}}
 post["发布_详情页"] = {
     "desc": "发布后跳到这张作品的详情（左上「12/12」日期 + 点赞 / 评论 / 分享）：点左上返回回到作品页",
@@ -285,12 +292,12 @@ post["发布_详情页"] = {
         {"recognition": {"type": "OCR", "param": {"expected": "^\\d+$", "roi": [745, 370, 330, 50]}}}]}},
     "action": {"type": "Click", "param": {"target": [65, 60, 45, 45]}},
     "post_wait_freezes": PW, "max_hit": 5, "timeout": 10000,
-    "next": ["发布_作品页"], "on_error": FAIL}
+    "next": ["Flag_发布作品完成"], "on_error": FAIL}
 post["Flag_发布作品完成"] = {
-    "desc": "作品页：「+」上没有红点了、选作品弹窗里已经没有作品，或者这次已经发够了张数",
+    "desc": "发完一张、回到作品页：这次任务完成",
     "recognition": LIST["recognition"],
     "next": ["公共_返回主界面"],
-    "focus": {"Node.Action.Succeeded": "[color:Limegreen]发布作品完成[/color]"}}
+    "focus": {"Node.Action.Succeeded": "[color:Limegreen]发布作品完成：发了 1 张[/color]"}}
 
 for name, d in (("drink.json", drink), ("post_work.json", post)):
     open(os.path.join(PIPE, name), "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=4) + "\n")
