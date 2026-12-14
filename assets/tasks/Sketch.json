@@ -13,7 +13,8 @@
                 "速写练习方向",
                 "速写文具券"
             ],
-            "description": "tasks/doc/Sketch.md"
+            "description": "tasks/doc/Sketch.md",
+            "label": "✏️速写（题库补充中）"
         }
     ],
     "option": {
