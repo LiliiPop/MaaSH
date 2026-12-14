@@ -17,7 +17,7 @@
         "存粮计划": {
             "type": "switch",
             "default_case": "Yes",
-            "description": "签到页左侧「存粮计划」：今天还能存时点「打开」存入（存过就跳过）。",
+            "description": "签到页的「存粮计划」今天还能存时，顺便存入。",
             "cases": [
                 {
                     "name": "Yes",
