@@ -202,11 +202,25 @@ if not placed_p:   # 第一次生成：题目节点放在「出题」后面
         if k == '速写_出题':
             o2.update(prompt_nodes); o2.update(guess_nodes)
     out = o2
-out['速写_出题']['next'] = [f'速写_题_{p["prompt"]}' for p in prompts] + [UNKNOWN]
+out['速写_出题']['next'] = [f'速写_题_{p["prompt"]}' for p in prompts] + ['速写_出题_再看']
+# 12-15 夜检：认不出题目时先等画面静止再认一次，防止题目文字还在淡入就被当成新题
+out['速写_出题_再看'] = {
+    'desc': '题库里的题都没认出：先等画面静止，再按题库认一次，还认不出才算新题',
+    'recognition': out['速写_出题']['recognition'],
+    'action': 'DoNothing', 'post_wait_freezes': {'time': 800, 'timeout': 4000, 'rate_limit': 200},
+    'max_hit': 1, 'timeout': SHORT, 'on_error': [STUCK],
+    'next': [f'速写_题_{p["prompt"]}' for p in prompts] + [UNKNOWN]}
 out[UNKNOWN]['next'] = [f'速写_猜_{t}' for t in guess_titles] + ['速写_未知_清线', '速写_未知_连线_1']
 out[UNKNOWN]['focus'] = {'Node.Action.Succeeded': '[color:Orange]速写：题目还不在题库里，已截图；按图标猜写真，猜不出就把所有气泡连起来（A 级）[/color]'}
 for n in ('速写_结果截图', '速写_未知_结果截图'):
-    out[n]['next'] = [f'速写_结果_{t}' for t in title2themes] + ['速写_结果退出']
+    out[n]['next'] = [f'速写_结果_{t}' for t in title2themes] + ['速写_结果_再看']
+# 12-15 夜检：法律课堂拿了 S，但结果页标题第一次没认出就直接退出、没送给 NPC → 认不出标题时等画面静止再认一次
+out['速写_结果_再看'] = {
+    'desc': '结果页标题没认出：等画面静止再认一次，还认不出才直接退出',
+    'recognition': ocr('速写结果', [420, 120, 450, 120]),
+    'action': 'DoNothing', 'post_wait_freezes': {'time': 1000, 'timeout': 5000, 'rate_limit': 200},
+    'max_hit': 1, 'timeout': SHORT, 'on_error': [STUCK],
+    'next': [f'速写_结果_{t}' for t in title2themes] + ['速写_结果退出']}
 # 12-14 用户：题库里有的题，结果图归进「📸质检截图 → 速写结果」（默认不截）；新题的题目图和结果图照常截（补题库要用）
 out['速写_结果截图']['action'] = 'DoNothing'
 out['速写_结果截图']['desc'] = '速写结果页（写真标题 + 评分）：等画面静止后再往下认标题。默认不截图；在「📸质检截图」勾上「速写结果」后这里截一张（存 debug/screencap）。新题的结果图在「速写_未知_结果截图」，那边一直截'
