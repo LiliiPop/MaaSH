@@ -1,0 +1,13 @@
+{
+    "task": [
+        {
+            "name": "⏳用掉快过期的体力",
+            "entry": "过期体力",
+            "group": [
+                "daily"
+            ],
+            "default_check": false,
+            "description": "tasks/doc/ExpireStamina.md"
+        }
+    ]
+}

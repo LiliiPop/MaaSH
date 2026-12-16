@@ -458,6 +458,7 @@
         "tasks/RedPoint.json",
         "tasks/Sweep.json",
         "tasks/Stamina.json",
+        "tasks/ExpireStamina.json",
         "tasks/OutingGift.json",
         "tasks/OutingReceive.json",
         "tasks/Jiaqi.json",

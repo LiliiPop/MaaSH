@@ -1,0 +1,1489 @@
+{
+    "过期体力": {
+        "desc": "⏳用掉快过期的体力入口：回主界面，看体力数字下面有没有「X小时到期 / X分钟到期 / 1天到期」的小标签，有就去用掉",
+        "next": [
+            "[JumpBack]公共_晚点再说",
+            "[JumpBack]公共_生日弹窗等待",
+            "[JumpBack]公共_稍后再说",
+            "[JumpBack]公共_不再提醒",
+            "[JumpBack]公共_我知道了",
+            "[JumpBack]公共_成就提示",
+            "[JumpBack]公共_关闭右侧菜单",
+            "过期体力_点加号",
+            "Flag_过期体力_没有",
+            "[JumpBack]公共_返回主界面"
+        ],
+        "timeout": 60000,
+        "on_error": [
+            "公共_任务失败"
+        ],
+        "focus": {
+            "Node.Action.Starting": "[color:Dimgray]开始：用掉快过期的体力[/color]"
+        }
+    },
+    "过期体力_点加号": {
+        "desc": "主界面 + 体力下面的到期标签（1 天内）→ 点体力旁边的「＋」打开「补充体力」（会先弹一句「当前体力已完全恢复」，不影响）。用完一个回来再看，最多 5 轮",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "Or",
+                            "param": {
+                                "any_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "And",
+                                            "param": {
+                                                "all_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "Or",
+                                                            "param": {
+                                                                "any_of": [
+                                                                    {
+                                                                        "recognition": {
+                                                                            "type": "OCR",
+                                                                            "param": {
+                                                                                "expected": "画廊",
+                                                                                "roi": [
+                                                                                    950,
+                                                                                    290,
+                                                                                    120,
+                                                                                    80
+                                                                                ],
+                                                                                "only_rec": true
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "recognition": {
+                                                                            "type": "OCR",
+                                                                            "param": {
+                                                                                "expected": "画廊",
+                                                                                "roi": [
+                                                                                    930,
+                                                                                    275,
+                                                                                    160,
+                                                                                    110
+                                                                                ],
+                                                                                "only_rec": false
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "Or",
+                                                            "param": {
+                                                                "any_of": [
+                                                                    {
+                                                                        "recognition": {
+                                                                            "type": "OCR",
+                                                                            "param": {
+                                                                                "expected": "图鉴",
+                                                                                "roi": [
+                                                                                    700,
+                                                                                    635,
+                                                                                    100,
+                                                                                    60
+                                                                                ],
+                                                                                "only_rec": true
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "recognition": {
+                                                                            "type": "OCR",
+                                                                            "param": {
+                                                                                "expected": "图鉴",
+                                                                                "roi": [
+                                                                                    680,
+                                                                                    620,
+                                                                                    140,
+                                                                                    90
+                                                                                ],
+                                                                                "only_rec": false
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "recognition": {
+                                                                            "type": "OCR",
+                                                                            "param": {
+                                                                                "expected": "^校园$",
+                                                                                "roi": [
+                                                                                    950,
+                                                                                    395,
+                                                                                    110,
+                                                                                    65
+                                                                                ],
+                                                                                "only_rec": true
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "recognition": {
+                                                                            "type": "OCR",
+                                                                            "param": {
+                                                                                "expected": "出行",
+                                                                                "roi": [
+                                                                                    1060,
+                                                                                    390,
+                                                                                    140,
+                                                                                    75
+                                                                                ],
+                                                                                "only_rec": false
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "And",
+                                            "param": {
+                                                "all_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "Or",
+                                                            "param": {
+                                                                "any_of": [
+                                                                    {
+                                                                        "recognition": {
+                                                                            "type": "OCR",
+                                                                            "param": {
+                                                                                "expected": "画廊",
+                                                                                "roi": [
+                                                                                    180,
+                                                                                    410,
+                                                                                    95,
+                                                                                    60
+                                                                                ],
+                                                                                "only_rec": true
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "recognition": {
+                                                                            "type": "OCR",
+                                                                            "param": {
+                                                                                "expected": "画廊",
+                                                                                "roi": [
+                                                                                    160,
+                                                                                    395,
+                                                                                    135,
+                                                                                    90
+                                                                                ],
+                                                                                "only_rec": false
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "Or",
+                                                            "param": {
+                                                                "any_of": [
+                                                                    {
+                                                                        "recognition": {
+                                                                            "type": "OCR",
+                                                                            "param": {
+                                                                                "expected": "图鉴",
+                                                                                "roi": [
+                                                                                    780,
+                                                                                    655,
+                                                                                    85,
+                                                                                    50
+                                                                                ],
+                                                                                "only_rec": true
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "recognition": {
+                                                                            "type": "OCR",
+                                                                            "param": {
+                                                                                "expected": "图鉴",
+                                                                                "roi": [
+                                                                                    760,
+                                                                                    640,
+                                                                                    125,
+                                                                                    80
+                                                                                ],
+                                                                                "only_rec": false
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "recognition": {
+                                                                            "type": "OCR",
+                                                                            "param": {
+                                                                                "expected": "出行|^行$",
+                                                                                "roi": [
+                                                                                    10,
+                                                                                    395,
+                                                                                    100,
+                                                                                    65
+                                                                                ],
+                                                                                "only_rec": false
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "recognition": {
+                                                                            "type": "OCR",
+                                                                            "param": {
+                                                                                "expected": "出行|^行$",
+                                                                                "roi": [
+                                                                                    15,
+                                                                                    400,
+                                                                                    90,
+                                                                                    55
+                                                                                ],
+                                                                                "only_rec": true
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "recognition": {
+                                                                            "type": "OCR",
+                                                                            "param": {
+                                                                                "expected": "^.?园$",
+                                                                                "roi": [
+                                                                                    10,
+                                                                                    295,
+                                                                                    80,
+                                                                                    50
+                                                                                ],
+                                                                                "only_rec": true
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "(\\d+\\s*(分钟|小时)|(^|[^\\d])1\\s*天)到期",
+                                "roi": [
+                                    560,
+                                    55,
+                                    260,
+                                    50
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    716,
+                    22,
+                    34,
+                    32
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "max_hit": 5,
+        "next": [
+            "过期体力_用最左边",
+            "过期体力_面板没有可用"
+        ],
+        "timeout": 10000,
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "Flag_过期体力_没有": {
+        "desc": "在主界面，体力下面没有 1 天内到期的标签：没有要用的",
+        "recognition": {
+            "type": "Or",
+            "param": {
+                "any_of": [
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    950,
+                                                                    290,
+                                                                    120,
+                                                                    80
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    930,
+                                                                    275,
+                                                                    160,
+                                                                    110
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    700,
+                                                                    635,
+                                                                    100,
+                                                                    60
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    680,
+                                                                    620,
+                                                                    140,
+                                                                    90
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "^校园$",
+                                                                "roi": [
+                                                                    950,
+                                                                    395,
+                                                                    110,
+                                                                    65
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "出行",
+                                                                "roi": [
+                                                                    1060,
+                                                                    390,
+                                                                    140,
+                                                                    75
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    180,
+                                                                    410,
+                                                                    95,
+                                                                    60
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    160,
+                                                                    395,
+                                                                    135,
+                                                                    90
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    780,
+                                                                    655,
+                                                                    85,
+                                                                    50
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    760,
+                                                                    640,
+                                                                    125,
+                                                                    80
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "出行|^行$",
+                                                                "roi": [
+                                                                    10,
+                                                                    395,
+                                                                    100,
+                                                                    65
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "出行|^行$",
+                                                                "roi": [
+                                                                    15,
+                                                                    400,
+                                                                    90,
+                                                                    55
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "^.?园$",
+                                                                "roi": [
+                                                                    10,
+                                                                    295,
+                                                                    80,
+                                                                    50
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "focus": {
+            "Node.Action.Succeeded": "[color:Dimgray]没有 1 天内过期的体力道具[/color]"
+        }
+    },
+    "过期体力_用最左边": {
+        "desc": "「补充体力」面板：最左边的道具（过期最早）标着 1 天内的时间、名字不是钻石、而且是选中的（右边框是橙色）→ 数量点最大（⇑）",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "补充体力",
+                                "roi": [
+                                    540,
+                                    165,
+                                    200,
+                                    55
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "(\\d+\\s*(分钟|小时)|(^|[^\\d])1\\s*天)",
+                                "roi": [
+                                    495,
+                                    318,
+                                    85,
+                                    30
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "^(?!.*钻石).+$",
+                                "roi": [
+                                    495,
+                                    442,
+                                    120,
+                                    34
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "ColorMatch",
+                            "param": {
+                                "roi": [
+                                    620,
+                                    320,
+                                    10,
+                                    140
+                                ],
+                                "lower": [
+                                    200,
+                                    95,
+                                    60
+                                ],
+                                "upper": [
+                                    250,
+                                    160,
+                                    130
+                                ],
+                                "count": 80
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    600,
+                    512,
+                    60,
+                    32
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "next": [
+            "过期体力_面板确定"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "过期体力_面板确定": {
+        "desc": "数量已点最大，点面板右下的「确定」",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "补充体力",
+                "roi": [
+                    540,
+                    165,
+                    200,
+                    55
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    770,
+                    512,
+                    100,
+                    32
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "max_hit": 5,
+        "next": [
+            "过期体力_确认",
+            "过期体力_确认是钻石"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "过期体力_确认": {
+        "desc": "「注意」框：「是否使用N个[道具]补充体力？」，道具不是钻石 → 点「确定」",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "注意",
+                                "roi": [
+                                    590,
+                                    205,
+                                    110,
+                                    55
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "是否使用\\d+个.(?!钻石)[^\\]】]+.补充体力",
+                                "roi": [
+                                    430,
+                                    320,
+                                    380,
+                                    45
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    763,
+                    452,
+                    100,
+                    36
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 1000,
+            "timeout": 5000,
+            "rate_limit": 200
+        },
+        "max_hit": 5,
+        "next": [
+            "过期体力_用完回来"
+        ],
+        "timeout": 10000,
+        "on_error": [
+            "公共_任务失败"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Deepskyblue]用掉了一个快过期的体力道具[/color]"
+        }
+    },
+    "过期体力_确认是钻石": {
+        "desc": "防呆：「注意」框里要用的是钻石 → 点「取消」，不花钻石",
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "注意",
+                                "roi": [
+                                    590,
+                                    205,
+                                    110,
+                                    55
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "expected": "钻石",
+                                "roi": [
+                                    430,
+                                    320,
+                                    380,
+                                    45
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    415,
+                    452,
+                    100,
+                    36
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "max_hit": 2,
+        "next": [
+            "过期体力_关面板",
+            "[JumpBack]公共_返回主界面"
+        ],
+        "timeout": 10000,
+        "on_error": [
+            "公共_任务失败"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Orange]要用的是钻石，已取消[/color]"
+        }
+    },
+    "过期体力_面板没有可用": {
+        "desc": "「补充体力」面板最左边不是 1 天内到期的道具（或是钻石）：不用，点面板外关掉",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "补充体力",
+                "roi": [
+                    540,
+                    165,
+                    200,
+                    55
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    600,
+                    682,
+                    80,
+                    16
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "max_hit": 2,
+        "next": [
+            "过期体力_收尾"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "公共_任务失败"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "[color:Dimgray]面板里没有 1 天内过期的道具[/color]"
+        }
+    },
+    "过期体力_关面板": {
+        "desc": "取消钻石后，点面板外关掉「补充体力」",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "补充体力",
+                "roi": [
+                    540,
+                    165,
+                    200,
+                    55
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    600,
+                    682,
+                    80,
+                    16
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 500,
+            "timeout": 2000,
+            "rate_limit": 200
+        },
+        "max_hit": 2,
+        "next": [
+            "过期体力_收尾"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "过期体力_用完回来": {
+        "desc": "用完回到主界面（提示「已使用该道具补充体力」）：再看一次标签，还有 1 天内到期的就接着用",
+        "recognition": {
+            "type": "Or",
+            "param": {
+                "any_of": [
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    950,
+                                                                    290,
+                                                                    120,
+                                                                    80
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    930,
+                                                                    275,
+                                                                    160,
+                                                                    110
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    700,
+                                                                    635,
+                                                                    100,
+                                                                    60
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    680,
+                                                                    620,
+                                                                    140,
+                                                                    90
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "^校园$",
+                                                                "roi": [
+                                                                    950,
+                                                                    395,
+                                                                    110,
+                                                                    65
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "出行",
+                                                                "roi": [
+                                                                    1060,
+                                                                    390,
+                                                                    140,
+                                                                    75
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    180,
+                                                                    410,
+                                                                    95,
+                                                                    60
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    160,
+                                                                    395,
+                                                                    135,
+                                                                    90
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    780,
+                                                                    655,
+                                                                    85,
+                                                                    50
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    760,
+                                                                    640,
+                                                                    125,
+                                                                    80
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "出行|^行$",
+                                                                "roi": [
+                                                                    10,
+                                                                    395,
+                                                                    100,
+                                                                    65
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "出行|^行$",
+                                                                "roi": [
+                                                                    15,
+                                                                    400,
+                                                                    90,
+                                                                    55
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "^.?园$",
+                                                                "roi": [
+                                                                    10,
+                                                                    295,
+                                                                    80,
+                                                                    50
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "pre_wait_freezes": {
+            "time": 800,
+            "timeout": 4000,
+            "rate_limit": 200
+        },
+        "next": [
+            "过期体力_点加号",
+            "Flag_过期体力_已用完"
+        ],
+        "timeout": 10000,
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "过期体力_收尾": {
+        "desc": "回主界面收尾",
+        "next": [
+            "Flag_过期体力_已用完",
+            "[JumpBack]公共_返回主界面"
+        ],
+        "timeout": 30000,
+        "on_error": [
+            "公共_任务失败"
+        ]
+    },
+    "Flag_过期体力_已用完": {
+        "desc": "回到主界面，1 天内到期的体力道具已经用完",
+        "recognition": {
+            "type": "Or",
+            "param": {
+                "any_of": [
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    950,
+                                                                    290,
+                                                                    120,
+                                                                    80
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    930,
+                                                                    275,
+                                                                    160,
+                                                                    110
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    700,
+                                                                    635,
+                                                                    100,
+                                                                    60
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    680,
+                                                                    620,
+                                                                    140,
+                                                                    90
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "^校园$",
+                                                                "roi": [
+                                                                    950,
+                                                                    395,
+                                                                    110,
+                                                                    65
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "出行",
+                                                                "roi": [
+                                                                    1060,
+                                                                    390,
+                                                                    140,
+                                                                    75
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "And",
+                            "param": {
+                                "all_of": [
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    180,
+                                                                    410,
+                                                                    95,
+                                                                    60
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "画廊",
+                                                                "roi": [
+                                                                    160,
+                                                                    395,
+                                                                    135,
+                                                                    90
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "recognition": {
+                                            "type": "Or",
+                                            "param": {
+                                                "any_of": [
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    780,
+                                                                    655,
+                                                                    85,
+                                                                    50
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "图鉴",
+                                                                "roi": [
+                                                                    760,
+                                                                    640,
+                                                                    125,
+                                                                    80
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "出行|^行$",
+                                                                "roi": [
+                                                                    10,
+                                                                    395,
+                                                                    100,
+                                                                    65
+                                                                ],
+                                                                "only_rec": false
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "出行|^行$",
+                                                                "roi": [
+                                                                    15,
+                                                                    400,
+                                                                    90,
+                                                                    55
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "recognition": {
+                                                            "type": "OCR",
+                                                            "param": {
+                                                                "expected": "^.?园$",
+                                                                "roi": [
+                                                                    10,
+                                                                    295,
+                                                                    80,
+                                                                    50
+                                                                ],
+                                                                "only_rec": true
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "focus": {
+            "Node.Action.Succeeded": "[color:Limegreen]快过期的体力已经用完[/color]"
+        }
+    }
+}
